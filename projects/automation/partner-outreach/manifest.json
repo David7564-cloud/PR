@@ -1,0 +1,117 @@
+{
+  "id": "partner-outreach",
+  "type": "live-demo",
+  "category": "ai-workflow",
+  "secondaryCategories": ["business-ops"],
+  "featured": true,
+  "order": 50,
+  "route": "/demo/partner-outreach",
+  "title": { "ko": "파트너 발굴·연락 파이프라인", "en": "Partner Outreach Pipeline" },
+  "summary": {
+    "ko": "가상 소스에서 파트너 후보를 모아 기존 파트너를 걸러 내고, AI 시뮬레이션(규칙 기반 MockLLM)이 맞춤 문장을 고르고 소개 메일 템플릿을 4개 언어로 채워 옮긴 초안 중 사람이 승인한 건만 일일 한도 안에서 발송 큐로 보냅니다(발송은 시뮬레이션).",
+    "en": "Collect partner candidates from synthetic sources, filter out existing partners, let an AI simulation (rule-based MockLLM) pick a tailored sentence and render the intro mail template in four languages, and send only human-approved drafts through a daily-capped queue (sending is simulated)."
+  },
+  "problem": {
+    "ko": "파트너 후보 발굴과 연락·추적이 스프레드시트와 수동 메일로 이루어져, 이미 거래 중인 곳에 다시 연락하거나 반송된 주소를 계속 쓰는 일이 생깁니다.",
+    "en": "Finding, contacting and tracking partner candidates happens in spreadsheets and manual mail, so existing partners get contacted again and bounced addresses keep being used."
+  },
+  "solution": {
+    "ko": "수집 작업(JobRunner)이 가상 소스의 후보를 중복 없이 모으고, 이름 퍼지 매칭과 주소 일치로 기존 파트너를 제외합니다. 연락처는 대표 주소(@example.com)와 언어만 저장하고, AI 시뮬레이션(규칙 기반 MockLLM)이 맞춤 문장을 고르고 템플릿을 4개 언어로 채워 옮긴 초안을 사람이 검토·수정·승인합니다. 발송 큐는 dry-run 이 기본이며 일일 한도를 지키고, 반송은 재시도 정책에 따라 정리됩니다.",
+    "en": "A collection job (JobRunner) gathers candidates from synthetic sources without duplicates, and fuzzy name matching plus address matching excludes existing partners. Contacts keep only a company address (@example.com) and a language. An AI simulation (rule-based MockLLM) picks a tailored sentence and renders the template in four languages, and a person reviews, edits and approves the draft. The send queue defaults to dry-run and respects a daily cap, and bounces are cleaned up by a retry policy."
+  },
+  "features": [
+    { "id": "candidate-collect", "kind": "simulated", "label": { "ko": "가상 소스 후보 수집(중복 건너뜀·실행 이력·자동 재시도)", "en": "Candidate collection from synthetic sources (skips duplicates, run history, auto retry)" } },
+    { "id": "exclusion-match", "kind": "live", "label": { "ko": "기존 파트너 제외 매칭(이름 퍼지 매칭·주소 일치·확인 필요 구간)", "en": "Existing-partner exclusion (fuzzy name match, address match, review band)" } },
+    { "id": "minimal-contact", "kind": "live", "label": { "ko": "최소 연락처 입력 검증(@example.com 주소·언어만)", "en": "Minimal contact validation (@example.com address and language only)" } },
+    { "id": "ai-draft", "kind": "simulated", "label": { "ko": "AI 소개 메일 초안(한·영·일·중) 시뮬레이션", "en": "AI intro mail drafts (Korean, English, Japanese, Chinese) simulation" } },
+    { "id": "human-review", "kind": "live", "label": { "ko": "사람 검토·수정·승인", "en": "Human review, edit and approval" } },
+    { "id": "send-queue", "kind": "simulated", "label": { "ko": "일일 한도 발송 큐(dry-run 기본, 발송은 시뮬레이션)", "en": "Daily-capped send queue (dry-run by default, sending simulated)" } },
+    { "id": "delivery-status", "kind": "simulated", "label": { "ko": "발송·반송·회신 상태 시뮬레이션", "en": "Sent, bounced and replied status simulation" } },
+    { "id": "bounce-cleanup", "kind": "live", "label": { "ko": "반송 정리(일시 반송 재시도·영구 반송 주소 무효 처리)", "en": "Bounce cleanup (retry soft bounces, invalidate hard bounces)" } },
+    { "id": "stage-filter", "kind": "live", "label": { "ko": "단계 필터·검색·단계별 차트", "en": "Stage filter, search and per-stage chart" } },
+    { "id": "csv-export", "kind": "live", "label": { "ko": "후보 CSV 내보내기", "en": "Export candidates as CSV" } }
+  ],
+  "automations": ["candidate-collect", "exclusion-match", "ai-draft", "send-queue", "bounce-cleanup"],
+  "stack": ["React", "TypeScript", "IndexedDB", "Vitest", "Playwright"],
+  "aiUsage": [
+    {
+      "origin": "original",
+      "text": {
+        "ko": "원본: 템플릿으로 쓴 소개 메일을 상대 언어(한·영·일·중)로 옮기는 번역에 LLM 을 사용(메일 본문 자체는 템플릿)",
+        "en": "Original: an LLM translated template-based intro mails into the recipient's language (Korean, English, Japanese, Chinese); the mail content itself came from templates"
+      }
+    },
+    {
+      "origin": "added",
+      "text": {
+        "ko": "데모: 번역 단계를 언어별 템플릿 데이터를 쓰는 규칙 기반 MockLLM 으로 결정적으로 시뮬레이션(실제 AI 호출 없음, 화면에 'AI 시뮬레이션' 표시)",
+        "en": "Demo: the translation step is simulated deterministically by a rule-based MockLLM that uses per-language template data (no real AI calls, labelled 'AI simulation')"
+      }
+    },
+    {
+      "origin": "added",
+      "text": {
+        "ko": "재구현 추가: 후보 특성(수집 소스·콘텐츠 유형)으로 맞춤 문장을 고르는 개인화 초안 단계",
+        "en": "Added in rebuild: a personalized draft step that picks a tailored sentence from candidate traits (source and content type)"
+      }
+    }
+  ],
+  "capabilities": ["problem-definition", "prompt-design", "process-automation", "data-processing", "workflow-design", "test-automation", "ops-design", "security"],
+  "workflow": {
+    "input": { "ko": "가상 소스(파트너 디렉터리·행사 참가 목록·외부 채널 신규 목록)의 후보", "en": "Candidates from synthetic sources (partner directory, event attendee list, external channel new list)" },
+    "processing": { "ko": "수집 작업(JobRunner)·중복 건너뛰기·기존 파트너 제외 매칭(퍼지)", "en": "Collection job (JobRunner), duplicate skipping and existing-partner exclusion (fuzzy)" },
+    "agent": { "ko": "AI 시뮬레이션(MockLLM)이 맞춤 문장을 고르고 템플릿 초안을 4개 언어로 옮김", "en": "An AI simulation (MockLLM) picks a tailored sentence and puts the template draft into four languages" },
+    "validation": { "ko": "@example.com 주소 검증·사람 검토/수정/승인·dry-run·일일 한도", "en": "@example.com address check, human review/edit/approval, dry-run and daily cap" },
+    "output": { "ko": "발송 큐 결과(시뮬레이션)·단계별 후보 목록·CSV", "en": "Send queue results (simulated), candidates by stage and CSV" },
+    "feedback": { "ko": "반송·회신 결과로 주소를 정리하고 재시도하며, 템플릿과 맞춤 규칙을 다듬음", "en": "Bounce and reply results drive address cleanup and retries, and refine templates and tailoring rules" }
+  },
+  "architecture": {
+    "nodes": [
+      { "id": "sources", "label": { "ko": "가상 소스", "en": "Synthetic sources" } },
+      { "id": "collect", "label": { "ko": "수집 작업 · JobRunner", "en": "Collection job · JobRunner" } },
+      { "id": "dedupe", "label": { "ko": "중복 건너뛰기", "en": "Duplicate skipping" } },
+      { "id": "exclude", "label": { "ko": "기존 파트너 제외 매칭", "en": "Existing-partner exclusion" } },
+      { "id": "contact", "label": { "ko": "최소 연락처", "en": "Minimal contact" } },
+      { "id": "llm", "label": { "ko": "AI 시뮬레이션 · MockLLM", "en": "AI simulation · MockLLM" } },
+      { "id": "review", "label": { "ko": "사람 검토·승인", "en": "Human review and approval" } },
+      { "id": "queue", "label": { "ko": "발송 큐 · 일일 한도 · dry-run", "en": "Send queue · daily cap · dry-run" } },
+      { "id": "status", "label": { "ko": "발송·반송·회신(시뮬레이션)", "en": "Sent, bounced, replied (simulated)" } },
+      { "id": "cleanup", "label": { "ko": "반송 정리", "en": "Bounce cleanup" } },
+      { "id": "store", "label": { "ko": "IndexedDB 저장소", "en": "IndexedDB store" } },
+      { "id": "csv", "label": { "ko": "CSV 내보내기", "en": "CSV export" } }
+    ],
+    "edges": [
+      ["sources", "collect"], ["collect", "dedupe"], ["dedupe", "exclude"], ["exclude", "contact"], ["contact", "llm"], ["llm", "review"],
+      ["review", "queue"], ["queue", "status"], ["status", "cleanup"], ["cleanup", "queue"], ["collect", "store"], ["queue", "store"], ["store", "csv"]
+    ]
+  },
+  "contribution": {
+    "me": [
+      { "ko": "문제 정의: 스프레드시트·수동 메일로 하던 파트너 발굴·연락을 단계가 있는 파이프라인으로 재구성", "en": "Problem definition: turned spreadsheet-and-manual-mail partner outreach into a staged pipeline" },
+      { "ko": "후보 수집 → 기존 파트너 제외 → 연락 → 추적 단계와 상태 모델 설계", "en": "Designed the collect → exclude existing → contact → track stages and status model" },
+      { "ko": "템플릿 메일과 다국어 번역 흐름 기획", "en": "Planned the template mail and multilingual translation flow" },
+      { "ko": "발송 한도·dry-run 기본값·반송 주소 정리 같은 운영 안전장치 기준 결정", "en": "Set operating safeguards such as send caps, dry-run by default and bounced-address cleanup" }
+    ],
+    "ai": [
+      { "ko": "AI 코딩 에이전트로 화면·파이프라인 코드와 테스트 작성", "en": "Built UI, pipeline code and tests with an AI coding agent" },
+      { "ko": "다국어 번역 단계의 지시문 작성 보조", "en": "Helped write instructions for the translation step" }
+    ],
+    "addedForPortfolio": [
+      { "ko": "후보 특성 기반 맞춤 문장(개인화 초안) 단계", "en": "Personalized draft step based on candidate traits" },
+      { "ko": "초안 사람 검토·수정 화면", "en": "Human review and edit screen for drafts" },
+      { "ko": "합성 데이터·Mock API·브라우저 저장소", "en": "Synthetic data, Mock API and browser storage" },
+      { "ko": "오류·빈 데이터 시나리오와 실행 이력 화면", "en": "Error and empty scenarios with a run history view" },
+      { "ko": "단계 필터·검색·CSV 내보내기", "en": "Stage filter, search and CSV export" }
+    ]
+  },
+  "lessons": [
+    { "ko": "자동 발송은 dry-run 을 기본값으로 두고 일일 한도와 실행 이력이 있어야 운영자가 안심하고 켤 수 있다", "en": "Automated sending is safe to switch on only with dry-run as the default, a daily cap and a run history" },
+    { "ko": "기존 파트너 제외는 정확 일치만으로는 부족하다. 표기 차이를 흡수하는 이름 키와 사람 확인 구간이 함께 필요하다", "en": "Excluding existing partners needs more than exact matches: a name key that absorbs spelling differences plus a human review band" },
+    { "ko": "반송 주소를 제때 정리하지 않으면 같은 실패가 반복된다. 일시·영구 반송을 나눠 재시도 정책을 정해야 한다", "en": "Unclean bounced addresses repeat the same failure; split soft and hard bounces and define a retry policy" }
+  ],
+  "tests": { "unit": 132, "e2e": 8, "updated": "2026-11-30" },
+  "gate": {
+    "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true,
+    "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": true
+  }
+}

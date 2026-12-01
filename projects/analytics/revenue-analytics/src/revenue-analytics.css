@@ -1,0 +1,77 @@
+/* 모든 grid 열은 minmax(0, 1fr): 표·차트의 min-content 폭이 문서 가로 넘침을 만들지 않게 한다. */
+.ra { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.ra-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.ra-tabs [role='tab'] { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.ra-tabs [role='tab'][aria-selected='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-edge); }
+.ra-panel, .ra-overview, .ra-ranking, .ra-new, .ra-campaigns, .ra-pipeline { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
+.ra-filters, .ra-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
+.ra-filters label, .ra-search, .ra-inline, .ra-file { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.ra-filters select, .ra-search input, .ra-inline select { min-width: 0; max-width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 8px; color: var(--text); }
+.ra-file input { max-width: 100%; }
+.ra-asof, .ra-note, .ra-warn, .ra-method { margin: 0; }
+.ra-note { color: var(--muted); }
+.ra-warn { color: var(--warn); font-weight: 600; }
+.ra-kpis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.ra-kpi { display: grid; gap: 4px; padding: var(--space-3) var(--space-4); }
+.ra-kpi b { font-size: 24px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ra-up { color: var(--ok); font-weight: 600; }
+.ra-down { color: var(--danger); font-weight: 600; }
+.ra-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.ra-rule { padding: var(--space-3) var(--space-4); }
+.ra-rule h3 { margin: 0 0 6px; font-size: 15px; }
+.ra-rule ul { margin: 6px 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.ra-tier-fast { border-color: var(--ok); color: var(--ok); }
+.ra-tier-steady { border-color: var(--accent-text); color: var(--accent-text); }
+.ra-tier-slow { border-color: var(--warn); color: var(--warn); }
+.ra-steps { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.ra-steps li { counter-increment: step; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+.ra-steps li::before { content: counter(step) '. '; color: var(--accent-text); font-weight: 600; }
+.ra-schema { padding: var(--space-2) var(--space-3); font-size: 13px; }
+.ra-schema summary { cursor: pointer; font-weight: 600; }
+.ra-validation { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.ra-validation h3 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.ra-counts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ra-counts li { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 4px 10px; font-size: 13px; }
+.ra-counts li[data-count]:not([data-count='0']) { border-color: var(--warn); }
+.ra-ok { color: var(--ok); margin: 0; }
+.ra-error { color: var(--danger); margin: 0; }
+.ra-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ra-report { display: grid; gap: var(--space-4); }
+.ra-report-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.ra-report-head h2 { margin: 0; font-size: 20px; }
+.ra-report h3 { margin: 0 0 6px; font-size: 15px; }
+.ra-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px var(--space-3); margin: 0; }
+.ra-dl dd { margin: 0; font-variant-numeric: tabular-nums; }
+.ra-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.ra-table th, .ra-table td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+.ra-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ra-tier-counts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* 다시 읽기 실패 알림, 처리 중 버튼(aria-disabled: 포커스 유지), 링크형 버튼 최소 24px */
+.ra-stale { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3); border: 1px solid var(--warn); border-radius: var(--radius-sm); font-size: 13px; }
+.ra-link { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; background: none; border: 0; padding: 0 2px; color: var(--accent-text); font-size: 12px; text-decoration: underline; cursor: pointer; }
+.ra .btn[aria-disabled='true'], .ra-file input[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.ra-panel:focus { outline: none; }
+.ra-panel:focus-visible { outline: 2px solid var(--accent-edge); outline-offset: 4px; }
+.ra-method { font-size: 13px; }
+/* 검증 보고서의 문제 행 목록은 길어질 수 있어(같은 파일 재업로드 등) 표 영역 안에서 세로로 스크롤한다. */
+.ra-validation .table-wrap { max-height: min(60vh, 420px); overflow-y: auto; }
+@media (max-width: 960px) {
+  .ra-charts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .ra-kpis { grid-template-columns: minmax(0, 1fr); }
+}
+/* 인쇄: 주간 리포트가 화면에 있을 때만 사이트 머리글·바닥글·툴바·탭을 숨긴다. 가상 데이터 배너는 남긴다. */
+@media print {
+  body:has(.ra-report) .site-header,
+  body:has(.ra-report) .site-footer,
+  body:has(.ra-report) .skip-link,
+  body:has(.ra-report) .toolbar,
+  body:has(.ra-report) .how-it-works,
+  body:has(.ra-report) .toast-stack,
+  body:has(.ra-report) .page > a,
+  body:has(.ra-report) .ra-tabs,
+  body:has(.ra-report) .ra-no-print { display: none !important; }
+  body:has(.ra-report) { background: white; color: black; }
+  .ra-report section, .ra-table { break-inside: avoid; }
+}

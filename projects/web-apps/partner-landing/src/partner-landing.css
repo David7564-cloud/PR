@@ -1,0 +1,79 @@
+/* 모든 grid 열은 minmax(0, 1fr): 긴 코드·표가 문서 가로 넘침을 만들지 않게 한다. */
+.pl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.pl-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.pl-tabs [role='tab'], .pl-lang button { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.pl-tabs [role='tab'][aria-selected='true'], .pl-lang button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-edge); }
+.pl-panel { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.pl-small { font-size: 13px; margin: 0; }
+.pl-ok { color: var(--ok); font-weight: 600; }
+.pl-warn { color: var(--warn); font-weight: 600; }
+.pl-error { margin: 0; color: var(--danger); font-size: 12px; }
+.pl-link { background: none; border: 0; padding: 0; color: var(--accent-text); font-size: 13px; text-decoration: underline; cursor: pointer; }
+.pl-actions, .pl-row-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.pl-row-actions { gap: var(--space-3); }
+.pl-landing-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.pl-lang { display: flex; flex-wrap: wrap; gap: 4px; }
+.pl-landing { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-4); overflow-wrap: anywhere; }
+.pl-notice { margin: 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--warn); background: var(--panel); font-size: 13px; }
+.pl-hero { display: grid; gap: var(--space-2); justify-items: start; }
+.pl-hero h3 { margin: 0; font-size: clamp(22px, 4vw, 32px); }
+.pl-eyebrow { margin: 0; color: var(--accent-text); font-weight: 600; font-size: 13px; }
+.pl-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.pl-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pl-tile { padding: var(--space-3); display: grid; gap: 6px; }
+.pl-tile h5, .pl-tile p { margin: 0; }
+.pl-case-label { color: var(--muted); font-size: 12px; }
+.pl-faq { border-bottom: 1px solid var(--line); padding: var(--space-2) 0; }
+.pl-faq summary { cursor: pointer; font-weight: 600; }
+.pl-apply { display: grid; gap: var(--space-2); padding: var(--space-4); }
+.pl-apply h4, .pl-apply p { margin: 0; }
+.pl-local-notice { font-size: 13px; padding: var(--space-2) var(--space-3); border: 1px dashed var(--line); border-radius: var(--radius-sm); }
+.pl-form { display: grid; gap: var(--space-2); }
+.pl-form label, .pl-register label, .pl-qr-panel label { display: grid; gap: 4px; font-size: 13px; }
+.pl-form input, .pl-form select, .pl-form textarea, .pl-register input, .pl-qr-panel select { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; }
+.pl-form .pl-check { display: flex; gap: var(--space-2); align-items: flex-start; }
+.pl-form .pl-check input { width: auto; margin-top: 3px; }
+.pl-failed { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; color: var(--danger); }
+.pl-failed p { margin: 0; }
+.pl-qr-screen { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-4); align-items: start; }
+.pl-qr-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
+.pl-register { display: grid; gap: var(--space-2); padding: var(--space-4); }
+.pl-register h3 { margin: 0; }
+.pl-register form { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: end; }
+.pl-register form label { flex: 1 1 200px; }
+.pl-qr-panel { display: grid; gap: var(--space-2); padding: var(--space-4); justify-items: start; min-width: 0; }
+.pl-qr-panel h3 { margin: 0; }
+.pl-qr-panel code { overflow-wrap: anywhere; }
+.pl-qr { max-width: 100%; height: auto; border-radius: 4px; }
+.pl-stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.pl-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.pl-kpis > div { padding: var(--space-3); }
+.pl-kpis dt { color: var(--muted); font-size: 13px; }
+.pl-kpis dd { margin: 0; font-size: 26px; font-weight: 800; }
+.pl-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+@media (max-width: 960px) {
+  .pl-qr-screen, .pl-charts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .pl-grid, .pl-grid-2, .pl-kpis { grid-template-columns: minmax(0, 1fr); }
+  .pl-landing { padding: var(--space-3); }
+}
+/* 상태 줄·다시 읽기 실패 알림 */
+.pl-note { margin: 0; }
+.pl-visit { min-height: 1.4em; overflow-wrap: anywhere; }
+.pl-stale { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--warn); border-radius: var(--radius-sm); color: var(--warn); font-size: 13px; }
+.pl-stale span { overflow-wrap: anywhere; }
+/* 처리 중 버튼(aria-disabled, 포커스는 유지) */
+.pl .btn[aria-disabled='true'], .pl-link[aria-disabled='true'] { opacity: 0.55; cursor: progress; }
+/* 포커스를 받는 화면 루트·탭 패널 */
+.pl-panel:focus-visible, .pl-qr-screen:focus-visible, .pl-stats:focus-visible { outline: 2px solid var(--accent-edge); outline-offset: 4px; border-radius: var(--radius-sm); }
+.pl-link:focus-visible, .pl-tabs [role='tab']:focus-visible, .pl-lang button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.pl-link { min-height: 24px; }
+/* QR 은 테마와 무관하게 흰 바탕. 다크 테마에서도 사방 여백이 밝게 보이도록 SVG 자체가 흰 사각형을 그린다. */
+.pl-qr { background: #ffffff; }
+@media (prefers-reduced-motion: no-preference) {
+  .pl-tabs [role='tab'], .pl-lang button { transition: background-color 0.15s ease, color 0.15s ease; }
+}
+/* 랜딩 제목은 탭 패널 h2 아래로 한 단계씩 내렸다(히어로 h3·구역 h4·카드 h5). 보이는 크기는 예전 단계(h3 17px·카드 기본)를 유지한다. */
+.pl-landing h4, .pl-apply h4 { font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; margin: 0 0 var(--space-2); }
+.pl-tile h5 { font-size: 16px; font-weight: 700; }

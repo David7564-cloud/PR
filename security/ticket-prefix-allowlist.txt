@@ -1,0 +1,11 @@
+# business-ticket-key 규칙에서 티켓 키로 보지 않을 대문자 접두어. 한 줄에 하나.
+# 표준·규격 이름처럼 업무 티켓이 아닌 것이 확실한 접두어만 넣는다.
+DEMO
+ISO
+RFC
+SHA
+UTF
+CVE
+WCAG
+TLS
+ES

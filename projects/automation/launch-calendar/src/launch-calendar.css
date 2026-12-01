@@ -1,0 +1,74 @@
+/* 모든 grid 열은 minmax(0, 1fr): 칸반의 min-content 폭이 문서 가로 넘침을 만들지 않게 한다. */
+.lc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.lc-head { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; align-items: center; }
+.lc-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.lc-tabs [role='tab'] { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.lc-tabs [role='tab'][aria-selected='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-edge); }
+.lc-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.lc-panel { min-width: 0; }
+.lc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-4); align-items: start; }
+.lc-main, .lc-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
+.lc-board-wrap { position: relative; overflow-x: auto; padding-bottom: var(--space-2); }
+.lc-board { display: grid; grid-template-columns: repeat(6, minmax(200px, 1fr)); gap: var(--space-3); }
+.lc-col { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-2); min-height: 160px; }
+.lc-col.is-over { border-color: var(--accent-text); }
+.lc-col h3 { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 14px; }
+.lc-col ul, .lc-due ul, .lc-inbox-list, .lc-dups { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.lc-card { display: grid; gap: 6px; padding: var(--space-2); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: grab; }
+.lc-card h4 { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.lc-card p { margin: 0; font-size: 12px; }
+.lc-card select { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+.lc-card-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* 터치 대상 최소 24px(WCAG 2.5.8). */
+.lc-link { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; background: none; border: 0; padding: 0 2px; color: var(--accent-text); font-size: 12px; text-decoration: underline; cursor: pointer; }
+.lc-link[aria-disabled='true'], .btn[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.lc-move { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; }
+.lc-col h3:focus-visible, .lc-inbox h3:focus-visible, .lc-panel:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.lc-panel:focus:not(:focus-visible) { outline: none; }
+.lc-stale { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3); border: 1px solid var(--warn); border-radius: var(--radius-sm); font-size: 13px; }
+.lc-layout-full { grid-column: 1 / -1; }
+/* 라이브 영역은 비어 있어도 접근성 트리에 남겨 둔다(display:none 금지). */
+.lc-live { margin: 0; min-height: 1em; }
+.lc-inbox h3 { margin: 0; }
+.lc-due { padding: var(--space-3); }
+.lc-due li { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 13px; }
+.lc-overdue { color: var(--danger); font-weight: 600; }
+.lc-calendar { position: relative; display: grid; gap: var(--space-2); }
+.lc-cal-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.lc-cal-head h3 { margin: 0; }
+.lc-cal-wrap { position: relative; min-width: 0; }
+.lc-cal { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.lc-cal th, .lc-cal td { border: 1px solid var(--line); vertical-align: top; padding: 4px; font-size: 12px; overflow: hidden; }
+.lc-cal td { height: 84px; }
+.lc-day { display: block; color: var(--muted); }
+.lc-today { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+.lc-cal-item { display: block; width: 100%; margin-top: 2px; padding: 2px 4px; border: 0; border-radius: 4px; background: var(--soft); color: inherit; text-align: left; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.lc-form { display: grid; gap: var(--space-3); }
+.lc-form input, .lc-form select, .lc-form textarea { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; }
+.lc-form input[type='radio'], .lc-form input[type='checkbox'] { width: auto; }
+.lc-mode { display: flex; flex-wrap: wrap; gap: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); }
+.lc-check { display: flex; gap: var(--space-2); align-items: center; font-size: 13px; }
+.lc-error { margin: 0; color: var(--danger); font-size: 12px; }
+.lc-form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+.lc-history { display: grid; gap: var(--space-2); padding-left: 1.2em; }
+.lc-inbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.lc-inbox-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.lc-inbox-bar p { margin: 0; }
+.lc-inbox-item { display: grid; gap: var(--space-2); padding: var(--space-3); }
+.lc-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 0; font-size: 12px; }
+.lc-quote { margin: 0; padding-left: var(--space-3); border-left: 3px solid var(--line); font-size: 13px; overflow-wrap: anywhere; }
+.lc-extract { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; font-size: 13px; }
+.lc-low, .lc-dup { color: var(--warn); font-weight: 600; }
+.lc-dup { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.lc-inbox-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.lc-sync { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); }
+.lc-sync-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.lc-sync-head h3 { margin: 0; }
+@media (max-width: 960px) {
+  .lc-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .lc-cal th, .lc-cal td { padding: 2px; }
+  .lc-cal td { height: 56px; }
+  .lc-cal-item { font-size: 10px; }
+}

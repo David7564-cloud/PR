@@ -1,0 +1,23 @@
+{
+  "id": "fixture-beta",
+  "type": "case-study",
+  "category": "monitoring",
+  "order": 2,
+  "title": { "ko": "[Fixture] Beta 모니터", "en": "[Fixture] Beta Monitor" },
+  "summary": { "ko": "테스트용 가상 사례", "en": "Fictional case study for tests" },
+  "problem": { "ko": "테스트 문제", "en": "Test problem" },
+  "solution": { "ko": "테스트 해결", "en": "Test solution" },
+  "features": [{ "id": "watch", "kind": "live", "label": { "ko": "감시", "en": "Watch" } }],
+  "stack": ["Python"],
+  "capabilities": ["process-automation"],
+  "workflow": {
+    "input": { "ko": "목록", "en": "List" },
+    "processing": { "ko": "비교", "en": "Diff" },
+    "agent": { "ko": "없음", "en": "None" },
+    "validation": { "ko": "재시도", "en": "Retry" },
+    "output": { "ko": "알림", "en": "Alert" },
+    "feedback": { "ko": "임계값", "en": "Threshold" }
+  },
+  "contribution": { "me": [], "ai": [], "addedForPortfolio": [] },
+  "gate": { "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true, "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": false }
+}

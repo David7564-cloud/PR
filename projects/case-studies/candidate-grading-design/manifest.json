@@ -1,0 +1,64 @@
+{
+  "id": "candidate-grading-design",
+  "type": "case-study",
+  "category": "ai-agents",
+  "secondaryCategories": ["business-ops"],
+  "featured": false,
+  "order": 210,
+  "title": { "ko": "후보 평가 AI 등급 (설계 단계)", "en": "AI Candidate Grading (design stage)" },
+  "summary": {
+    "ko": "파트너·콘텐츠 후보 카드를 여러 평가 항목으로 점수화하고 AI 가 추정 등급과 근거를 제안하는 흐름을 설계한 사례입니다. 설계까지 마쳤고 구현·운영되지 않았습니다.",
+    "en": "A design for scoring partner and content candidate cards on several criteria, with AI proposing an estimated grade and its reasons. The design was completed, but it has not been built or operated."
+  },
+  "problem": {
+    "ko": "후보 검토 결과가 자유 서술 위주라 후보끼리 비교하거나 등급의 근거를 다시 확인하기 어려운 문제를 다루려 했습니다.",
+    "en": "The design aimed at a common problem: review notes are mostly free text, so candidates are hard to compare and the reasons behind a grade are hard to trace."
+  },
+  "solution": {
+    "ko": "후보 카드에 평가 항목별 점수 칸을 두고, AI 가 카드 내용으로 추정 등급과 근거를 제안하는 흐름을 설계했습니다. 추정 등급은 담당자의 등급 판정을 돕는 참고값으로 두었습니다.",
+    "en": "The design adds a score field per criterion to each candidate card and has AI propose an estimated grade with reasons from the card. The estimate is meant as a reference for the reviewer's own grading."
+  },
+  "features": [
+    { "id": "score-items", "kind": "simulated", "label": { "ko": "카드의 평가 항목별 점수화(설계)", "en": "Score per criterion on each card (design)" } },
+    { "id": "ai-estimate", "kind": "simulated", "label": { "ko": "AI 추정 등급과 근거 제안(설계)", "en": "AI-estimated grade with reasons (design)" } },
+    { "id": "reviewer-reference", "kind": "simulated", "label": { "ko": "담당자 등급 판정의 참고값으로 표시(설계)", "en": "Shown as a reference for the reviewer's grading (design)" } }
+  ],
+  "automations": [],
+  "stack": ["Workflow design", "Markdown"],
+  "aiUsage": [],
+  "capabilities": ["problem-definition", "requirements", "workflow-design"],
+  "workflow": {
+    "input": { "ko": "후보 카드(기본 정보·검토 메모)", "en": "Candidate card (basic info and review notes)" },
+    "processing": { "ko": "설계: 평가 항목별 점수화", "en": "Design: scoring per criterion" },
+    "agent": { "ko": "설계: AI 가 추정 등급과 근거 제안(구현 안 됨)", "en": "Design: AI proposes an estimated grade and reasons (not built)" },
+    "validation": { "ko": "설계: 담당자가 추정값을 참고해 등급 판정", "en": "Design: the reviewer grades with the estimate as a reference" },
+    "output": { "ko": "설계: 항목별 점수와 등급 근거가 카드에 남음", "en": "Design: per-criterion scores and grade reasons stay on the card" },
+    "feedback": { "ko": "구현 전이라 운영 피드백 없음", "en": "Not built, so no operating feedback yet" }
+  },
+  "architecture": {
+    "nodes": [
+      { "id": "card", "label": { "ko": "후보 카드", "en": "Candidate card" } },
+      { "id": "criteria", "label": { "ko": "평가 항목 점수", "en": "Criteria scores" } },
+      { "id": "estimate", "label": { "ko": "AI 추정 등급(설계)", "en": "AI estimate (design)" } },
+      { "id": "review", "label": { "ko": "담당자 판정", "en": "Reviewer grading" } },
+      { "id": "grade", "label": { "ko": "등급·근거 기록", "en": "Grade and reasons" } }
+    ],
+    "edges": [["card", "criteria"], ["criteria", "estimate"], ["estimate", "review"], ["review", "grade"]]
+  },
+  "contribution": {
+    "me": [
+      { "ko": "평가 항목과 점수화 방식 정의", "en": "Defined the criteria and the scoring approach" },
+      { "ko": "AI 추정 등급이 들어갈 검토 흐름 설계", "en": "Designed the review flow that includes the AI-estimated grade" }
+    ],
+    "ai": [{ "ko": "AI 코딩 에이전트로 설계 문서 정리 지원", "en": "An AI coding agent helped organize the design document" }],
+    "addedForPortfolio": [{ "ko": "공개용으로 일반화한 사례 서술", "en": "Generalized write-up for this portfolio" }]
+  },
+  "lessons": [
+    { "ko": "AI 추정값과 사람의 판정을 나눠 두면 책임과 근거가 분명해진다", "en": "Keeping AI estimates separate from the human decision keeps ownership and reasons clear" },
+    { "ko": "평가 항목을 먼저 고정해야 AI 추정을 검증할 기준이 생긴다", "en": "Criteria must be fixed first to have a basis for checking AI estimates" }
+  ],
+  "gate": {
+    "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true,
+    "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": true
+  }
+}

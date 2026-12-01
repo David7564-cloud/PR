@@ -1,0 +1,10 @@
+Copyright (c) 2026 David. All rights reserved.
+
+The source code, documents and images in this repository are published for
+viewing as a portfolio. No license is granted to copy, modify, distribute or
+use them, except as permitted by law or by written permission from the author.
+
+Third-party components keep their own licenses:
+- Paperlogy font files in shared/design-system/fonts/ are licensed under the
+  SIL Open Font License, Version 1.1 (see shared/design-system/fonts/LICENSE.txt).
+- npm dependencies are licensed under their own terms (see package-lock.json).

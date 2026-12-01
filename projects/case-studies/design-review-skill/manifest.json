@@ -1,0 +1,70 @@
+{
+  "id": "design-review-skill",
+  "type": "case-study",
+  "category": "dev-productivity",
+  "secondaryCategories": ["ai-agents"],
+  "featured": false,
+  "order": 200,
+  "title": { "ko": "디자인 검수 스킬", "en": "Design Review Skill" },
+  "summary": {
+    "ko": "기존 웹 화면의 디자인 검수·개선을 AI 코딩 에이전트가 정해진 단계 순서로 진행하도록 묶은 에이전트 스킬(지시 문서) 사례입니다.",
+    "en": "An agent skill (an instruction document) that makes an AI coding agent review and improve the design of an existing web page in a fixed order of stages."
+  },
+  "problem": {
+    "ko": "디자인 검수를 요청할 때마다 볼 항목과 순서가 달라 접근성·반응형·모션 같은 항목이 빠지거나, 확인 없이 파일을 한 번에 크게 고치는 일이 생겼습니다.",
+    "en": "Each design review request was handled in a different order, so items such as accessibility, responsive layout or motion were skipped, or a file was rewritten in one large change without checking."
+  },
+  "solution": {
+    "ko": "검수 요청이 오면 먼저 화면을 휴대폰·태블릿·데스크톱 폭으로 렌더하고 측정해 심각도가 붙은 발견 사항과 단계 계획을 만든 뒤, 멈춰서 사람의 진행 결정을 받습니다. 그다음 토큰 → 컴포넌트 → 페이지 위계 → 반응형 → 모션 → 접근성 점검 순서로 한 단계씩 고치고, 단계마다 다시 렌더해 확인합니다.",
+    "en": "For each request the agent first renders the page at phone, tablet and desktop widths, measures it, and writes findings with severity plus a stage plan, then stops for a person to decide whether to proceed. After that it fixes one stage at a time (tokens, components, page hierarchy, responsive layout, motion, then an accessibility check) and re-renders after every stage."
+  },
+  "features": [
+    { "id": "stage-order", "kind": "live", "label": { "ko": "고정된 단계 순서(검수 → 토큰 → 컴포넌트 → 페이지 → 반응형 → 모션 → 점검)", "en": "Fixed stage order (audit → tokens → components → page → responsive → motion → check)" } },
+    { "id": "render-evidence", "kind": "live", "label": { "ko": "세 가지 화면 폭으로 렌더·측정한 근거로 판단", "en": "Judgments based on renders and measurements at three widths" } },
+    { "id": "audit-gate", "kind": "live", "label": { "ko": "검수 보고서 전에는 수정하지 않고, 보고 뒤 사람이 진행을 결정", "en": "No edits before the audit report; a person decides whether to proceed" } },
+    { "id": "stage-verify", "kind": "live", "label": { "ko": "단계마다 한 가지만 고치고 다시 렌더해 확인", "en": "One concern per stage, re-rendered after each" } }
+  ],
+  "automations": ["render-evidence", "stage-verify"],
+  "stack": ["Markdown", "AI coding agent", "Browser automation"],
+  "aiUsage": [
+    { "origin": "original", "text": { "ko": "AI 코딩 에이전트가 스킬 지시에 따라 화면을 렌더·측정하고 단계별로 검사·수정합니다", "en": "An AI coding agent follows the skill to render and measure the page, then checks and fixes it stage by stage" } }
+  ],
+  "capabilities": ["prompt-design", "agent-use", "workflow-design", "process-automation"],
+  "workflow": {
+    "input": { "ko": "검수 요청과 대상 웹 화면", "en": "A review request and the target web page" },
+    "processing": { "ko": "정해진 단계 순서대로 하위 검사·수정 실행", "en": "Sub-checks and fixes run in the fixed stage order" },
+    "agent": { "ko": "AI 코딩 에이전트가 스킬 지시대로 렌더·측정·수정", "en": "An AI coding agent renders, measures and fixes as the skill instructs" },
+    "validation": { "ko": "수정 전 사람의 진행 결정, 단계마다 다시 렌더해 확인", "en": "A person decides before any fix; each stage is re-rendered and checked" },
+    "output": { "ko": "심각도가 붙은 발견 사항, 단계별 수정, 전후 비교 보고서", "en": "Findings with severity, per-stage fixes and a before/after report" },
+    "feedback": { "ko": "마지막 점검 단계에서 세 가지 폭으로 다시 캡처하고 남은 항목을 기록", "en": "The final check re-captures three widths and records open items" }
+  },
+  "architecture": {
+    "nodes": [
+      { "id": "request", "label": { "ko": "검수 요청", "en": "Review request" } },
+      { "id": "render", "label": { "ko": "화면 렌더·측정", "en": "Render and measure" } },
+      { "id": "audit", "label": { "ko": "검수 보고서", "en": "Audit report" } },
+      { "id": "approval", "label": { "ko": "사람의 진행 결정", "en": "Human go-ahead" } },
+      { "id": "stages", "label": { "ko": "단계별 수정", "en": "Staged fixes" } },
+      { "id": "verify", "label": { "ko": "다시 렌더해 확인", "en": "Re-render check" } },
+      { "id": "final", "label": { "ko": "최종 점검·보고", "en": "Final check and report" } }
+    ],
+    "edges": [["request", "render"], ["render", "audit"], ["audit", "approval"], ["approval", "stages"], ["stages", "verify"], ["verify", "stages"], ["verify", "final"]]
+  },
+  "contribution": {
+    "me": [
+      { "ko": "검수 단계와 순서, 단계별 완료 기준 설계", "en": "Designed the stages, their order and per-stage exit criteria" },
+      { "ko": "수정 전 멈춤 지점과 보고서 형식 정의", "en": "Defined the stop point before edits and the report format" }
+    ],
+    "ai": [{ "ko": "AI 코딩 에이전트가 스킬 문서 작성을 돕고 실제 검수를 실행", "en": "An AI coding agent helped write the skill and runs the reviews" }],
+    "addedForPortfolio": [{ "ko": "공개용으로 일반화한 사례 서술", "en": "Generalized write-up for this portfolio" }]
+  },
+  "lessons": [
+    { "ko": "검사 순서를 고정하면 빠지는 항목이 줄고 결과를 비교하기 쉬워진다", "en": "A fixed order of checks means fewer skipped items and comparable results" },
+    { "ko": "수정 전에 멈춤 지점을 두면 범위를 먼저 합의할 수 있어 되돌림이 줄어든다", "en": "A stop point before edits lets the scope be agreed first, which reduces rework" },
+    { "ko": "수정 뒤 다시 렌더한 화면과 측정값만 완료 근거로 삼는다", "en": "Only a fresh render and measurements after a fix count as proof that it is done" }
+  ],
+  "gate": {
+    "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true,
+    "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": true
+  }
+}

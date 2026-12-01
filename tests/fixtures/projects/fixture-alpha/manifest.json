@@ -1,0 +1,43 @@
+{
+  "id": "fixture-alpha",
+  "type": "live-demo",
+  "category": "analytics",
+  "featured": true,
+  "order": 1,
+  "route": "/demo/fixture-alpha",
+  "title": { "ko": "[Fixture] Alpha 분석", "en": "[Fixture] Alpha Analytics" },
+  "summary": { "ko": "테스트용 가상 분석 데모", "en": "Fictional analytics demo for tests" },
+  "problem": { "ko": "테스트 문제", "en": "Test problem" },
+  "solution": { "ko": "테스트 해결", "en": "Test solution" },
+  "features": [
+    { "id": "chart", "kind": "live", "label": { "ko": "차트", "en": "Chart" } },
+    { "id": "report-mail", "kind": "simulated", "label": { "ko": "리포트 메일", "en": "Report mail" } }
+  ],
+  "automations": ["report-mail"],
+  "stack": ["React", "TypeScript"],
+  "aiUsage": [{ "origin": "added", "text": { "ko": "요약 시뮬레이션", "en": "Summary simulation" } }],
+  "capabilities": ["data-processing", "workflow-design"],
+  "workflow": {
+    "input": { "ko": "CSV", "en": "CSV" },
+    "processing": { "ko": "검증", "en": "Validate" },
+    "agent": { "ko": "요약", "en": "Summarize" },
+    "validation": { "ko": "스키마 검사", "en": "Schema check" },
+    "output": { "ko": "대시보드", "en": "Dashboard" },
+    "feedback": { "ko": "필터 조정", "en": "Filter tuning" }
+  },
+  "architecture": {
+    "nodes": [
+      { "id": "ui", "label": { "ko": "UI", "en": "UI" } },
+      { "id": "api", "label": { "ko": "Mock API", "en": "Mock API" } }
+    ],
+    "edges": [["ui", "api"]]
+  },
+  "contribution": {
+    "me": [{ "ko": "문제 정의", "en": "Problem definition" }],
+    "ai": [{ "ko": "코드 작성 지원", "en": "Coding assistance" }],
+    "addedForPortfolio": [{ "ko": "가상 데이터", "en": "Synthetic data" }]
+  },
+  "lessons": [{ "ko": "테스트 교훈", "en": "Test lesson" }],
+  "tests": { "unit": 3, "e2e": 1, "updated": "2026-11-29" },
+  "gate": { "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true, "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": false }
+}

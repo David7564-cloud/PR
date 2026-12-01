@@ -1,0 +1,50 @@
+{
+  "name": "david-ai-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "registry": "tsx scripts/build-registry.ts --mode production",
+    "registry:dev": "tsx scripts/build-registry.ts --mode development",
+    "dev": "npm run registry:dev && vite",
+    "build": "npm run registry && tsc --noEmit && vite build",
+    "build:e2e": "tsx scripts/build-registry.ts --mode production --e2e && tsc --noEmit && vite build --mode e2e",
+    "preview": "vite preview",
+    "preview:e2e": "vite preview --mode e2e",
+    "pretypecheck": "npm run registry:dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "security": "tsx scripts/security-check.ts",
+    "new:project": "tsx scripts/new-project.ts",
+    "standalone": "tsx scripts/standalone-check.ts",
+    "docs": "tsx scripts/generate-docs.ts",
+    "screenshots": "tsx scripts/screenshots.ts",
+    "export:public": "tsx scripts/export-public.ts",
+    "export:candidate": "tsx scripts/export-public.ts --candidate --out ../david-ai-portfolio-publish --replace"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "fake-indexeddb": "^6.0.0",
+    "jsdom": "^25.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

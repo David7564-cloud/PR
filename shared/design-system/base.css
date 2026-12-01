@@ -1,0 +1,38 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+}
+/* 첫 렌더에는 전환 효과를 주지 않는다(테마 깜빡임 방지). ThemeProvider 가 마운트 뒤 클래스를 붙인다. */
+html.theme-ready body { transition: background 0.25s var(--ease), color 0.25s var(--ease); }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.03em; margin: 0 0 var(--space-3); }
+h1 { font-size: clamp(30px, 4.2vw, 54px); font-weight: 800; }
+h2 { font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; }
+h3 { font-size: 17px; font-weight: 800; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--accent-text); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--space-8); }
+.muted { color: var(--muted); }
+.kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--accent-text); text-transform: uppercase; }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  border: 1px solid var(--accent-edge); background: var(--accent); color: var(--accent-ink);
+  font-weight: 600; font-size: 14px; padding: 10px 16px; border-radius: var(--radius-sm);
+  cursor: pointer; text-decoration: none;
+}
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+.skip-link:focus { left: 8px; }
+@media (max-width: 720px) { .container { padding: 0 var(--space-4); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
