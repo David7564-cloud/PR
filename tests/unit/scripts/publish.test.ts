@@ -83,6 +83,20 @@ describe('selectExportFiles (허용 목록)', () => {
   });
 });
 
+describe('Pages 배포 워크플로', () => {
+  it('Pages 워크플로 한 파일만 싣고 .github 의 다른 파일은 뺀다', () => {
+    const { include, exclude } = selectExportFiles(['.github/workflows/pages.yml', '.github/workflows/other.yml', '.github/CODEOWNERS']);
+    expect(include).toEqual(['.github/workflows/pages.yml']);
+    expect(exclude).toEqual(['.github/CODEOWNERS', '.github/workflows/other.yml']);
+  });
+  it('워크플로는 빌드 결과(dist)만 올리고 비공개 금칙어 목록이나 비밀값을 쓰지 않는다', () => {
+    const yml = readFileSync('.github/workflows/pages.yml', 'utf8');
+    expect(yml).toMatch(/npm run build/);
+    expect(yml).toMatch(/path: dist/);
+    expect(yml).not.toMatch(/secrets\.|denylist|security-check/i);
+  });
+});
+
 describe('데모 로더 검사', () => {
   it('demos.ts 의 지연 로더 id 를 읽는다', () => {
     const src = "export const demoLoaders = {\n  'a-demo': () => import('x'),\n  'b-demo': () => import('y'),\n};";

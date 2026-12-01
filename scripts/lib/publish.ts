@@ -8,7 +8,7 @@ export const EXPORT_MARKER = 'david-portfolio-export';
 /** 공개 저장소에 싣는 폴더(접두어)와 루트 파일. 나머지 추적 파일은 싣지 않는다. */
 export const EXPORT_DIRS = ['apps/', 'docs/', 'projects/', 'screenshots/', 'scripts/', 'security/', 'shared/', 'synthetic-data/', 'tests/'] as const;
 export const EXPORT_FILES = [
-  '.env.example', '.gitattributes', '.gitignore', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'README.md', 'package-lock.json', 'package.json',
+  '.env.example', '.gitattributes', '.github/workflows/pages.yml', '.gitignore', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'README.md', 'package-lock.json', 'package.json',
   'playwright.config.ts', 'security-check.bat', 'setup.bat', 'start.bat', 'test.bat', 'tsconfig.json', 'vite.config.ts', 'vitest.config.ts',
 ] as const;
 // 작업 문서 이름은 조각으로 만든다. 이 파일도 export 에 실리고, 실리는 파일은 그 이름을 담지 않아야 한다(WORK_DOC_REF).
