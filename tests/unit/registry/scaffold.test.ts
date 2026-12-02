@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { isReady } from '@shared/registry/aggregate';
-import { scaffoldProject } from '@shared/registry/scaffold';
-import { parseManifest, type Category } from '@shared/registry/schema';
+import { manifestTemplate, scaffoldProject } from '@shared/registry/scaffold';
+import { parseManifest, PLACEHOLDER, type Category } from '@shared/registry/schema';
 
 const temps: string[] = [];
 const tempDir = () => {
@@ -29,6 +29,22 @@ describe('scaffoldProject', () => {
       expect(isReady(r.manifest)).toBe(false);
     }
     expect(existsSync(join(dir, 'CHECKLIST.md'))).toBe(true);
+  });
+  it('새 템플릿은 개편 필드를 자리표시자로 채운다', () => {
+    const m = manifestTemplate('new-demo', 'analytics', 'live-demo') as Record<string, { evidenceReference?: string }>;
+    expect(parseManifest(m).ok).toBe(true);
+    expect(m.status.evidenceReference).toBe(PLACEHOLDER.ko);
+    const c = manifestTemplate('new-case', 'analytics', 'case-study') as Record<string, unknown>;
+    expect(parseManifest(c).ok).toBe(true);
+    expect(c.focusAreas).toBeDefined();
+    expect(c.story).toBeDefined();
+  });
+  it('템플릿 결정은 대안을 미리 채우지 않고 향후 개선은 빈 배열이다(근거 있는 것만 적는 규칙)', () => {
+    const m = manifestTemplate('new-demo', 'analytics', 'live-demo') as {
+      story: { decisions: Array<Record<string, unknown>>; future: unknown[] };
+    };
+    expect(m.story.decisions[0]).not.toHaveProperty('alternatives');
+    expect(m.story.future).toEqual([]);
   });
   it('사례는 case-studies 폴더, route 없음', () => {
     const cwd = tempDir();

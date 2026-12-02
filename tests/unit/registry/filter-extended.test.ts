@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { selectEntries } from '@shared/registry/aggregate';
-import { filterEntries, stacksIn, typesIn } from '@shared/registry/filter';
+import { filterEntries, focusAreasIn, stacksIn, typesIn } from '@shared/registry/filter';
+import type { RegistryEntry } from '@shared/registry/aggregate';
 import { parseManifest, type Manifest } from '@shared/registry/schema';
 import { makeManifest } from './helpers';
 
@@ -40,5 +41,21 @@ describe('상태(유형)·기술 필터', () => {
     expect(typesIn(entries.filter((e) => e.type === 'live-demo'))).toEqual(['live-demo']);
     // 두 항목 모두 stack 을 덮어써서 헬퍼 기본값(TypeScript)은 없다.
     expect(stacksIn(entries)).toEqual(['Chart.js', 'Python', 'React']);
+  });
+});
+
+const fe = (id: string, focusAreas?: string[]) =>
+  ({ ...makeManifest({ id, route: `/demo/${id}` }), focusAreas, ready: true, sourceDir: `projects/x/${id}`, secondaryCategories: [], featured: false, order: 1, lessons: [] }) as unknown as RegistryEntry;
+
+describe('focus 필터', () => {
+  const list = [fe('a', ['automation', 'business']), fe('b', ['data-analytics']), fe('c')];
+  it('all·미지정이면 전체', () => {
+    expect(filterEntries(list, { category: 'all', query: '', focus: 'all' }).map((e) => e.id)).toEqual(['a', 'b', 'c']);
+  });
+  it('focus 로 거르고 focusAreas 없는 항목은 빠진다', () => {
+    expect(filterEntries(list, { category: 'all', query: '', focus: 'business' }).map((e) => e.id)).toEqual(['a']);
+  });
+  it('focusAreasIn 은 정의 순서로 쓰인 값만', () => {
+    expect(focusAreasIn(list)).toEqual(['business', 'automation', 'data-analytics']);
   });
 });

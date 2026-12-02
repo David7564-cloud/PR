@@ -3,20 +3,81 @@
   "type": "live-demo",
   "category": "ai-agents",
   "route": "/demo/fixture-gamma",
-  "title": { "ko": "[Fixture] Gamma 준비중", "en": "[Fixture] Gamma WIP" },
-  "summary": { "ko": "게이트 미완", "en": "Gate incomplete" },
-  "problem": { "ko": "-", "en": "-" },
-  "solution": { "ko": "-", "en": "-" },
-  "features": [{ "id": "agent", "kind": "simulated", "label": { "ko": "에이전트", "en": "Agent" } }],
-  "stack": ["React"],
-  "workflow": {
-    "input": { "ko": "-", "en": "-" },
-    "processing": { "ko": "-", "en": "-" },
-    "agent": { "ko": "-", "en": "-" },
-    "validation": { "ko": "-", "en": "-" },
-    "output": { "ko": "-", "en": "-" },
-    "feedback": { "ko": "-", "en": "-" }
+  "title": {
+    "ko": "[Fixture] Gamma 준비중",
+    "en": "[Fixture] Gamma WIP"
   },
-  "contribution": { "me": [], "ai": [], "addedForPortfolio": [] },
-  "gate": { "registered": true, "permission": false, "securityScan": false, "generalized": false, "reimplemented": false, "syntheticData": false, "demo": false, "listed": false, "tested": false, "publishApproved": false }
+  "summary": {
+    "ko": "게이트 미완",
+    "en": "Gate incomplete"
+  },
+  "problem": {
+    "ko": "-",
+    "en": "-"
+  },
+  "solution": {
+    "ko": "-",
+    "en": "-"
+  },
+  "features": [
+    {
+      "id": "agent",
+      "kind": "simulated",
+      "label": {
+        "ko": "에이전트",
+        "en": "Agent"
+      }
+    }
+  ],
+  "stack": [
+    "React"
+  ],
+  "workflow": {
+    "input": {
+      "ko": "-",
+      "en": "-"
+    },
+    "processing": {
+      "ko": "-",
+      "en": "-"
+    },
+    "agent": {
+      "ko": "-",
+      "en": "-"
+    },
+    "validation": {
+      "ko": "-",
+      "en": "-"
+    },
+    "output": {
+      "ko": "-",
+      "en": "-"
+    },
+    "feedback": {
+      "ko": "-",
+      "en": "-"
+    }
+  },
+  "contribution": {
+    "problem": [],
+    "requirements": [],
+    "design": [],
+    "rules": [],
+    "aiAssisted": [],
+    "verification": [],
+    "rebuild": [],
+    "unverified": []
+  },
+  "gate": {
+    "registered": true,
+    "permission": false,
+    "securityScan": false,
+    "generalized": false,
+    "reimplemented": false,
+    "syntheticData": false,
+    "demo": false,
+    "listed": false,
+    "tested": false,
+    "publishApproved": false
+  }
 }

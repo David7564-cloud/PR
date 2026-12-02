@@ -1,5 +1,7 @@
 # 스캐너 infra-url 규칙의 허용 호스트. 공개 사이트만 넣는다.
-# 형식: `host` = 모든 파일에서 허용, `<저장소 기준 파일 경로>:<host>` = 그 파일에서만 허용.
+# 형식: `host` = 모든 파일에서 허용, `<저장소 기준 파일 경로>:<host>` = 그 파일에서만 허용,
+# `<폴더>/:<host>` (`/` 로 끝남) = 그 폴더 아래 모든 파일에서 허용,
+# `url <전체 URL>` = 정확히 그 URL 하나만 모든 파일에서 허용(끝의 `/` 하나는 무시, 하위 경로·다른 계정은 불허).
 registry.npmjs.org
 www.w3.org
 # React 프로덕션 번들의 오류 안내 URL(공개). 번들 파일명은 해시라 파일 한정이 불가능하다.
@@ -10,3 +12,5 @@ package-lock.json:opencollective.com
 package-lock.json:tidelift.com
 # 번들 폰트의 라이선스 안내 URL(SIL OFL 1.1, 공개). 그 파일에서만 허용한다.
 shared/design-system/fonts/LICENSE.txt:scripts.sil.org
+# 공개 GitHub 연락처 링크(사용자 결정 2026-12-01). 정확한 프로필 URL 1개만 허용한다(호스트·경로 접두어 허용 없음).
+url https://github.com/David7564-cloud

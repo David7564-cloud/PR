@@ -1,15 +1,23 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import type { Denylist } from '@security/scanner/denylist';
-import type { Rule } from '@security/scanner/rules';
+import { readUrlAllowlist } from '@security/scanner/allowlist';
+import { createRules, type Rule } from '@security/scanner/rules';
 import { scanText } from '@security/scanner/scan';
 import type { RegistryFile } from '@shared/registry/aggregate';
 
 export const ROUTES = [
-  '/', '/projects', '/projects/fixture-alpha', '/projects/fixture-beta', '/projects/launch-calendar', '/projects/agent-office', '/projects/revenue-analytics', '/demo', '/demo/fixture-alpha',
-  '/demo/launch-calendar', '/demo/agent-office', '/demo/revenue-analytics', '/ai-automation', '/skills', '/architecture', '/case-studies', '/about', '/projects/market-watch', '/demo/market-watch', '/projects/partner-outreach', '/demo/partner-outreach', '/projects/partner-landing', '/demo/partner-landing',
+  '/', '/career', '/projects', '/projects/fixture-alpha', '/projects/fixture-beta', '/projects/launch-calendar', '/projects/agent-office', '/projects/revenue-analytics', '/projects/demos', '/demo', '/demo/fixture-alpha',
+  '/demo/launch-calendar', '/demo/agent-office', '/demo/revenue-analytics', '/impact', '/ai-automation', '/skills', '/architecture', '/ai-technology/automation', '/ai-technology/skills', '/ai-technology/architecture', '/ai-technology/quality', '/case-studies', '/about', '/projects/market-watch', '/demo/market-watch', '/projects/partner-outreach', '/demo/partner-outreach', '/projects/partner-landing', '/demo/partner-landing',
   '/projects/design-review-skill', '/projects/candidate-grading-design', '/no-such-page',
 ];
+
+/**
+ * E2E 화면 검사용 규칙. 호스트 허용은 비워 엄격하게 두고, 저장소 허용 목록의 정확한 URL(`url ` 줄)만 쓴다.
+ */
+export function createPageRules(): Rule[] {
+  return createRules({ urlHosts: [], exactUrls: readUrlAllowlist('security/url-allowlist.txt').exactUrls });
+}
 
 export const hashUrl = (path: string) => `/#${path}`;
 

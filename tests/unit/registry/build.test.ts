@@ -102,6 +102,48 @@ describe('buildRegistry', () => {
     expect(prod.file.entries).toEqual([]);
     expect(buildRegistry({ roots: [root], mode: 'development', cwd: root }).errors).toEqual([]);
   });
+  it('공개 대상(ready)에 focusAreas·status·story 가 없으면 오류', () => {
+    const root = tempDir('reg-');
+    const bare = JSON.parse(alpha) as Record<string, unknown>;
+    delete bare.focusAreas;
+    delete bare.status;
+    delete bare.story;
+    put(root, 'bare/manifest.json', JSON.stringify(bare));
+    for (const mode of ['production', 'development'] as const) {
+      const { file, errors } = buildRegistry({ roots: [root], mode, cwd: root });
+      expect(errors.join()).toContain('focusAreas·status·story');
+      expect(errors.join()).toContain('bare/manifest.json');
+      expect(file.entries).toEqual([]);
+    }
+  });
+  it('공개 대상(ready)은 빠진 필드만 알린다', () => {
+    const root = tempDir('reg-');
+    const partial = JSON.parse(alpha) as Record<string, unknown>;
+    delete partial.story;
+    put(root, 'partial/manifest.json', JSON.stringify(partial));
+    const { errors } = buildRegistry({ roots: [root], mode: 'production', cwd: root });
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('없음: story');
+  });
+  it('게이트 미완 항목은 새 필드가 없어도 통과', () => {
+    const root = tempDir('reg-');
+    const wip = JSON.parse(alpha) as Record<string, unknown>;
+    delete wip.focusAreas;
+    delete wip.status;
+    delete wip.story;
+    wip.gate = { ...(wip.gate as Record<string, boolean>), tested: false };
+    put(root, 'wip/manifest.json', JSON.stringify(wip));
+    const dev = buildRegistry({ roots: [root], mode: 'development', cwd: root });
+    expect(dev.errors).toEqual([]);
+    expect(dev.file.entries.map((e) => e.id)).toEqual(['fixture-alpha']);
+    expect(buildRegistry({ roots: [root], mode: 'production', cwd: root }).errors).toEqual([]);
+  });
+  it('fixture 는 개편 필드를 모두 갖춘다(gamma 제외)', () => {
+    for (const id of ['fixture-alpha', 'fixture-beta']) {
+      const m = JSON.parse(readFileSync(join(fixtures, id, 'manifest.json'), 'utf8')) as Record<string, unknown>;
+      expect([m.focusAreas, m.status, m.story].every((v) => v !== undefined), id).toBe(true);
+    }
+  });
   it('준비 안 된(not ready) 자리표시자 manifest 는 production 에서 조용히 제외', () => {
     const root = tempDir('reg-');
     const wip = JSON.parse(alpha) as Record<string, unknown>;

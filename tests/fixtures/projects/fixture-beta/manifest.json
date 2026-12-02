@@ -3,21 +3,139 @@
   "type": "case-study",
   "category": "monitoring",
   "order": 2,
-  "title": { "ko": "[Fixture] Beta 모니터", "en": "[Fixture] Beta Monitor" },
-  "summary": { "ko": "테스트용 가상 사례", "en": "Fictional case study for tests" },
-  "problem": { "ko": "테스트 문제", "en": "Test problem" },
-  "solution": { "ko": "테스트 해결", "en": "Test solution" },
-  "features": [{ "id": "watch", "kind": "live", "label": { "ko": "감시", "en": "Watch" } }],
-  "stack": ["Python"],
-  "capabilities": ["process-automation"],
-  "workflow": {
-    "input": { "ko": "목록", "en": "List" },
-    "processing": { "ko": "비교", "en": "Diff" },
-    "agent": { "ko": "없음", "en": "None" },
-    "validation": { "ko": "재시도", "en": "Retry" },
-    "output": { "ko": "알림", "en": "Alert" },
-    "feedback": { "ko": "임계값", "en": "Threshold" }
+  "title": {
+    "ko": "[Fixture] Beta 모니터",
+    "en": "[Fixture] Beta Monitor"
   },
-  "contribution": { "me": [], "ai": [], "addedForPortfolio": [] },
-  "gate": { "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true, "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": false }
+  "summary": {
+    "ko": "테스트용 가상 사례",
+    "en": "Fictional case study for tests"
+  },
+  "problem": {
+    "ko": "테스트 문제",
+    "en": "Test problem"
+  },
+  "solution": {
+    "ko": "테스트 해결",
+    "en": "Test solution"
+  },
+  "features": [
+    {
+      "id": "watch",
+      "kind": "live",
+      "label": {
+        "ko": "감시",
+        "en": "Watch"
+      }
+    }
+  ],
+  "stack": [
+    "Python"
+  ],
+  "capabilities": [
+    "process-automation"
+  ],
+  "focusAreas": [
+    "automation"
+  ],
+  "status": {
+    "implementationStatus": "design-only",
+    "demoMode": "none",
+    "aiIntegrationMode": "none",
+    "productionUsageStatus": "unknown",
+    "evidenceType": "design-doc",
+    "evidenceReference": "tests/fixtures/projects/fixture-beta",
+    "knownLimitations": [
+      {
+        "ko": "[Fixture] 설계 사례만 있음",
+        "en": "[Fixture] Design write-up only"
+      }
+    ]
+  },
+  "story": {
+    "context": {
+      "ko": "[Fixture] 테스트용 사례 상황",
+      "en": "[Fixture] Test case context"
+    },
+    "decisions": [
+      {
+        "decision": {
+          "ko": "[Fixture] 사례 결정",
+          "en": "[Fixture] Case decision"
+        },
+        "why": {
+          "ko": "[Fixture] 사례 이유",
+          "en": "[Fixture] Case reason"
+        },
+        "alternatives": {
+          "ko": "[Fixture] 사례 대안",
+          "en": "[Fixture] Case alternative"
+        }
+      }
+    ],
+    "beforeAfter": {
+      "before": {
+        "ko": "[Fixture] 사례 이전",
+        "en": "[Fixture] Case before"
+      },
+      "after": {
+        "ko": "[Fixture] 사례 이후",
+        "en": "[Fixture] Case after"
+      }
+    },
+    "future": [
+      {
+        "ko": "[Fixture] 사례 다음 단계",
+        "en": "[Fixture] Case next step"
+      }
+    ]
+  },
+  "workflow": {
+    "input": {
+      "ko": "목록",
+      "en": "List"
+    },
+    "processing": {
+      "ko": "비교",
+      "en": "Diff"
+    },
+    "agent": {
+      "ko": "없음",
+      "en": "None"
+    },
+    "validation": {
+      "ko": "재시도",
+      "en": "Retry"
+    },
+    "output": {
+      "ko": "알림",
+      "en": "Alert"
+    },
+    "feedback": {
+      "ko": "임계값",
+      "en": "Threshold"
+    }
+  },
+  "contribution": {
+    "problem": [],
+    "requirements": [],
+    "design": [],
+    "rules": [],
+    "aiAssisted": [],
+    "verification": [],
+    "rebuild": [],
+    "unverified": []
+  },
+  "gate": {
+    "registered": true,
+    "permission": true,
+    "securityScan": true,
+    "generalized": true,
+    "reimplemented": true,
+    "syntheticData": true,
+    "demo": true,
+    "listed": true,
+    "tested": true,
+    "publishApproved": false
+  }
 }

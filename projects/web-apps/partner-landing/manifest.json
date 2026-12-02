@@ -2,11 +2,16 @@
   "id": "partner-landing",
   "type": "live-demo",
   "category": "web-apps",
-  "secondaryCategories": ["business-ops"],
+  "secondaryCategories": [
+    "business-ops"
+  ],
   "featured": false,
   "order": 60,
   "route": "/demo/partner-landing",
-  "title": { "ko": "파트너 랜딩 + 추천 QR", "en": "Partner Landing + Referral QR" },
+  "title": {
+    "ko": "파트너 랜딩 + 추천 QR",
+    "en": "Partner Landing + Referral QR"
+  },
   "summary": {
     "ko": "가상 유통 채널의 파트너 프로그램 랜딩(한·영·일·중)과 신청 폼, 담당자별 추천 코드·QR, 방문·전환 통계를 브라우저 안에서만 동작하게 재구현했습니다.",
     "en": "A partner program landing page for a fictional distribution channel (Korean, English, Japanese, Chinese) with an application form, per-staff referral codes and QR codes, and visit and conversion stats, all running inside the browser."
@@ -20,67 +25,408 @@
     "en": "A four-language landing page shows benefits, stories and FAQ before the form, and each staff member gets a referral code and QR code attached to the link. Visits and applications are recorded per code to show traffic and conversion by staff member, day and language."
   },
   "features": [
-    { "id": "landing-page", "kind": "live", "label": { "ko": "가상 파트너 프로그램 랜딩(혜택·사례·FAQ)", "en": "Fictional partner program landing (benefits, stories, FAQ)" } },
-    { "id": "multilingual", "kind": "live", "label": { "ko": "랜딩 4개 언어 전환(한·영·일·중)", "en": "Landing in four languages (ko, en, ja, zh)" } },
-    { "id": "apply-form", "kind": "live", "label": { "ko": "신청 폼 검증과 브라우저 저장(전송 없음, example.com 주소만)", "en": "Application form validation and browser-only storage (nothing sent, example.com only)" } },
-    { "id": "referral-code", "kind": "live", "label": { "ko": "담당자 등록과 결정적 추천 코드", "en": "Staff registration with deterministic referral codes" } },
-    { "id": "qr-generate", "kind": "live", "label": { "ko": "브라우저 내 QR 생성(인라인 SVG·SVG 저장)", "en": "In-browser QR generation (inline SVG, save as SVG)" } },
-    { "id": "visit-log", "kind": "live", "label": { "ko": "?ref= 링크 방문 기록", "en": "Visit logging for ?ref= links" } },
-    { "id": "referral-stats", "kind": "live", "label": { "ko": "담당자·일자·언어별 유입과 신청 전환율", "en": "Traffic and conversion by staff member, day and language" } },
-    { "id": "traffic-sim", "kind": "simulated", "label": { "ko": "가상 트래픽 발생(시드 기반)", "en": "Synthetic traffic generator (seeded)" } },
-    { "id": "csv-export", "kind": "live", "label": { "ko": "통계 CSV 내보내기", "en": "Export stats as CSV" } }
+    {
+      "id": "landing-page",
+      "kind": "live",
+      "label": {
+        "ko": "가상 파트너 프로그램 랜딩(혜택·사례·FAQ)",
+        "en": "Fictional partner program landing (benefits, stories, FAQ)"
+      }
+    },
+    {
+      "id": "multilingual",
+      "kind": "live",
+      "label": {
+        "ko": "랜딩 4개 언어 전환(한·영·일·중)",
+        "en": "Landing in four languages (ko, en, ja, zh)"
+      }
+    },
+    {
+      "id": "apply-form",
+      "kind": "live",
+      "label": {
+        "ko": "신청 폼 검증과 브라우저 저장(전송 없음, example.com 주소만)",
+        "en": "Application form validation and browser-only storage (nothing sent, example.com only)"
+      }
+    },
+    {
+      "id": "referral-code",
+      "kind": "live",
+      "label": {
+        "ko": "담당자 등록과 결정적 추천 코드",
+        "en": "Staff registration with deterministic referral codes"
+      }
+    },
+    {
+      "id": "qr-generate",
+      "kind": "live",
+      "label": {
+        "ko": "브라우저 내 QR 생성(인라인 SVG·SVG 저장)",
+        "en": "In-browser QR generation (inline SVG, save as SVG)"
+      }
+    },
+    {
+      "id": "visit-log",
+      "kind": "live",
+      "label": {
+        "ko": "?ref= 링크 방문 기록",
+        "en": "Visit logging for ?ref= links"
+      }
+    },
+    {
+      "id": "referral-stats",
+      "kind": "live",
+      "label": {
+        "ko": "담당자·일자·언어별 유입과 신청 전환율",
+        "en": "Traffic and conversion by staff member, day and language"
+      }
+    },
+    {
+      "id": "traffic-sim",
+      "kind": "simulated",
+      "label": {
+        "ko": "가상 트래픽 발생(시드 기반)",
+        "en": "Synthetic traffic generator (seeded)"
+      }
+    },
+    {
+      "id": "csv-export",
+      "kind": "live",
+      "label": {
+        "ko": "통계 CSV 내보내기",
+        "en": "Export stats as CSV"
+      }
+    }
   ],
-  "automations": ["referral-code", "qr-generate", "visit-log", "referral-stats"],
-  "stack": ["React", "TypeScript", "SVG", "IndexedDB", "Vitest", "Playwright"],
+  "automations": [
+    "referral-code",
+    "qr-generate",
+    "visit-log",
+    "referral-stats"
+  ],
+  "stack": [
+    "React",
+    "TypeScript",
+    "SVG",
+    "IndexedDB",
+    "Vitest",
+    "Playwright"
+  ],
   "aiUsage": [],
-  "capabilities": ["problem-definition", "requirements", "workflow-design", "data-processing", "security", "test-automation"],
+  "capabilities": [
+    "problem-definition",
+    "requirements",
+    "workflow-design",
+    "data-processing",
+    "security",
+    "test-automation"
+  ],
+  "focusAreas": [
+    "product-service",
+    "business"
+  ],
+  "status": {
+    "implementationStatus": "live-demo",
+    "demoMode": "synthetic-static",
+    "aiIntegrationMode": "none",
+    "productionUsageStatus": "self-reported",
+    "evidenceType": "automated-tests",
+    "evidenceReference": "projects/web-apps/partner-landing/tests · tests/e2e/partner-landing.spec.ts",
+    "knownLimitations": [
+      {
+        "ko": "신청 폼은 어디에도 전송하지 않고 이 브라우저에만 저장합니다.",
+        "en": "The application form is sent nowhere and is stored only in this browser."
+      },
+      {
+        "ko": "방문·신청 통계는 이 브라우저의 기록과 시드 기반 가상 트래픽으로 만듭니다.",
+        "en": "Visit and application stats come from this browser's records and seeded synthetic traffic."
+      },
+      {
+        "ko": "랜딩의 채널·혜택·사례는 가상 문구입니다.",
+        "en": "The channel, benefits and stories on the landing page are fictional."
+      }
+    ]
+  },
+  "story": {
+    "context": {
+      "ko": "디지털 콘텐츠 유통 플랫폼의 파트너 프로그램은 신청서만 받고 있어, 파트너가 혜택·사례를 모른 채 신청했습니다. 누가 어떤 경로로 소개해 들어왔는지도 알 수 없었습니다.",
+      "en": "The partner program of a digital content distribution platform only offered an application form, so partners applied without knowing the benefits or past stories. Nobody could tell which referral route brought them in."
+    },
+    "decisions": [
+      {
+        "decision": {
+          "ko": "추천 코드는 링크를 만드는 순간 담당자별로 붙인다(코드·QR)",
+          "en": "Attach a per-staff referral code (and QR code) at the moment a link is created"
+        },
+        "why": {
+          "ko": "유입 경로를 나중에 설명할 수 있어서",
+          "en": "The referral route can be explained later"
+        }
+      },
+      {
+        "decision": {
+          "ko": "형식이 틀린 추천 코드로 온 방문자도 막지 않고 랜딩을 보여 주며, 코드 없는 방문으로 기록한다",
+          "en": "Show the landing page even to visitors with a malformed referral code, and record the visit without a code"
+        },
+        "why": {
+          "ko": "알 수 없는 링크나 오타 링크로 온 방문자도 랜딩을 보게 하려고",
+          "en": "Visitors from unknown or mistyped links should still see the landing page"
+        },
+        "alternatives": {
+          "ko": "잘못된 코드를 오류로 거부: 오타 링크로 온 방문자가 랜딩을 보지 못함",
+          "en": "Reject a bad code as an error: visitors from a mistyped link never see the landing page"
+        }
+      }
+    ],
+    "beforeAfter": {
+      "before": {
+        "ko": "파트너는 신청서만 보고 들어왔고, 소개 경로는 기록되지 않았습니다.",
+        "en": "Partners arrived having seen only the form, and the referral route was not recorded."
+      },
+      "after": {
+        "ko": "혜택·사례·FAQ 를 먼저 보여 주는 4개 언어 랜딩을 거쳐 신청하고, 담당자별 추천 코드로 유입과 전환을 나눠 봅니다.",
+        "en": "Partners apply after a four-language landing page that shows benefits, stories and FAQ first, and per-staff referral codes split traffic and conversion."
+      }
+    },
+    "future": [
+      {
+        "ko": "담당자·언어별 전환율을 근거로 랜딩 문구 개선",
+        "en": "Refine the landing copy based on conversion by staff member and language"
+      }
+    ]
+  },
   "workflow": {
-    "input": { "ko": "담당자 이름(가상), 추천 링크 방문, 신청 폼 입력", "en": "Staff names (fictional), referral link visits and form input" },
-    "processing": { "ko": "추천 코드 생성 → QR 인코딩(바이트 모드·오류 정정 M) → 방문·신청을 코드별로 기록", "en": "Referral code → QR encoding (byte mode, error correction M) → visits and applications recorded per code" },
-    "agent": { "ko": "AI 없음: 규칙 기반 코드 생성·집계(결정적)", "en": "No AI: rule-based code generation and aggregation (deterministic)" },
-    "validation": { "ko": "폼 입력 검증(example.com 주소만), 추천 코드 형식 검사, QR 자체 판독 테스트", "en": "Form validation (example.com only), referral code format check, QR read-back tests" },
-    "output": { "ko": "4개 언어 랜딩, 담당자별 QR(SVG), 유입·전환 통계와 CSV", "en": "Four-language landing, per-staff QR (SVG), traffic and conversion stats with CSV" },
-    "feedback": { "ko": "담당자·언어별 전환율로 소개 경로와 랜딩 문구를 다듬음", "en": "Conversion by staff member and language refines referral routes and landing copy" }
+    "input": {
+      "ko": "담당자 이름(가상), 추천 링크 방문, 신청 폼 입력",
+      "en": "Staff names (fictional), referral link visits and form input"
+    },
+    "processing": {
+      "ko": "추천 코드 생성 → QR 인코딩(바이트 모드·오류 정정 M) → 방문·신청을 코드별로 기록",
+      "en": "Referral code → QR encoding (byte mode, error correction M) → visits and applications recorded per code"
+    },
+    "agent": {
+      "ko": "AI 없음: 규칙 기반 코드 생성·집계(결정적)",
+      "en": "No AI: rule-based code generation and aggregation (deterministic)"
+    },
+    "validation": {
+      "ko": "폼 입력 검증(example.com 주소만), 추천 코드 형식 검사, QR 자체 판독 테스트",
+      "en": "Form validation (example.com only), referral code format check, QR read-back tests"
+    },
+    "output": {
+      "ko": "4개 언어 랜딩, 담당자별 QR(SVG), 유입·전환 통계와 CSV",
+      "en": "Four-language landing, per-staff QR (SVG), traffic and conversion stats with CSV"
+    },
+    "feedback": {
+      "ko": "담당자·언어별 전환율로 소개 경로와 랜딩 문구를 다듬음",
+      "en": "Conversion by staff member and language refines referral routes and landing copy"
+    }
   },
   "architecture": {
     "nodes": [
-      { "id": "manager", "label": { "ko": "담당자 등록", "en": "Staff registration" } },
-      { "id": "code", "label": { "ko": "추천 코드", "en": "Referral code" } },
-      { "id": "qr", "label": { "ko": "QR 인코더(SVG)", "en": "QR encoder (SVG)" } },
-      { "id": "landing", "label": { "ko": "4개 언어 랜딩", "en": "Four-language landing" } },
-      { "id": "form", "label": { "ko": "신청 폼·검증", "en": "Application form and validation" } },
-      { "id": "visit", "label": { "ko": "방문 기록", "en": "Visit log" } },
-      { "id": "traffic", "label": { "ko": "가상 트래픽", "en": "Synthetic traffic" } },
-      { "id": "store", "label": { "ko": "IndexedDB 저장소", "en": "IndexedDB store" } },
-      { "id": "stats", "label": { "ko": "유입·전환 통계", "en": "Traffic and conversion stats" } },
-      { "id": "csv", "label": { "ko": "CSV 내보내기", "en": "CSV export" } }
+      {
+        "id": "manager",
+        "label": {
+          "ko": "담당자 등록",
+          "en": "Staff registration"
+        }
+      },
+      {
+        "id": "code",
+        "label": {
+          "ko": "추천 코드",
+          "en": "Referral code"
+        }
+      },
+      {
+        "id": "qr",
+        "label": {
+          "ko": "QR 인코더(SVG)",
+          "en": "QR encoder (SVG)"
+        }
+      },
+      {
+        "id": "landing",
+        "label": {
+          "ko": "4개 언어 랜딩",
+          "en": "Four-language landing"
+        }
+      },
+      {
+        "id": "form",
+        "label": {
+          "ko": "신청 폼·검증",
+          "en": "Application form and validation"
+        }
+      },
+      {
+        "id": "visit",
+        "label": {
+          "ko": "방문 기록",
+          "en": "Visit log"
+        }
+      },
+      {
+        "id": "traffic",
+        "label": {
+          "ko": "가상 트래픽",
+          "en": "Synthetic traffic"
+        }
+      },
+      {
+        "id": "store",
+        "label": {
+          "ko": "IndexedDB 저장소",
+          "en": "IndexedDB store"
+        }
+      },
+      {
+        "id": "stats",
+        "label": {
+          "ko": "유입·전환 통계",
+          "en": "Traffic and conversion stats"
+        }
+      },
+      {
+        "id": "csv",
+        "label": {
+          "ko": "CSV 내보내기",
+          "en": "CSV export"
+        }
+      }
     ],
-    "edges": [["manager", "code"], ["code", "qr"], ["qr", "landing"], ["landing", "visit"], ["landing", "form"], ["visit", "store"], ["form", "store"], ["traffic", "store"], ["store", "stats"], ["stats", "csv"]]
+    "edges": [
+      [
+        "manager",
+        "code"
+      ],
+      [
+        "code",
+        "qr"
+      ],
+      [
+        "qr",
+        "landing"
+      ],
+      [
+        "landing",
+        "visit"
+      ],
+      [
+        "landing",
+        "form"
+      ],
+      [
+        "visit",
+        "store"
+      ],
+      [
+        "form",
+        "store"
+      ],
+      [
+        "traffic",
+        "store"
+      ],
+      [
+        "store",
+        "stats"
+      ],
+      [
+        "stats",
+        "csv"
+      ]
+    ]
   },
   "contribution": {
-    "me": [
-      { "ko": "문제 정의: 신청서 앞에 프로그램 소개를 두고 유입 경로를 남기는 흐름 설계", "en": "Problem definition: put a program introduction before the form and keep the referral route" },
-      { "ko": "담당자별 추천 코드·QR 운영 방식과 통계 항목 기획", "en": "Planned per-staff referral codes, QR usage and the stats to track" },
-      { "ko": "다국어 랜딩 구성과 문구 기준 정리", "en": "Structured the multilingual landing and its copy guidelines" }
+    "problem": [
+      {
+        "ko": "신청서 앞에 프로그램 소개를 두고 유입 경로를 남기는 흐름 설계",
+        "en": "Put a program introduction before the form and keep the referral route"
+      }
     ],
-    "ai": [
-      { "ko": "AI 코딩 에이전트로 화면·로직 코드와 테스트 작성", "en": "Built UI, logic and tests with an AI coding agent" }
+    "requirements": [
+      {
+        "ko": "통계 항목 기획",
+        "en": "Planned the stats to track"
+      }
     ],
-    "addedForPortfolio": [
-      { "ko": "가상 채널·가상 혜택·가상 사례로 바꾼 랜딩 문구", "en": "Landing copy rewritten for a fictional channel, benefits and stories" },
-      { "ko": "의존성 없는 QR 인코더와 독립 판독 테스트", "en": "Dependency-free QR encoder with independent read-back tests" },
-      { "ko": "합성 데이터·Mock API·브라우저 저장소, 가상 트래픽", "en": "Synthetic data, Mock API, browser storage and synthetic traffic" },
-      { "ko": "오류·빈 데이터 시나리오, 통계 CSV 내보내기", "en": "Error and empty scenarios, stats CSV export" }
+    "design": [
+      {
+        "ko": "담당자별 추천 코드·QR 운영 방식 기획",
+        "en": "Planned how per-staff referral codes and QR codes are used"
+      },
+      {
+        "ko": "다국어 랜딩 구성",
+        "en": "Structured the multilingual landing page"
+      }
+    ],
+    "rules": [
+      {
+        "ko": "랜딩 문구 기준 정리",
+        "en": "Set the guidelines for the landing copy"
+      }
+    ],
+    "aiAssisted": [
+      {
+        "ko": "AI 코딩 에이전트로 화면·로직 코드와 테스트 작성",
+        "en": "Built UI, logic and tests with an AI coding agent"
+      }
+    ],
+    "verification": [],
+    "rebuild": [
+      {
+        "ko": "가상 채널·가상 혜택·가상 사례로 바꾼 랜딩 문구",
+        "en": "Landing copy rewritten for a fictional channel, benefits and stories"
+      },
+      {
+        "ko": "의존성 없는 QR 인코더와 독립 판독 테스트",
+        "en": "Dependency-free QR encoder with independent read-back tests"
+      },
+      {
+        "ko": "합성 데이터·Mock API·브라우저 저장소, 가상 트래픽",
+        "en": "Synthetic data, Mock API, browser storage and synthetic traffic"
+      },
+      {
+        "ko": "오류·빈 데이터 시나리오, 통계 CSV 내보내기",
+        "en": "Error and empty scenarios, stats CSV export"
+      }
+    ],
+    "unverified": [
+      {
+        "ko": "원본 운영에서의 효과(근거 비공개, 본인 진술)",
+        "en": "Effects in the original operation (evidence not public; self-reported)"
+      }
     ]
   },
   "lessons": [
-    { "ko": "유입 경로는 링크를 만드는 순간 코드로 남겨야 나중에 설명할 수 있다", "en": "Referral routes can be explained later only if a code is attached when the link is created" },
-    { "ko": "신청 폼은 무엇이 어디에 저장되는지 화면에 분명히 적어야 신뢰를 얻는다", "en": "A form earns trust when it states clearly what is stored and where" },
-    { "ko": "QR 은 화면 테마와 상관없이 밝은 바탕·어두운 모듈을 유지해야 인식된다", "en": "A QR code must keep dark modules on a light background whatever the page theme" }
+    {
+      "ko": "유입 경로는 링크를 만드는 순간 코드로 남겨야 나중에 설명할 수 있다",
+      "en": "Referral routes can be explained later only if a code is attached when the link is created"
+    },
+    {
+      "ko": "신청 폼은 무엇이 어디에 저장되는지 화면에 분명히 적어야 신뢰를 얻는다",
+      "en": "A form earns trust when it states clearly what is stored and where"
+    },
+    {
+      "ko": "QR 은 화면 테마와 상관없이 밝은 바탕·어두운 모듈을 유지해야 인식된다",
+      "en": "A QR code must keep dark modules on a light background whatever the page theme"
+    }
   ],
-  "tests": { "unit": 129, "e2e": 9, "updated": "2026-11-30" },
+  "tests": {
+    "unit": 129,
+    "e2e": 9,
+    "updated": "2026-11-30"
+  },
   "gate": {
-    "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true,
-    "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": true
+    "registered": true,
+    "permission": true,
+    "securityScan": true,
+    "generalized": true,
+    "reimplemented": true,
+    "syntheticData": true,
+    "demo": true,
+    "listed": true,
+    "tested": true,
+    "publishApproved": true
   }
 }

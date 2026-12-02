@@ -65,6 +65,13 @@ describe('Layout', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(menu.getAttribute('aria-expanded')).toBe('false');
   });
+  it('주 메뉴에 옛 메뉴(Skills·Live Demo)가 없다', () => {
+    renderLayout();
+    const nav = screen.getByRole('navigation', { name: '주 메뉴' });
+    expect(nav.textContent).toContain('Projects');
+    expect(nav.textContent).not.toContain('Skills');
+    expect(nav.textContent).not.toContain('Live Demo');
+  });
   it('테마 버튼은 라이트 테마 여부를 aria-pressed 로 알린다', () => {
     renderLayout();
     const btn = screen.getByTestId('theme-toggle');

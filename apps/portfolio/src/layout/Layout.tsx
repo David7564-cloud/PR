@@ -6,11 +6,10 @@ import './layout.css';
 
 const NAV = [
   ['/', 'nav.home'],
+  ['/career', 'nav.career'],
   ['/projects', 'nav.projects'],
-  ['/demo', 'nav.liveDemo'],
-  ['/ai-automation', 'nav.aiAutomation'],
-  ['/skills', 'nav.skills'],
-  ['/architecture', 'nav.architecture'],
+  ['/impact', 'nav.impact'],
+  ['/ai-technology', 'nav.aiTech'],
   ['/case-studies', 'nav.caseStudies'],
   ['/about', 'nav.about'],
 ] as const;

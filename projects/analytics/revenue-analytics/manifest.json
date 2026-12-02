@@ -6,7 +6,10 @@
   "featured": true,
   "order": 30,
   "route": "/demo/revenue-analytics",
-  "title": { "ko": "콘텐츠 매출 분석 스튜디오", "en": "Revenue Analytics Studio" },
+  "title": {
+    "ko": "콘텐츠 매출 분석 스튜디오",
+    "en": "Revenue Analytics Studio"
+  },
   "summary": {
     "ko": "여러 유통 채널의 가상 일별 매출을 한 화면에서 KPI·추이·채널 점유율·콘텐츠 랭킹·신규 콘텐츠·프로모션 효과로 보고, CSV 업로드 → 검증 → 적재 파이프라인을 직접 체험합니다.",
     "en": "See synthetic daily revenue from several distribution channels as KPIs, trends, channel share, content ranking, new-content tracking and promotion effects in one place, and try a CSV upload → validate → load pipeline yourself."
@@ -20,71 +23,405 @@
     "en": "Daily revenue CSVs are validated for schema, format, duplicates, already-loaded rows and missing days, and a report is shown before a person loads the data. The loaded data drives KPIs (period total, day-over-day, month-over-month), daily trend, channel share, ranking, a new-content start index and promotion before/after comparison, with CSV and a printable weekly report as outputs."
   },
   "features": [
-    { "id": "kpi-overview", "kind": "live", "label": { "ko": "KPI: 기간 합계·전일 대비·전월 대비(월 누적)", "en": "KPIs: period total, day-over-day, month-over-month (month to date)" } },
-    { "id": "daily-trend", "kind": "live", "label": { "ko": "일별 합계 추이 차트", "en": "Daily total trend chart" } },
-    { "id": "channel-share", "kind": "live", "label": { "ko": "유통 채널별 점유율(구간별 100% 누적 막대)", "en": "Channel share (100% stacked bars per period)" } },
-    { "id": "content-ranking", "kind": "live", "label": { "ko": "콘텐츠 랭킹: 검색·정렬·채널/유형/기간 필터", "en": "Content ranking with search, sorting and channel/type/period filters" } },
-    { "id": "new-content", "kind": "live", "label": { "ko": "신규 콘텐츠 공개 후 N일 누적과 자체 정의 출발 지수 구간", "en": "New content N-day cumulative totals with a self-defined start-index band" } },
-    { "id": "campaign-effect", "kind": "live", "label": { "ko": "프로모션 전후 일평균 비교와 상승률", "en": "Promotion before/after daily averages and uplift" } },
-    { "id": "csv-pipeline", "kind": "live", "label": { "ko": "샘플 CSV 다운로드 → 업로드(브라우저 안) → 적재", "en": "Sample CSV download → in-browser upload → load" } },
-    { "id": "data-validation", "kind": "live", "label": { "ko": "스키마·형식·중복·이미 적재·누락일 검증 보고서", "en": "Validation report for schema, format, duplicates, already-loaded rows and missing days" } },
-    { "id": "scheduled-ingest", "kind": "simulated", "label": { "ko": "하루치 자동 수집(예약 수집 시뮬레이션)과 적재 이력", "en": "One-day automatic ingest (scheduled collection simulation) and load history" } },
-    { "id": "csv-export", "kind": "live", "label": { "ko": "랭킹 CSV 내보내기", "en": "Ranking CSV export" } },
-    { "id": "weekly-report", "kind": "live", "label": { "ko": "인쇄용 주간 리포트", "en": "Printable weekly report" } }
+    {
+      "id": "kpi-overview",
+      "kind": "live",
+      "label": {
+        "ko": "KPI: 기간 합계·전일 대비·전월 대비(월 누적)",
+        "en": "KPIs: period total, day-over-day, month-over-month (month to date)"
+      }
+    },
+    {
+      "id": "daily-trend",
+      "kind": "live",
+      "label": {
+        "ko": "일별 합계 추이 차트",
+        "en": "Daily total trend chart"
+      }
+    },
+    {
+      "id": "channel-share",
+      "kind": "live",
+      "label": {
+        "ko": "유통 채널별 점유율(구간별 100% 누적 막대)",
+        "en": "Channel share (100% stacked bars per period)"
+      }
+    },
+    {
+      "id": "content-ranking",
+      "kind": "live",
+      "label": {
+        "ko": "콘텐츠 랭킹: 검색·정렬·채널/유형/기간 필터",
+        "en": "Content ranking with search, sorting and channel/type/period filters"
+      }
+    },
+    {
+      "id": "new-content",
+      "kind": "live",
+      "label": {
+        "ko": "신규 콘텐츠 공개 후 N일 누적과 자체 정의 출발 지수 구간",
+        "en": "New content N-day cumulative totals with a self-defined start-index band"
+      }
+    },
+    {
+      "id": "campaign-effect",
+      "kind": "live",
+      "label": {
+        "ko": "프로모션 전후 일평균 비교와 상승률",
+        "en": "Promotion before/after daily averages and uplift"
+      }
+    },
+    {
+      "id": "csv-pipeline",
+      "kind": "live",
+      "label": {
+        "ko": "샘플 CSV 다운로드 → 업로드(브라우저 안) → 적재",
+        "en": "Sample CSV download → in-browser upload → load"
+      }
+    },
+    {
+      "id": "data-validation",
+      "kind": "live",
+      "label": {
+        "ko": "스키마·형식·중복·이미 적재·누락일 검증 보고서",
+        "en": "Validation report for schema, format, duplicates, already-loaded rows and missing days"
+      }
+    },
+    {
+      "id": "scheduled-ingest",
+      "kind": "simulated",
+      "label": {
+        "ko": "하루치 자동 수집(예약 수집 시뮬레이션)과 적재 이력",
+        "en": "One-day automatic ingest (scheduled collection simulation) and load history"
+      }
+    },
+    {
+      "id": "csv-export",
+      "kind": "live",
+      "label": {
+        "ko": "랭킹 CSV 내보내기",
+        "en": "Ranking CSV export"
+      }
+    },
+    {
+      "id": "weekly-report",
+      "kind": "live",
+      "label": {
+        "ko": "인쇄용 주간 리포트",
+        "en": "Printable weekly report"
+      }
+    }
   ],
-  "automations": ["data-validation", "scheduled-ingest", "weekly-report"],
-  "stack": ["React", "TypeScript", "IndexedDB", "Vitest", "Playwright"],
+  "automations": [
+    "data-validation",
+    "scheduled-ingest",
+    "weekly-report"
+  ],
+  "stack": [
+    "React",
+    "TypeScript",
+    "IndexedDB",
+    "Vitest",
+    "Playwright"
+  ],
   "aiUsage": [],
-  "capabilities": ["problem-definition", "requirements", "data-processing", "workflow-design", "test-automation"],
+  "capabilities": [
+    "problem-definition",
+    "requirements",
+    "data-processing",
+    "workflow-design",
+    "test-automation"
+  ],
+  "focusAreas": [
+    "data-analytics",
+    "business"
+  ],
+  "status": {
+    "implementationStatus": "live-demo",
+    "demoMode": "synthetic-static",
+    "aiIntegrationMode": "none",
+    "productionUsageStatus": "self-reported",
+    "evidenceType": "automated-tests",
+    "evidenceReference": "projects/analytics/revenue-analytics/tests · tests/e2e/revenue-analytics.spec.ts",
+    "knownLimitations": [
+      {
+        "ko": "매출·채널·콘텐츠는 모두 합성 데이터입니다.",
+        "en": "All revenue, channels and content are synthetic data."
+      },
+      {
+        "ko": "업로드한 CSV 는 브라우저 안에서만 읽고, 적재 상태는 이 브라우저에만 저장됩니다.",
+        "en": "Uploaded CSVs are read only inside the browser, and the loaded state is stored only in this browser."
+      },
+      {
+        "ko": "프로모션 전후 비교는 단순 평균 비교라 감쇠·요일 효과를 통제하지 않습니다.",
+        "en": "The promotion before/after comparison is a simple average and does not control for decay or weekday effects."
+      }
+    ]
+  },
+  "story": {
+    "context": {
+      "ko": "디지털 콘텐츠 유통 플랫폼에서 매출 자료가 유통 채널마다 흩어져 있었습니다. 채널 점유율과 추이는 수작업 피벗으로 계산했고, 중복·누락된 날짜는 늦게 발견했습니다.",
+      "en": "On a digital content distribution platform, revenue data was scattered across distribution channels. Channel share and trends were computed with manual pivots, and duplicate or missing days were noticed late."
+    },
+    "decisions": [
+      {
+        "decision": {
+          "ko": "재구현에서는 적재 전에 검증 보고서를 보여 주고, 사람이 확인한 뒤 적재한다",
+          "en": "In the rebuild, show a validation report before loading, and load only after a person checks it"
+        },
+        "why": {
+          "ko": "중복·누락을 사람이 바로 판단할 수 있어서",
+          "en": "A person can judge duplicates and gaps right away"
+        }
+      },
+      {
+        "decision": {
+          "ko": "합계보다 기준일과 비교 구간(전일·월 누적)을 먼저 고정한다",
+          "en": "Fix the as-of date and comparison windows (previous day, month to date) before the totals"
+        },
+        "why": {
+          "ko": "숫자 해석이 사람마다 엇갈리지 않아서",
+          "en": "Everyone reads the numbers the same way"
+        }
+      }
+    ],
+    "beforeAfter": {
+      "before": {
+        "ko": "채널별 매출 자료를 모아 수작업 피벗으로 점유율과 추이를 계산했습니다.",
+        "en": "Revenue data from each channel was gathered and share and trends were computed with manual pivots."
+      },
+      "after": {
+        "ko": "일별 매출 데이터가 수집 → 검증 → 적재 흐름으로 쌓이면 KPI·추이·채널 점유율·랭킹이 자동으로 집계됩니다. 재구현에서는 브라우저에서 CSV 를 올리고, 적재 전에 검증 보고서를 사람이 먼저 확인합니다.",
+        "en": "Daily revenue data flows through collect → validate → load, and KPIs, trends, channel share and ranking are aggregated automatically. In the rebuild, a CSV is uploaded in the browser and a person checks the validation report before loading."
+      }
+    },
+    "future": []
+  },
   "workflow": {
-    "input": { "ko": "가상 일별 매출 CSV(합성 데이터)와 사용자가 고른 CSV 파일(브라우저 안에서만 읽음)", "en": "Synthetic daily revenue CSV and a CSV file the user picks (read only inside the browser)" },
-    "processing": { "ko": "CSV 파싱 → 필요한 열 확인 → 행 형식 검사 → 파일 안 중복·이미 적재된 행 제외 → 누락일 탐지", "en": "Parse CSV → check required columns → validate row format → drop in-file duplicates and already-loaded rows → detect missing days" },
-    "agent": { "ko": "런타임 AI 없음. 규칙 기반 검증기와 집계 함수가 처리합니다(AI 는 설계·개발 단계에서만 활용)", "en": "No runtime AI. A rule-based validator and aggregation functions do the work (AI was used only during design and development)" },
-    "validation": { "ko": "검증 보고서(건수·문제 행 목록)를 사람이 확인한 뒤 적재 버튼으로 반영", "en": "A person reviews the validation report (counts and problem rows) and then presses load" },
-    "output": { "ko": "KPI·추이·채널 점유율·랭킹·신규 콘텐츠·프로모션 효과 대시보드, 랭킹 CSV, 인쇄용 주간 리포트", "en": "Dashboard of KPIs, trend, channel share, ranking, new content and promotion effects, plus ranking CSV and a printable weekly report" },
-    "feedback": { "ko": "적재 이력과 품질 경고를 보고 다음 수집·검증 규칙을 보완", "en": "Load history and quality warnings feed improvements to the next collection and validation rules" }
+    "input": {
+      "ko": "가상 일별 매출 CSV(합성 데이터)와 사용자가 고른 CSV 파일(브라우저 안에서만 읽음)",
+      "en": "Synthetic daily revenue CSV and a CSV file the user picks (read only inside the browser)"
+    },
+    "processing": {
+      "ko": "CSV 파싱 → 필요한 열 확인 → 행 형식 검사 → 파일 안 중복·이미 적재된 행 제외 → 누락일 탐지",
+      "en": "Parse CSV → check required columns → validate row format → drop in-file duplicates and already-loaded rows → detect missing days"
+    },
+    "agent": {
+      "ko": "런타임 AI 없음. 규칙 기반 검증기와 집계 함수가 처리합니다(AI 는 설계·개발 단계에서만 활용)",
+      "en": "No runtime AI. A rule-based validator and aggregation functions do the work (AI was used only during design and development)"
+    },
+    "validation": {
+      "ko": "검증 보고서(건수·문제 행 목록)를 사람이 확인한 뒤 적재 버튼으로 반영",
+      "en": "A person reviews the validation report (counts and problem rows) and then presses load"
+    },
+    "output": {
+      "ko": "KPI·추이·채널 점유율·랭킹·신규 콘텐츠·프로모션 효과 대시보드, 랭킹 CSV, 인쇄용 주간 리포트",
+      "en": "Dashboard of KPIs, trend, channel share, ranking, new content and promotion effects, plus ranking CSV and a printable weekly report"
+    },
+    "feedback": {
+      "ko": "적재 이력과 품질 경고를 보고 다음 수집·검증 규칙을 보완",
+      "en": "Load history and quality warnings feed improvements to the next collection and validation rules"
+    }
   },
   "architecture": {
     "nodes": [
-      { "id": "sample", "label": { "ko": "가상 일별 매출(샘플 CSV)", "en": "Synthetic daily revenue (sample CSV)" } },
-      { "id": "upload", "label": { "ko": "브라우저 파일 업로드", "en": "In-browser file upload" } },
-      { "id": "parse", "label": { "ko": "CSV 파서", "en": "CSV parser" } },
-      { "id": "validate", "label": { "ko": "검증기(스키마·형식·중복·누락일)", "en": "Validator (schema, format, duplicates, missing days)" } },
-      { "id": "review", "label": { "ko": "검증 보고서 · 사람 확인", "en": "Validation report · human check" } },
-      { "id": "store", "label": { "ko": "IndexedDB 저장소 · 적재 이력", "en": "IndexedDB store · load history" } },
-      { "id": "aggregate", "label": { "ko": "집계 함수", "en": "Aggregation functions" } },
-      { "id": "dashboard", "label": { "ko": "대시보드 탭", "en": "Dashboard tabs" } },
-      { "id": "export", "label": { "ko": "CSV · 주간 리포트", "en": "CSV · weekly report" } }
+      {
+        "id": "sample",
+        "label": {
+          "ko": "가상 일별 매출(샘플 CSV)",
+          "en": "Synthetic daily revenue (sample CSV)"
+        }
+      },
+      {
+        "id": "upload",
+        "label": {
+          "ko": "브라우저 파일 업로드",
+          "en": "In-browser file upload"
+        }
+      },
+      {
+        "id": "parse",
+        "label": {
+          "ko": "CSV 파서",
+          "en": "CSV parser"
+        }
+      },
+      {
+        "id": "validate",
+        "label": {
+          "ko": "검증기(스키마·형식·중복·누락일)",
+          "en": "Validator (schema, format, duplicates, missing days)"
+        }
+      },
+      {
+        "id": "review",
+        "label": {
+          "ko": "검증 보고서 · 사람 확인",
+          "en": "Validation report · human check"
+        }
+      },
+      {
+        "id": "store",
+        "label": {
+          "ko": "IndexedDB 저장소 · 적재 이력",
+          "en": "IndexedDB store · load history"
+        }
+      },
+      {
+        "id": "aggregate",
+        "label": {
+          "ko": "집계 함수",
+          "en": "Aggregation functions"
+        }
+      },
+      {
+        "id": "dashboard",
+        "label": {
+          "ko": "대시보드 탭",
+          "en": "Dashboard tabs"
+        }
+      },
+      {
+        "id": "export",
+        "label": {
+          "ko": "CSV · 주간 리포트",
+          "en": "CSV · weekly report"
+        }
+      }
     ],
-    "edges": [["sample", "upload"], ["upload", "parse"], ["parse", "validate"], ["validate", "review"], ["review", "store"], ["store", "aggregate"], ["aggregate", "dashboard"], ["dashboard", "export"]]
+    "edges": [
+      [
+        "sample",
+        "upload"
+      ],
+      [
+        "upload",
+        "parse"
+      ],
+      [
+        "parse",
+        "validate"
+      ],
+      [
+        "validate",
+        "review"
+      ],
+      [
+        "review",
+        "store"
+      ],
+      [
+        "store",
+        "aggregate"
+      ],
+      [
+        "aggregate",
+        "dashboard"
+      ],
+      [
+        "dashboard",
+        "export"
+      ]
+    ]
   },
   "contribution": {
-    "me": [
-      { "ko": "문제 정의: 채널마다 흩어진 매출을 한 화면에서 비교하는 분석 흐름 설계", "en": "Problem definition: an analysis flow that compares revenue scattered across channels on one screen" },
-      { "ko": "지표 정의(기간 합계·전일 대비·전월 대비·채널 점유율)와 화면 구성", "en": "Metric definitions (period total, day-over-day, month-over-month, channel share) and screen layout" },
-      { "ko": "수집 → 검증 → 적재로 이어지는 데이터 파이프라인 흐름 기획", "en": "Planned the collect → validate → load data pipeline" },
-      { "ko": "운영 피드백을 반영한 개선 우선순위 결정", "en": "Prioritized improvements from operating feedback" }
+    "problem": [
+      {
+        "ko": "채널마다 흩어진 매출을 한 화면에서 비교하는 분석 흐름 설계",
+        "en": "An analysis flow that compares revenue scattered across channels on one screen"
+      }
     ],
-    "ai": [
-      { "ko": "AI 코딩 에이전트로 화면·집계·검증 코드와 테스트 작성", "en": "Built UI, aggregation and validation code and tests with an AI coding agent" },
-      { "ko": "지표 정의와 검증 규칙 설계 검토 보조", "en": "Helped review metric definitions and validation rule design" }
+    "requirements": [
+      {
+        "ko": "운영 피드백을 반영한 개선 우선순위 결정",
+        "en": "Prioritized improvements from operating feedback"
+      }
     ],
-    "addedForPortfolio": [
-      { "ko": "합성 데이터·Mock API·브라우저 저장소", "en": "Synthetic data, Mock API and browser storage" },
-      { "ko": "브라우저 CSV 업로드와 검증 보고서 화면", "en": "In-browser CSV upload and validation report screen" },
-      { "ko": "자체 정의 출발 지수 구간(공개 후 N일 일평균 ÷ 전체 콘텐츠 일평균 중앙값)", "en": "Self-defined start-index bands (N-day daily average after release ÷ median daily average of all content)" },
-      { "ko": "오류·빈 데이터 시나리오", "en": "Error and empty data scenarios" },
-      { "ko": "인쇄용 주간 리포트", "en": "Printable weekly report" }
+    "design": [
+      {
+        "ko": "지표 화면 구성",
+        "en": "Screen layout for the metrics"
+      },
+      {
+        "ko": "수집 → 검증 → 적재로 이어지는 데이터 파이프라인 흐름 기획",
+        "en": "Planned the collect → validate → load data pipeline"
+      }
+    ],
+    "rules": [
+      {
+        "ko": "지표 정의(기간 합계·전일 대비·전월 대비·채널 점유율)",
+        "en": "Metric definitions (period total, day-over-day, month-over-month, channel share)"
+      }
+    ],
+    "aiAssisted": [
+      {
+        "ko": "AI 코딩 에이전트로 화면·집계·검증 코드와 테스트 작성",
+        "en": "Built UI, aggregation and validation code and tests with an AI coding agent"
+      },
+      {
+        "ko": "지표 정의와 검증 규칙 설계 검토 보조",
+        "en": "Helped review metric definitions and validation rule design"
+      }
+    ],
+    "verification": [],
+    "rebuild": [
+      {
+        "ko": "합성 데이터·Mock API·브라우저 저장소",
+        "en": "Synthetic data, Mock API and browser storage"
+      },
+      {
+        "ko": "브라우저 CSV 업로드와 검증 보고서 화면",
+        "en": "In-browser CSV upload and validation report screen"
+      },
+      {
+        "ko": "자체 정의 출발 지수 구간(공개 후 N일 일평균 ÷ 전체 콘텐츠 일평균 중앙값)",
+        "en": "Self-defined start-index bands (N-day daily average after release ÷ median daily average of all content)"
+      },
+      {
+        "ko": "오류·빈 데이터 시나리오",
+        "en": "Error and empty data scenarios"
+      },
+      {
+        "ko": "인쇄용 주간 리포트",
+        "en": "Printable weekly report"
+      }
+    ],
+    "unverified": [
+      {
+        "ko": "원본 운영에서의 효과(근거 비공개, 본인 진술)",
+        "en": "Effects in the original operation (evidence not public; self-reported)"
+      }
     ]
   },
   "lessons": [
-    { "ko": "합계보다 기준일과 비교 구간(전일·월 누적)을 먼저 고정해야 숫자 해석이 엇갈리지 않는다", "en": "Fixing the as-of date and comparison windows (previous day, month to date) first keeps everyone reading the numbers the same way" },
-    { "ko": "적재 전에 검증 보고서를 보여 주면 중복·누락을 사람이 바로 판단할 수 있다", "en": "Showing a validation report before loading lets a person judge duplicates and gaps right away" },
-    { "ko": "전후 비교는 단순 평균 비교라 감쇠·요일 효과를 통제하지 못한다는 한계를 화면에 함께 적어야 한다", "en": "A before/after comparison is a simple average, so its limits (decay, weekday effects) belong on the screen too" }
+    {
+      "ko": "합계보다 기준일과 비교 구간(전일·월 누적)을 먼저 고정해야 숫자 해석이 엇갈리지 않는다",
+      "en": "Fixing the as-of date and comparison windows (previous day, month to date) first keeps everyone reading the numbers the same way"
+    },
+    {
+      "ko": "재구현에서는 적재 전에 검증 보고서를 보여 주어 중복·누락을 사람이 바로 판단할 수 있게 했다",
+      "en": "In the rebuild, a validation report is shown before loading so a person can judge duplicates and gaps right away"
+    },
+    {
+      "ko": "전후 비교는 단순 평균 비교라 감쇠·요일 효과를 통제하지 못한다는 한계를 화면에 함께 적어야 한다",
+      "en": "A before/after comparison is a simple average, so its limits (decay, weekday effects) belong on the screen too"
+    }
   ],
-  "tests": { "unit": 98, "e2e": 10, "updated": "2026-11-30" },
+  "tests": {
+    "unit": 98,
+    "e2e": 10,
+    "updated": "2026-11-30"
+  },
   "gate": {
-    "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true,
-    "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": true
+    "registered": true,
+    "permission": true,
+    "securityScan": true,
+    "generalized": true,
+    "reimplemented": true,
+    "syntheticData": true,
+    "demo": true,
+    "listed": true,
+    "tested": true,
+    "publishApproved": true
   }
 }

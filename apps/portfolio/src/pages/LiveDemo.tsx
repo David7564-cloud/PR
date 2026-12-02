@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '@shared/components/Breadcrumbs';
 import { ProjectCard } from '@shared/components/ProjectCard';
 import { EmptyState } from '@shared/components/StatusViews';
 import { useI18n } from '@shared/i18n/I18nProvider';
@@ -9,6 +10,7 @@ export function LiveDemo() {
   const demos = registry.entries.filter((e) => e.type === 'live-demo');
   return (
     <section className="container page">
+      <Breadcrumbs items={[{ label: t('nav.projects'), to: '/projects' }, { label: t('demo.title') }]} />
       <header className="page-head">
         <h1>{t('demo.title')}</h1>
         <p className="muted">{t('demo.subtitle')}</p>

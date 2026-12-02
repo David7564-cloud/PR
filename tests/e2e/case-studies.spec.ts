@@ -18,16 +18,16 @@ test('Case Studies: 사례 카드는 Case Study 배지만 있고 데모 링크·
   expect(errors).toEqual([]);
 });
 
-test('사례 상세: 11개 섹션, 데모·테스트 대신 사례 안내', async ({ page }) => {
+test('사례 상세: 15개 섹션, 데모·테스트 대신 사례 안내', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto(hashUrl('/projects/candidate-grading-design'));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('후보 평가 AI 등급 (설계 단계)');
-  await expect(page.locator('.detail-section')).toHaveCount(11);
+  await expect(page.locator('.detail-section')).toHaveCount(15);
   await expect(page.getByText('이 프로젝트는 사례 소개만 제공합니다.')).toBeVisible();
   await expect(page.getByText('사례 카드는 데모가 없어 테스트 결과를 기록하지 않습니다.')).toBeVisible();
   await expect(page.locator('#features').getByText('시뮬레이션', { exact: true })).toHaveCount(0);
   // 설계 단계 사례는 런타임 AI 가 없다고 표시한다(aiUsage 빈 배열 → detail.noAi 문구).
-  await expect(page.locator('#ai-workflow').getByText('런타임 AI 기능 없음', { exact: false })).toBeVisible();
+  await expect(page.locator('#solution').getByText('런타임 AI 기능 없음', { exact: false })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

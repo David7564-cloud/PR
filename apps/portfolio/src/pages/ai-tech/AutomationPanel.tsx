@@ -1,21 +1,17 @@
 import { Link } from 'react-router-dom';
-import { RoiSimulator } from '@shared/components/RoiSimulator';
-import { ROI_PRESETS } from '@shared/engine/roi-presets';
 import { EmptyState } from '@shared/components/StatusViews';
 import { useI18n } from '@shared/i18n/I18nProvider';
 import { CAPABILITIES } from '@shared/registry/constants';
-import { registry } from '../registry';
-import './pages.css';
+import { registry } from '../../registry';
+import '../pages.css';
 
-export function AiAutomation() {
+export function AutomationPanel() {
   const { t, loc } = useI18n();
   const entries = registry.entries;
   return (
-    <section className="container page">
-      <header className="page-head">
-        <h1>{t('automation.title')}</h1>
-        <p className="muted">{t('automation.subtitle')}</p>
-      </header>
+    <section aria-labelledby="ai-panel-h">
+      <h2 id="ai-panel-h">{t('automation.title')}</h2>
+      <p className="muted">{t('automation.subtitle')}</p>
       {entries.length === 0 ? (
         <EmptyState title={t('automation.empty')} />
       ) : (
@@ -40,7 +36,7 @@ export function AiAutomation() {
                     e.capabilities.includes(c) ? (
                       <td key={e.id} className="hit">
                         <Link
-                          to={`/projects/${e.id}?section=ai-workflow`}
+                          to={`/projects/${e.id}?section=solution`}
                           aria-label={t('automation.evidence', { project: loc(e.title), capability: t(`automation.capabilities.${c}`) })}
                         >
                           <span aria-hidden="true">●</span>
@@ -56,11 +52,6 @@ export function AiAutomation() {
           </table>
         </div>
       )}
-      <div className="spaced">
-        <RoiSimulator
-          presets={entries.filter((e) => e.type === 'live-demo' && ROI_PRESETS[e.id]).map((e) => ({ id: e.id, label: loc(e.title) }))}
-        />
-      </div>
     </section>
   );
 }

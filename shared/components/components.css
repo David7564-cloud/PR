@@ -1,5 +1,5 @@
 .chip { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; }
-.chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-edge); }
+.chip[aria-pressed='true'], .chip[aria-selected='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-edge); }
 .tag { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--accent-text); text-transform: uppercase; }
 .badge { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; color: var(--muted); white-space: nowrap; text-decoration: none; }
 .badge-live { border-color: var(--ok); color: var(--ok); }
@@ -12,17 +12,11 @@
 .grid-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
 .card { display: flex; flex-direction: column; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); transition: transform 0.2s var(--ease), border-color 0.2s var(--ease); }
 .card:hover { transform: translateY(-2px); border-color: var(--accent-text); }
-.card-viz { height: 112px; background: var(--soft); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 10px; }
-.card-viz svg { width: 100%; height: 100%; max-width: 260px; }
 .card-body { padding: var(--space-4); display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .card-body p { margin: 0; color: var(--muted); font-size: 13px; }
 .badges { display: flex; gap: 5px; flex-wrap: wrap; }
 .card-actions { display: flex; gap: var(--space-3); margin-top: auto; padding-top: var(--space-2); flex-wrap: wrap; }
 .card-actions a { font-size: 13px; font-weight: 600; color: var(--accent-text); text-decoration: none; }
-.viz-node { fill: var(--panel-2); stroke: var(--accent-text); stroke-width: 1.3; }
-.viz-bar { fill: var(--accent-text); opacity: 0.85; }
-.viz-edge { stroke: var(--accent-text); stroke-width: 1.4; fill: none; opacity: 0.7; }
-.viz-text { fill: var(--text); font: 10px var(--font); }
 .banner-synthetic { display: flex; gap: var(--space-2); align-items: center; font-size: 12px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--soft); color: var(--text); border: 1px solid var(--line); }
 .toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: end; padding: var(--space-3); }
 .toolbar label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
@@ -111,3 +105,27 @@
 .filterbar .filter-select select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 8px; }
 .roi-preset { display: grid; gap: 4px; max-width: 420px; }
 .roi-preset select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; min-width: 0; }
+
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0 0 0.75rem; padding: 0; font-size: 0.875rem; }
+.breadcrumbs li + li::before { content: '›'; margin-right: 0.25rem; opacity: 0.6; }
+.breadcrumbs a { color: inherit; opacity: 0.75; }
+/* 줄바꿈으로 좁은 폭에서도 모든 탭이 보이고, 스크롤 영역에 포커스 테두리가 잘리지 않는다. */
+.subtabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.subtabs [role='tab'] { flex: 0 0 auto; }
+
+.card-shot { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
+.card-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.card-facts { display: grid; gap: 0.25rem; margin: 0.5rem 0; font-size: 0.9rem; }
+.card-facts dt { font-weight: 600; }
+.card-facts dd { margin: 0 0 0.25rem; }
+.card-facts ul { margin: 0; padding-left: 1.1rem; }
+
+.section-toc ol { display: none; list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.section-toc.open ol { display: block; }
+.toc-link { background: none; border: 0; padding: 0.3rem 0; color: inherit; font: inherit; text-align: left; cursor: pointer; opacity: 0.8; }
+.toc-link:hover, .toc-link:focus-visible { opacity: 1; text-decoration: underline; }
+@media (min-width: 1024px) {
+  .toc-toggle { display: none; }
+  .section-toc ol { display: block; }
+  .section-toc { position: sticky; top: 5rem; align-self: start; }
+}

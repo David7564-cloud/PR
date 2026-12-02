@@ -1,7 +1,8 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildRegistry } from '@shared/registry/build';
+import { buildRegistry, stripBom } from '@shared/registry/build';
+import { parseProfile, profileRefErrors } from '@shared/content/schema';
 
 const cwd = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -17,7 +18,13 @@ const projectsRoot = join(cwd, 'projects');
 const roots = [projectsRoot];
 if (args.includes('--fixtures') || e2e) roots.push(join(cwd, 'tests', 'fixtures', 'projects'));
 
-const { file, errors } = buildRegistry({ roots, mode, cwd, includePendingRoots: e2e ? [projectsRoot] : [] });
+const built = buildRegistry({ roots, mode, cwd, includePendingRoots: e2e ? [projectsRoot] : [] });
+const file = built.file;
+const errors = [...built.errors];
+const profileRel = 'shared/content/profile.json';
+const pr = parseProfile(JSON.parse(stripBom(readFileSync(join(cwd, profileRel), 'utf8'))));
+if (!pr.ok) errors.push(...pr.errors.map((e) => `${profileRel}: ${e}`));
+else errors.push(...profileRefErrors(pr.profile, file.entries.map((e) => e.id)).map((e) => `${profileRel}: ${e}`));
 if (errors.length > 0) {
   console.error('[registry] manifest 오류:');
   for (const e of errors) console.error(`  - ${e}`);

@@ -1,4 +1,5 @@
-import { GATE_KEYS, type Manifest } from './schema';
+import { GATE_KEYS } from './constants';
+import type { Manifest } from './schema';
 
 export type RegistryMode = 'production' | 'development';
 export interface RegistryEntry extends Manifest { ready: boolean; sourceDir: string }

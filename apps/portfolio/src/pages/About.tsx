@@ -1,26 +1,47 @@
 import { useI18n } from '@shared/i18n/I18nProvider';
+import { profile } from '../profile';
 import './pages.css';
 
 export function About() {
-  const { t } = useI18n();
+  const { t, loc } = useI18n();
   return (
-    <section className="container page">
+    <div className="container page">
       <header className="page-head">
         <h1>{t('about.title')}</h1>
-        <p className="kicker">{t('about.role')}</p>
+        <p className="kicker">{loc(profile.identity.kicker)}</p>
       </header>
-      <div className="panel roi">
-        <h2>{t('about.name')}</h2>
-        <p>{t('about.intro')}</p>
-        <h3>{t('about.approachTitle')}</h3>
+      <section className="panel" aria-labelledby="about-summary">
+        <h2 id="about-summary">{profile.identity.nameEn}</h2>
+        <p>{loc(profile.identity.summary)}</p>
+      </section>
+      <section className="spaced" aria-labelledby="about-approach">
+        <h2 id="about-approach">{t('about.approachTitle')}</h2>
         <ul>
-          <li>{t('about.approach1')}</li>
-          <li>{t('about.approach2')}</li>
-          <li>{t('about.approach3')}</li>
+          {profile.workPrinciples.map((p, i) => (
+            <li key={i}>{loc(p)}</li>
+          ))}
         </ul>
-        <h3>{t('about.contactTitle')}</h3>
-        <p className="muted">{t('about.contactPending')}</p>
-      </div>
-    </section>
+      </section>
+      <section className="spaced" aria-labelledby="about-interests">
+        <h2 id="about-interests">{t('about.interestsTitle')}</h2>
+        <ul>
+          {profile.interests.map((p, i) => (
+            <li key={i}>{loc(p)}</li>
+          ))}
+        </ul>
+      </section>
+      <section className="spaced panel" aria-labelledby="about-contact">
+        <h2 id="about-contact">{t('about.contactTitle')}</h2>
+        <p>
+          <a href={profile.contact.github} rel="noopener noreferrer" target="_blank">
+            GitHub · {profile.contact.github.replace('https://', '')}
+          </a>
+        </p>
+        <p className="muted">{t('about.resumeNote')}</p>
+      </section>
+      <p className="muted spaced">
+        {t('about.version', { version: profile.version })} · {t('about.updated', { date: profile.updated })}
+      </p>
+    </div>
   );
 }

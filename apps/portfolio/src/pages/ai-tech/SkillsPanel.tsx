@@ -1,18 +1,16 @@
 import { Link } from 'react-router-dom';
 import { EmptyState } from '@shared/components/StatusViews';
 import { useI18n } from '@shared/i18n/I18nProvider';
-import { registry } from '../registry';
-import './pages.css';
+import { registry } from '../../registry';
+import '../pages.css';
 
-export function Skills() {
+export function SkillsPanel() {
   const { t, loc } = useI18n();
   const { stats, entries } = registry;
   return (
-    <section className="container page">
-      <header className="page-head">
-        <h1>{t('skills.title')}</h1>
-        <p className="muted">{t('skills.subtitle')}</p>
-      </header>
+    <section aria-labelledby="ai-panel-h">
+      <h2 id="ai-panel-h">{t('skills.title')}</h2>
+      <p className="muted">{t('skills.subtitle')}</p>
       {stats.stack.length === 0 ? (
         <EmptyState title={t('skills.empty')} />
       ) : (

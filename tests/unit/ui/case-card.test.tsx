@@ -30,10 +30,9 @@ describe('ProjectCard 유형 표시', () => {
     expect(screen.queryByText('시뮬레이션')).toBeNull();
     expect(screen.queryByRole('link', { name: /Live Demo/ })).toBeNull();
   });
-  it('라이브 데모는 기능 배지를 그대로 보인다', () => {
+  it('라이브 데모는 Live Demo 링크가 있고 사례 배지가 없다', () => {
     wrap(entry({ id: 'demo-x', route: '/demo/demo-x' }));
-    expect(screen.getByText('실제 동작')).toBeTruthy();
-    expect(screen.getByText('시뮬레이션')).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Live Demo/ })).toBeTruthy();
     expect(screen.queryByTestId('case-badge')).toBeNull();
   });
 });

@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { loadDenylist } from '@security/scanner/denylist';
-import { createRules } from '@security/scanner/rules';
+import type { Rule } from '@security/scanner/rules';
 import { parseCsp } from '@security/scanner/scan';
 import { CSP } from '../../vite.config';
-import { hashUrl, ROUTES, scanPage } from './helpers';
+import { createPageRules, hashUrl, ROUTES, scanPage } from './helpers';
 
 test('CSP 메타 태그가 있다', async ({ page }) => {
   await page.goto(hashUrl('/'));
@@ -31,7 +31,7 @@ test('화면·DOM·스토리지에 금칙어·민감 패턴 없음', async ({ pa
   test.setTimeout(180_000); // 두 언어 × 전체 라우트를 순회한다.
   const denylist = loadDenylist();
   expect(denylist, '금칙어 목록이 없습니다 (security/README.md 참조)').not.toBeNull();
-  const rules = createRules({ urlHosts: [] });
+  const rules = createPageRules();
   const findings: string[] = [];
   // 스토리지에 실제 값이 들어간 상태를 검사하려고 테마를 바꾼 뒤 시작한다(dp:theme·dp:lang 저장).
   await page.goto(hashUrl('/'));
@@ -55,7 +55,7 @@ async function scanRoute(
   r: string,
   lang: string,
   denylist: NonNullable<ReturnType<typeof loadDenylist>>,
-  rules: ReturnType<typeof createRules>,
+  rules: Rule[],
 ): Promise<string[]> {
   await page.goto(hashUrl(r));
   await page.waitForLoadState('networkidle');

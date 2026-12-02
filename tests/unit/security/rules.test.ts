@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parseUrlAllowlist } from '@security/scanner/allowlist';
 import { createRules, rulesFor, type Rule } from '@security/scanner/rules';
 
 const rules = createRules({ urlHosts: ['registry.npmjs.org', 'package-lock.json:github.com'], ticketPrefixes: ['DEMO', 'ISO'] });
@@ -165,12 +166,70 @@ describe('업무 식별자', () => {
   });
 });
 
+describe('폴더 접두어 허용 호스트', () => {
+  const url = 'https://' + 'github.com/some-org';
+  const rs = createRules({ urlHosts: ['dist/:github.com', 'shared/content/profile.json:github.com'] });
+  it('`<폴더>/:<host>` 는 그 폴더 아래 모든 파일에서 허용한다', () => {
+    expect(hitsWith(rs, url, 'dist/assets/index-abc.js', true)).not.toContain('infra-url');
+    expect(hitsWith(rs, url, 'dist/index.html')).not.toContain('infra-url');
+  });
+  it('접두어 밖의 파일에서는 허용하지 않는다', () => {
+    expect(hitsWith(rs, url, 'apps/portfolio/src/x.ts')).toContain('infra-url');
+    expect(hitsWith(rs, url, 'distribution/a.js')).toContain('infra-url');
+    expect(hitsWith(rs, url, 'src/dist/a.js')).toContain('infra-url');
+  });
+  it('정확한 파일 항목은 그대로 그 파일에서만 허용한다', () => {
+    expect(hitsWith(rs, url, 'shared/content/profile.json')).not.toContain('infra-url');
+    expect(hitsWith(rs, url, 'shared/content/profile.json.bak')).toContain('infra-url');
+  });
+  it('접두어 항목의 호스트가 다르면 허용하지 않는다', () => {
+    expect(hitsWith(rs, 'https://' + 'files.acme.test/x', 'dist/assets/a.js', true)).toContain('infra-url');
+  });
+});
+
+describe('정확한 URL 허용', () => {
+  const profile = 'https://' + 'github.com' + '/David7564-cloud';
+  const rs = createRules({ urlHosts: [], exactUrls: [profile] });
+  it('프로필 URL 은 어느 파일·번들에서도 통과한다(끝 슬래시 포함)', () => {
+    expect(hitsWith(rs, profile, 'apps/x.ts')).not.toContain('infra-url');
+    expect(hitsWith(rs, profile, 'dist/assets/i.js', true)).not.toContain('infra-url');
+    expect(hitsWith(rs, profile + '/', 'apps/x.ts')).not.toContain('infra-url');
+  });
+  it('다른 계정·하위 도메인·하위 경로는 막는다', () => {
+    expect(hitsWith(rs, 'https://' + 'github.com' + '/someone-else', 'apps/x.ts')).toContain('infra-url');
+    expect(hitsWith(rs, 'https://' + 'gist.github.com' + '/x', 'dist/assets/i.js', true)).toContain('infra-url');
+    expect(hitsWith(rs, profile + '/repo', 'apps/x.ts')).toContain('infra-url');
+    expect(hitsWith(rs, profile + '/repo', 'dist/assets/i.js', true)).toContain('infra-url');
+  });
+  it('url 줄 파서는 호스트 항목과 분리한다', () => {
+    expect(parseUrlAllowlist(['a.test', 'url ' + profile, 'x/:b.test'])).toEqual({ urlHosts: ['a.test', 'x/:b.test'], exactUrls: [profile] });
+  });
+});
+
 describe('허용 목록 파일', () => {
   const read = (f: string) =>
     readFileSync(f, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   it('github.com 은 전역 허용이 아니다', () => {
     expect(read('security/url-allowlist.txt')).not.toContain('github.com');
     expect(read('security/url-allowlist.txt')).toContain('package-lock.json:github.com');
+  });
+  it('github.com(하위 도메인 포함)을 여는 항목은 package-lock.json 한 줄뿐이다', () => {
+    const hostOf = (entry: string) => {
+      const m = /^url\s+(\S+)$/.exec(entry);
+      if (m) return null; // url 항목은 아래에서 따로 확인
+      const cut = entry.lastIndexOf(':');
+      if (cut > 0 && /^\d+$/.test(entry.slice(cut + 1))) return entry.slice(0, cut); // host:port
+      return cut > 0 ? entry.slice(cut + 1) : entry; // file:host, dir/:host, host
+    };
+    const gh = read('security/url-allowlist.txt').filter((e) => {
+      const h = hostOf(e);
+      return h !== null && (h === 'github.com' || h.endsWith('.github.com'));
+    });
+    expect(gh).toEqual(['package-lock.json:github.com']);
+  });
+  it('url 항목은 공개 프로필 URL 하나뿐이다', () => {
+    const urls = read('security/url-allowlist.txt').filter((e) => /^url\s/.test(e));
+    expect(urls).toEqual(['url ' + 'https://' + 'github.com' + '/David7564-cloud']);
   });
   it('티켓 접두어 허용 목록 파일이 기존 접두어를 담는다', () => {
     expect(read('security/ticket-prefix-allowlist.txt')).toEqual(['DEMO', 'ISO', 'RFC', 'SHA', 'UTF', 'CVE', 'WCAG', 'TLS', 'ES']);

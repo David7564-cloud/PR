@@ -1,4 +1,5 @@
 import type { RegistryEntry, RegistryFile } from '@shared/registry/aggregate';
+import { CONTRIBUTION_KEYS, OWN_CONTRIBUTION_KEYS, type ContributionKey } from '@shared/registry/constants';
 import type { Localized } from '@shared/registry/schema';
 
 export interface PackageInfo { dependencies?: Record<string, string>; devDependencies?: Record<string, string> }
@@ -41,6 +42,18 @@ const PURPOSE: Record<string, string> = {
 /** 표 칸 안의 `|` 와 줄바꿈을 막는다. */
 export const cell = (s: string): string => s.replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 const bullets = (items: Localized[]): string => (items.length ? items.map((i) => `- ${i.ko}`).join('\n') : '- 없음');
+
+const CONTRIBUTION_LABEL: Record<ContributionKey, string> = {
+  problem: '문제 정의', requirements: '요구사항', design: '설계 선택', rules: '업무 규칙',
+  aiAssisted: 'AI 지원 구현', verification: '본인 검증', rebuild: '공개용 독립 재구현(AI 코딩 에이전트 작성)', unverified: '확인되지 않은 부분',
+};
+export function contributionSections(e: RegistryEntry): string[] {
+  if (CONTRIBUTION_KEYS.every((k) => e.contribution[k].length === 0)) return [bullets([]), ''];
+  return CONTRIBUTION_KEYS.flatMap((k) => (e.contribution[k].length ? [`### ${CONTRIBUTION_LABEL[k]}`, '', bullets(e.contribution[k]), ''] : []));
+}
+function ownItems(e: RegistryEntry): Localized[] {
+  return OWN_CONTRIBUTION_KEYS.flatMap((k) => e.contribution[k]);
+}
 
 function featureState(e: RegistryEntry, kind: 'live' | 'simulated'): string {
   if (e.type === 'case-study') return kind === 'live' ? '원래 운영됨' : '설계만';
@@ -88,9 +101,7 @@ export function renderProjectSpec(e: RegistryEntry): string {
     '',
     '## AI 활용', '', aiLines(e), '',
     '## 기여 구분', '',
-    '### 직접 수행', '', bullets(e.contribution.me), '',
-    '### AI 지원', '', bullets(e.contribution.ai), '',
-    '### 포트폴리오 재구현 때 추가', '', bullets(e.contribution.addedForPortfolio), '',
+    ...contributionSections(e),
     '## 구조', '', architectureLines(e), '',
     '## 테스트', '', testLine(e), '',
     '## 배운 점', '', bullets(e.lessons), '',
@@ -162,7 +173,7 @@ export function renderResumeSnippets(file: RegistryFile): string {
     '',
     `- 형태: ${e.type === 'live-demo' ? '합성 데이터로 독립 재구현한 라이브 데모' : '사례 소개(데모 없음)'}`,
     `- 한 줄: ${e.summary.ko}`,
-    `- 직접 한 일: ${e.contribution.me.map((x) => x.ko).join('; ') || '-'}`,
+    `- 직접 한 일: ${ownItems(e).map((x) => x.ko).join('; ') || '-'}`,
     `- AI: ${aiSummary(e, 'ko')}`,
     `- 기술: ${e.stack.join(', ')}`,
     '',
@@ -170,7 +181,7 @@ export function renderResumeSnippets(file: RegistryFile): string {
     '',
     `- Format: ${e.type === 'live-demo' ? 'Live demo rebuilt independently on synthetic data' : 'Case study (no demo)'}`,
     `- One line: ${e.summary.en}`,
-    `- My role: ${e.contribution.me.map((x) => x.en).join('; ') || '-'}`,
+    `- My role: ${ownItems(e).map((x) => x.en).join('; ') || '-'}`,
     `- AI: ${aiSummary(e, 'en')}`,
     `- Stack: ${e.stack.join(', ')}`,
     '',
@@ -198,9 +209,9 @@ export function renderInterviewGuide(file: RegistryFile): string {
     '',
     '### 30초 설명', '', e.summary.ko, '',
     '### 문제 → 해결', '', `- 문제: ${e.problem.ko}`, `- 해결: ${e.solution.ko}`, '',
-    '### 내가 한 일', '', bullets(e.contribution.me), '',
-    '### AI 가 한 일과 출처', '', bullets(e.contribution.ai), aiLines(e), '',
-    '### 재구현하면서 더한 것', '', bullets(e.contribution.addedForPortfolio), '',
+    '### 내가 한 일', '', bullets(ownItems(e)), '',
+    '### AI 가 한 일과 출처', '', bullets(e.contribution.aiAssisted), aiLines(e), '',
+    '### 재구현하면서 더한 것', '', bullets(e.contribution.rebuild), '',
     '### 배운 점', '', bullets(e.lessons), '',
     '### 예상 질문', '',
     ...(e.type === 'live-demo'

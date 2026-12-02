@@ -34,7 +34,7 @@ test('테마 전환과 유지', async ({ page }) => {
 
 test('언어 전환', async ({ page }) => {
   await page.goto(hashUrl('/about'));
-  await expect(page.locator('h1')).toHaveText('About Me');
+  await expect(page.locator('h1')).toHaveText('About & Contact');
   await page.getByRole('button', { name: '영어로 보기' }).click();
   await expect(page.getByText('How I work')).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -50,7 +50,7 @@ test('언어 설정은 새로고침 뒤에도 유지된다', async ({ page }) =>
 });
 
 test('ROI 입력이 결과를 바꾼다', async ({ page }) => {
-  await page.goto(hashUrl('/ai-automation'));
+  await page.goto(hashUrl('/impact'));
   await expect(page.getByTestId('roi-monthlyHours')).toContainText('181.5');
   await page.getByLabel('자동화 전 처리 시간 (분/건)').fill('120');
   await expect(page.getByTestId('roi-monthlyHours')).toContainText('379.5');
@@ -63,8 +63,8 @@ test('모바일 메뉴', async ({ page }, info) => {
   await expect(nav).toBeHidden();
   await page.getByRole('button', { name: '메뉴' }).click();
   await expect(nav).toBeVisible();
-  await nav.getByRole('link', { name: 'Skills' }).click();
-  await expect(page.locator('h1')).toHaveText('Skills');
+  await nav.getByRole('link', { name: 'Case Studies' }).click();
+  await expect(page.locator('h1')).toHaveText('Case Studies');
 });
 
 test('가로 스크롤 없음 (모든 라우트)', async ({ page }) => {

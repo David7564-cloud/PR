@@ -6,7 +6,10 @@
   "featured": true,
   "order": 40,
   "route": "/demo/market-watch",
-  "title": { "ko": "외부 채널 랭킹 모니터링", "en": "External Ranking Monitor" },
+  "title": {
+    "ko": "외부 채널 랭킹 모니터링",
+    "en": "External Ranking Monitor"
+  },
   "summary": {
     "ko": "가상 외부 유통 채널의 일일 상위 100 랭킹을 모아 전일 대비 변동과 우리 채널 취급 여부를 보여 주고, 수집 작업의 재시도·회차 누락·지연을 헬스 패널로 감시합니다.",
     "en": "Collects daily top-100 rankings from fictional external channels, shows day-over-day changes and whether our channel carries each item, and watches the collection jobs for retries, missed runs and staleness."
@@ -20,68 +23,413 @@
     "en": "A daily collection job (JobRunner) stores a snapshot per channel and retries with growing intervals on failure. Day-over-day new entries, big risers and drop-outs are computed, and a name normalizer with token similarity judges whether our channel carries each item, showing the score and threshold. Results are summarized in a report mail preview (sending is simulated); a scheduled run that never succeeds counts as a failure and raises a staleness warning."
   },
   "features": [
-    { "id": "daily-snapshot", "kind": "live", "label": { "ko": "채널별 상위 100 일일 스냅샷 표(정렬·채널·수집일 선택)", "en": "Daily top-100 snapshot per channel (sorting, channel and date pickers)" } },
-    { "id": "day-diff", "kind": "live", "label": { "ko": "전일 대비 신규 진입·급상승·이탈", "en": "Day-over-day new entries, big risers and drop-outs" } },
-    { "id": "carry-check", "kind": "live", "label": { "ko": "우리 채널 취급 여부 판정(이름 정규화 + 토큰 유사도, 점수·기준값 표시)", "en": "Our-channel carry check (name normalization + token similarity, with score and threshold)" } },
-    { "id": "watchlist", "kind": "live", "label": { "ko": "관심 콘텐츠 목록(추가·삭제·저장)", "en": "Watchlist (add, remove, persisted)" } },
-    { "id": "daily-collect", "kind": "simulated", "label": { "ko": "가상 외부 채널 일일 수집 작업(가상 시각, 실패 시 간격을 늘려 재시도)", "en": "Daily collection from fictional channels (simulated clock, retries with backoff)" } },
-    { "id": "missed-run-check", "kind": "live", "label": { "ko": "정해진 회차가 성공하지 않으면 실패로 판정(회차 누락 포함)", "en": "A scheduled run without a success counts as a failure (including missed runs)" } },
-    { "id": "health-panel", "kind": "live", "label": { "ko": "작업별 마지막 성공·연속 실패·지연 경고 헬스 패널", "en": "Health panel: last success, consecutive failures and staleness per job" } },
-    { "id": "report-preview", "kind": "simulated", "label": { "ko": "일일 리포트 메일 미리보기(발송은 시뮬레이션)", "en": "Daily report mail preview (sending is simulated)" } },
-    { "id": "csv-export", "kind": "live", "label": { "ko": "스냅샷 CSV 내보내기", "en": "Export a snapshot as CSV" } }
+    {
+      "id": "daily-snapshot",
+      "kind": "live",
+      "label": {
+        "ko": "채널별 상위 100 일일 스냅샷 표(정렬·채널·수집일 선택)",
+        "en": "Daily top-100 snapshot per channel (sorting, channel and date pickers)"
+      }
+    },
+    {
+      "id": "day-diff",
+      "kind": "live",
+      "label": {
+        "ko": "전일 대비 신규 진입·급상승·이탈",
+        "en": "Day-over-day new entries, big risers and drop-outs"
+      }
+    },
+    {
+      "id": "carry-check",
+      "kind": "live",
+      "label": {
+        "ko": "우리 채널 취급 여부 판정(이름 정규화 + 토큰 유사도, 점수·기준값 표시)",
+        "en": "Our-channel carry check (name normalization + token similarity, with score and threshold)"
+      }
+    },
+    {
+      "id": "watchlist",
+      "kind": "live",
+      "label": {
+        "ko": "관심 콘텐츠 목록(추가·삭제·저장)",
+        "en": "Watchlist (add, remove, persisted)"
+      }
+    },
+    {
+      "id": "daily-collect",
+      "kind": "simulated",
+      "label": {
+        "ko": "가상 외부 채널 일일 수집 작업(가상 시각, 실패 시 간격을 늘려 재시도)",
+        "en": "Daily collection from fictional channels (simulated clock, retries with backoff)"
+      }
+    },
+    {
+      "id": "missed-run-check",
+      "kind": "live",
+      "label": {
+        "ko": "정해진 회차가 성공하지 않으면 실패로 판정(회차 누락 포함)",
+        "en": "A scheduled run without a success counts as a failure (including missed runs)"
+      }
+    },
+    {
+      "id": "health-panel",
+      "kind": "live",
+      "label": {
+        "ko": "작업별 마지막 성공·연속 실패·지연 경고 헬스 패널",
+        "en": "Health panel: last success, consecutive failures and staleness per job"
+      }
+    },
+    {
+      "id": "report-preview",
+      "kind": "simulated",
+      "label": {
+        "ko": "일일 리포트 메일 미리보기(발송은 시뮬레이션)",
+        "en": "Daily report mail preview (sending is simulated)"
+      }
+    },
+    {
+      "id": "csv-export",
+      "kind": "live",
+      "label": {
+        "ko": "스냅샷 CSV 내보내기",
+        "en": "Export a snapshot as CSV"
+      }
+    }
   ],
-  "automations": ["daily-collect", "carry-check", "missed-run-check", "report-preview"],
-  "stack": ["React", "TypeScript", "IndexedDB", "Vitest", "Playwright"],
+  "automations": [
+    "daily-collect",
+    "carry-check",
+    "missed-run-check",
+    "report-preview"
+  ],
+  "stack": [
+    "React",
+    "TypeScript",
+    "IndexedDB",
+    "Vitest",
+    "Playwright"
+  ],
   "aiUsage": [],
-  "capabilities": ["process-automation", "data-processing", "ops-design", "test-automation"],
+  "capabilities": [
+    "process-automation",
+    "data-processing",
+    "ops-design",
+    "test-automation"
+  ],
+  "focusAreas": [
+    "data-analytics",
+    "automation"
+  ],
+  "status": {
+    "implementationStatus": "live-demo",
+    "demoMode": "synthetic-static",
+    "aiIntegrationMode": "none",
+    "productionUsageStatus": "self-reported",
+    "evidenceType": "automated-tests",
+    "evidenceReference": "projects/monitoring/market-watch/tests · tests/e2e/market-watch.spec.ts",
+    "knownLimitations": [
+      {
+        "ko": "외부 채널 랭킹은 합성 데이터이며 실제 외부 채널에서 수집하지 않습니다.",
+        "en": "External channel rankings are synthetic data; nothing is collected from real channels."
+      },
+      {
+        "ko": "수집 일정과 재시도는 가상 시각으로 시뮬레이션합니다.",
+        "en": "Collection schedules and retries are simulated on a virtual clock."
+      },
+      {
+        "ko": "리포트 메일은 미리보기만 보여 주며 발송하지 않습니다.",
+        "en": "The report mail is shown as a preview only and is never sent."
+      }
+    ]
+  },
+  "story": {
+    "context": {
+      "ko": "디지털 콘텐츠 유통 플랫폼에서 외부 채널의 랭킹을 매일 눈으로 확인하고, 우리 채널에 있는 콘텐츠인지 사람이 하나씩 대조했습니다. 수집이 조용히 빠진 날은 늦게 알아챘습니다.",
+      "en": "On a digital content distribution platform, external channel rankings were checked by eye every day, and people checked one by one whether each item was on our own channel. Days when collection silently failed were noticed late."
+    },
+    "decisions": [
+      {
+        "decision": {
+          "ko": "수집 작업은 \"실행했는가\"가 아니라 \"정해진 회차가 성공했는가\"로 판정한다(회차 누락도 실패)",
+          "en": "Judge a collection job by whether each scheduled run succeeded, not by whether it ran (a missed run is a failure)"
+        },
+        "why": {
+          "ko": "조용한 누락을 잡을 수 있어서",
+          "en": "It catches silent gaps"
+        },
+        "alternatives": {
+          "ko": "실행 여부만 확인: 조용히 빠진 회차를 놓침",
+          "en": "Check only whether the job ran: silently missed runs slip through"
+        }
+      },
+      {
+        "decision": {
+          "ko": "재구현에서는 이름 대조를 맞다·아니다 대신 점수와 기준값으로 보여 주고, 애매한 구간('확인 필요')은 사람에게 넘긴다",
+          "en": "In the rebuild, show a score and threshold for name matching instead of yes/no, and send borderline cases ('needs review') to a person"
+        },
+        "why": {
+          "ko": "애매한 판정을 사람이 확인해 오판정을 줄이려고",
+          "en": "A person checks the borderline cases, which cuts wrong judgements"
+        },
+        "alternatives": {
+          "ko": "맞다·아니다 판정만 표시(점수·기준값 없음)",
+          "en": "Show only a yes/no result (no score or threshold)"
+        }
+      },
+      {
+        "decision": {
+          "ko": "실패하면 재시도 간격을 늘려 간다(백오프)",
+          "en": "Grow the retry interval after each failure (backoff)"
+        },
+        "why": {
+          "ko": "짧은 장애 동안 같은 실패를 연달아 쌓지 않아서",
+          "en": "It avoids piling up identical failures during a short outage"
+        }
+      }
+    ],
+    "beforeAfter": {
+      "before": {
+        "ko": "외부 채널 랭킹을 매일 직접 확인하고, 우리 채널 취급 여부를 하나씩 대조했습니다.",
+        "en": "External channel rankings were checked by hand every day, and whether our channel carried each item was compared one by one."
+      },
+      "after": {
+        "ko": "일일 수집이 채널별 스냅샷과 전일 대비 변동, 취급 여부 판정을 정리하고, 헬스 패널이 회차 누락·연속 실패·지연을 알립니다.",
+        "en": "A daily collection organizes per-channel snapshots, day-over-day changes and carry checks, and a health panel flags missed runs, repeated failures and staleness."
+      }
+    },
+    "future": []
+  },
   "workflow": {
-    "input": { "ko": "가상 외부 채널 랭킹(합성 데이터)", "en": "Fictional external channel rankings (synthetic data)" },
-    "processing": { "ko": "일일 수집 작업(JobRunner)이 채널별 스냅샷을 남기고, 실패하면 30초 → 60초 간격으로 재시도(가상 시각)", "en": "A daily collection job (JobRunner) stores per-channel snapshots and retries after 30 s, then 60 s (simulated clock)" },
-    "agent": { "ko": "런타임 AI 없음 · 규칙 기반 비교(전일 대비 변동, 이름 토큰 유사도)", "en": "No runtime AI · rule-based comparison (day-over-day changes, name token similarity)" },
-    "validation": { "ko": "회차 누락·연속 실패·지연 감시, 기준값 근처 판정은 '확인 필요'로 사람에게 넘김", "en": "Missed-run, consecutive-failure and staleness checks; near-threshold matches go to a person as 'needs review'" },
-    "output": { "ko": "스냅샷 표·변동 목록·관심 목록·리포트 메일 미리보기·CSV", "en": "Snapshot table, change lists, watchlist, report mail preview and CSV" },
-    "feedback": { "ko": "확인 필요 판정과 헬스 경고를 보고 기준값·일정·재시도 규칙을 조정", "en": "Needs-review judgements and health warnings guide tuning of thresholds, schedules and retry rules" }
+    "input": {
+      "ko": "가상 외부 채널 랭킹(합성 데이터)",
+      "en": "Fictional external channel rankings (synthetic data)"
+    },
+    "processing": {
+      "ko": "일일 수집 작업(JobRunner)이 채널별 스냅샷을 남기고, 실패하면 30초 → 60초 간격으로 재시도(가상 시각)",
+      "en": "A daily collection job (JobRunner) stores per-channel snapshots and retries after 30 s, then 60 s (simulated clock)"
+    },
+    "agent": {
+      "ko": "런타임 AI 없음 · 규칙 기반 비교(전일 대비 변동, 이름 토큰 유사도)",
+      "en": "No runtime AI · rule-based comparison (day-over-day changes, name token similarity)"
+    },
+    "validation": {
+      "ko": "회차 누락·연속 실패·지연 감시, 기준값 근처 판정은 '확인 필요'로 사람에게 넘김",
+      "en": "Missed-run, consecutive-failure and staleness checks; near-threshold matches go to a person as 'needs review'"
+    },
+    "output": {
+      "ko": "스냅샷 표·변동 목록·관심 목록·리포트 메일 미리보기·CSV",
+      "en": "Snapshot table, change lists, watchlist, report mail preview and CSV"
+    },
+    "feedback": {
+      "ko": "확인 필요 판정과 헬스 경고를 보고 기준값·일정·재시도 규칙을 조정",
+      "en": "Needs-review judgements and health warnings guide tuning of thresholds, schedules and retry rules"
+    }
   },
   "architecture": {
     "nodes": [
-      { "id": "channels", "label": { "ko": "가상 외부 채널", "en": "Fictional external channels" } },
-      { "id": "clock", "label": { "ko": "가상 시계", "en": "Simulated clock" } },
-      { "id": "collect", "label": { "ko": "수집 작업 · JobRunner", "en": "Collection job · JobRunner" } },
-      { "id": "store", "label": { "ko": "IndexedDB 저장소", "en": "IndexedDB store" } },
-      { "id": "diff", "label": { "ko": "전일 대비 계산", "en": "Day-over-day diff" } },
-      { "id": "match", "label": { "ko": "취급 판정 · 토큰 유사도", "en": "Carry check · token similarity" } },
-      { "id": "watch", "label": { "ko": "관심 목록", "en": "Watchlist" } },
-      { "id": "report", "label": { "ko": "리포트 미리보기 · 발송 시뮬레이션", "en": "Report preview · simulated sending" } },
-      { "id": "health", "label": { "ko": "헬스 패널", "en": "Health panel" } },
-      { "id": "csv", "label": { "ko": "CSV 내보내기", "en": "CSV export" } }
+      {
+        "id": "channels",
+        "label": {
+          "ko": "가상 외부 채널",
+          "en": "Fictional external channels"
+        }
+      },
+      {
+        "id": "clock",
+        "label": {
+          "ko": "가상 시계",
+          "en": "Simulated clock"
+        }
+      },
+      {
+        "id": "collect",
+        "label": {
+          "ko": "수집 작업 · JobRunner",
+          "en": "Collection job · JobRunner"
+        }
+      },
+      {
+        "id": "store",
+        "label": {
+          "ko": "IndexedDB 저장소",
+          "en": "IndexedDB store"
+        }
+      },
+      {
+        "id": "diff",
+        "label": {
+          "ko": "전일 대비 계산",
+          "en": "Day-over-day diff"
+        }
+      },
+      {
+        "id": "match",
+        "label": {
+          "ko": "취급 판정 · 토큰 유사도",
+          "en": "Carry check · token similarity"
+        }
+      },
+      {
+        "id": "watch",
+        "label": {
+          "ko": "관심 목록",
+          "en": "Watchlist"
+        }
+      },
+      {
+        "id": "report",
+        "label": {
+          "ko": "리포트 미리보기 · 발송 시뮬레이션",
+          "en": "Report preview · simulated sending"
+        }
+      },
+      {
+        "id": "health",
+        "label": {
+          "ko": "헬스 패널",
+          "en": "Health panel"
+        }
+      },
+      {
+        "id": "csv",
+        "label": {
+          "ko": "CSV 내보내기",
+          "en": "CSV export"
+        }
+      }
     ],
-    "edges": [["channels", "collect"], ["clock", "collect"], ["collect", "store"], ["store", "diff"], ["store", "match"], ["diff", "report"], ["match", "report"], ["watch", "report"], ["collect", "health"], ["store", "csv"]]
+    "edges": [
+      [
+        "channels",
+        "collect"
+      ],
+      [
+        "clock",
+        "collect"
+      ],
+      [
+        "collect",
+        "store"
+      ],
+      [
+        "store",
+        "diff"
+      ],
+      [
+        "store",
+        "match"
+      ],
+      [
+        "diff",
+        "report"
+      ],
+      [
+        "match",
+        "report"
+      ],
+      [
+        "watch",
+        "report"
+      ],
+      [
+        "collect",
+        "health"
+      ],
+      [
+        "store",
+        "csv"
+      ]
+    ]
   },
   "contribution": {
-    "me": [
-      { "ko": "문제 정의: 매일 눈으로 보던 외부 랭킹 확인을 자동 수집·리포트로 바꾸는 흐름 설계", "en": "Problem definition: turning daily manual ranking checks into automatic collection and reporting" },
-      { "ko": "우리 채널 취급 여부 판정 기준과 리포트 구성 결정", "en": "Defined the carry-check criteria and the report layout" },
-      { "ko": "실패 재시도·회차 누락을 실패로 보는 운영 규칙 정의", "en": "Defined operating rules for retries and treating missed runs as failures" }
+    "problem": [
+      {
+        "ko": "매일 눈으로 보던 외부 랭킹 확인을 자동 수집·리포트로 바꾸는 흐름 설계",
+        "en": "Turning daily manual ranking checks into automatic collection and reporting"
+      }
     ],
-    "ai": [
-      { "ko": "AI 코딩 에이전트로 수집·리포트·헬스체크 코드와 테스트 작성", "en": "Built collection, reporting and health-check code and tests with an AI coding agent" }
+    "requirements": [],
+    "design": [
+      {
+        "ko": "리포트 구성 결정",
+        "en": "Defined the report layout"
+      }
     ],
-    "addedForPortfolio": [
-      { "ko": "유사도 점수·기준값 표시와 '확인 필요' 구간", "en": "Similarity score and threshold display with a 'needs review' band" },
-      { "ko": "관심 목록", "en": "Watchlist" },
-      { "ko": "합성 데이터·Mock API·가상 시계", "en": "Synthetic data, Mock API and a simulated clock" },
-      { "ko": "오류·빈 데이터 시나리오", "en": "Error and empty-data scenarios" },
-      { "ko": "스냅샷 CSV 내보내기", "en": "Snapshot CSV export" }
+    "rules": [
+      {
+        "ko": "우리 채널 취급 여부 판정 기준 결정",
+        "en": "Defined the carry-check criteria"
+      },
+      {
+        "ko": "실패 재시도·회차 누락을 실패로 보는 운영 규칙 정의",
+        "en": "Defined operating rules for retries and treating missed runs as failures"
+      }
+    ],
+    "aiAssisted": [
+      {
+        "ko": "AI 코딩 에이전트로 수집·리포트·헬스체크 코드와 테스트 작성",
+        "en": "Built collection, reporting and health-check code and tests with an AI coding agent"
+      }
+    ],
+    "verification": [],
+    "rebuild": [
+      {
+        "ko": "유사도 점수·기준값 표시와 '확인 필요' 구간",
+        "en": "Similarity score and threshold display with a 'needs review' band"
+      },
+      {
+        "ko": "관심 목록",
+        "en": "Watchlist"
+      },
+      {
+        "ko": "합성 데이터·Mock API·가상 시계",
+        "en": "Synthetic data, Mock API and a simulated clock"
+      },
+      {
+        "ko": "오류·빈 데이터 시나리오",
+        "en": "Error and empty-data scenarios"
+      },
+      {
+        "ko": "스냅샷 CSV 내보내기",
+        "en": "Snapshot CSV export"
+      }
+    ],
+    "unverified": [
+      {
+        "ko": "원본 운영에서의 효과(근거 비공개, 본인 진술)",
+        "en": "Effects in the original operation (evidence not public; self-reported)"
+      }
     ]
   },
   "lessons": [
-    { "ko": "수집 자동화는 '실행했는가'가 아니라 '정해진 회차가 성공했는가'로 봐야 조용한 누락을 잡는다", "en": "Judge a collection job by whether each scheduled run succeeded, not by whether it ran, or silent gaps slip through" },
-    { "ko": "이름 대조는 맞다·아니다 대신 점수와 기준값을 보여 주고 애매한 구간을 사람에게 넘기면 오판정이 줄어든다", "en": "Showing a score and threshold for name matching, and sending borderline cases to a person, cuts wrong judgements" },
-    { "ko": "재시도 간격을 늘려 가면(백오프) 짧은 장애 동안 같은 실패를 연달아 쌓지 않는다", "en": "Growing retry intervals (backoff) avoid piling up identical failures during a short outage" }
+    {
+      "ko": "수집 자동화는 '실행했는가'가 아니라 '정해진 회차가 성공했는가'로 봐야 조용한 누락을 잡는다",
+      "en": "Judge a collection job by whether each scheduled run succeeded, not by whether it ran, or silent gaps slip through"
+    },
+    {
+      "ko": "재구현에서는 이름 대조에 점수와 기준값을 보여 주고 애매한 구간을 사람에게 넘겨 오판정을 줄이도록 했다",
+      "en": "In the rebuild, name matching shows a score and threshold and sends borderline cases to a person to cut wrong judgements"
+    },
+    {
+      "ko": "재시도 간격을 늘려 가면(백오프) 짧은 장애 동안 같은 실패를 연달아 쌓지 않는다",
+      "en": "Growing retry intervals (backoff) avoid piling up identical failures during a short outage"
+    }
   ],
-  "tests": { "unit": 100, "e2e": 8, "updated": "2026-11-30" },
+  "tests": {
+    "unit": 100,
+    "e2e": 8,
+    "updated": "2026-11-30"
+  },
   "gate": {
-    "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true,
-    "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": true
+    "registered": true,
+    "permission": true,
+    "securityScan": true,
+    "generalized": true,
+    "reimplemented": true,
+    "syntheticData": true,
+    "demo": true,
+    "listed": true,
+    "tested": true,
+    "publishApproved": true
   }
 }

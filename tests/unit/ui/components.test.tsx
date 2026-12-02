@@ -43,6 +43,13 @@ describe('FilterBar', () => {
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'react' } });
     expect(onChange).toHaveBeenLastCalledWith({ category: 'all', query: 'react' });
   });
+  it('focusAreas 를 주면 업무 영역 칩, 카테고리 칩은 숨김', () => {
+    const onChange = vi.fn();
+    wrap(<FilterBar categories={['analytics']} focusAreas={['business', 'automation']} value={{ category: 'all', query: '', focus: 'all' }} onChange={onChange} />);
+    expect(screen.queryByRole('button', { name: '데이터 분석·대시보드' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '자동화' }));
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ focus: 'automation' }));
+  });
 });
 
 describe('SyntheticBanner / DemoToolbar', () => {

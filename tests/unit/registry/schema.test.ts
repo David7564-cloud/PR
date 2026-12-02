@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseManifest } from '@shared/registry/schema';
-import { makeManifest } from './helpers';
+import { COMPLETE, STATUS, STORY, makeManifest } from './helpers';
 
 const errorsOf = (over: Record<string, unknown>) => {
   const r = parseManifest(makeManifest(over));
@@ -91,5 +91,68 @@ describe('기본값', () => {
     const b = parseManifest(makeManifest());
     expect(a.ok && b.ok && a.manifest.secondaryCategories !== b.manifest.secondaryCategories).toBe(true);
     expect(a.ok && b.ok && a.manifest.lessons !== b.manifest.lessons).toBe(true);
+  });
+});
+
+describe('개편 필드', () => {
+  const asCase = (over: Record<string, unknown>) => {
+    const m = makeManifest({ type: 'case-study', ...over });
+    delete m.route;
+    const r = parseManifest(m);
+    return r.ok ? [] : r.errors;
+  };
+  it('focusAreas·status·story 를 받는다', () => {
+    expect(errorsOf(COMPLETE)).toEqual([]);
+  });
+  it('없는 focusArea 는 거부', () => {
+    expect(errorsOf({ focusAreas: ['sales'] }).join()).toContain('focusAreas');
+  });
+  it('focusAreas 중복은 거부', () => {
+    expect(errorsOf({ focusAreas: ['automation', 'automation'] }).join()).toContain('focusAreas 중복');
+  });
+  it('예약 id demos 는 거부', () => {
+    expect(errorsOf({ id: 'demos', route: '/demo/demos' }).join()).toContain('예약');
+  });
+  it('live-demo 의 status 는 live-demo·synthetic-static', () => {
+    expect(errorsOf({ ...COMPLETE, status: { ...STATUS, implementationStatus: 'design-only' } }).join()).toContain('status');
+    expect(errorsOf({ ...COMPLETE, status: { ...STATUS, demoMode: 'none' } }).join()).toContain('status');
+  });
+  it('case-study 의 status 는 design-only·none', () => {
+    expect(asCase({ status: { ...STATUS, evidenceType: 'design-doc' } }).join()).toContain('case-study');
+    expect(asCase({ status: { ...STATUS, implementationStatus: 'design-only', demoMode: 'none', evidenceType: 'design-doc' }, story: STORY })).toEqual([]);
+  });
+  it('decision 의 alternatives 는 생략할 수 있다', () => {
+    const decisions = [{ decision: STORY.decisions[0].decision, why: STORY.decisions[0].why }];
+    const r = parseManifest(makeManifest({ ...COMPLETE, story: { ...STORY, decisions } }));
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.manifest.story?.decisions[0].alternatives).toBeUndefined();
+  });
+  it('future 가 없으면 빈 배열이 된다', () => {
+    const { future: _omit, ...rest } = STORY;
+    const r = parseManifest(makeManifest({ ...COMPLETE, story: rest }));
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.manifest.story?.future).toEqual([]);
+  });
+  it('future 는 빈 배열도 받는다', () => {
+    expect(errorsOf({ ...COMPLETE, story: { ...STORY, future: [] } })).toEqual([]);
+  });
+  it('evidenceType automated-tests 는 tests 기록 필요', () => {
+    expect(errorsOf({ status: STATUS }).join()).toContain('tests');
+  });
+  it('contribution 은 8키만', () => {
+    const msg = errorsOf({ contribution: { me: [] } }).join();
+    expect(msg).toContain('contribution');
+    expect(msg).toContain('me');
+  });
+  it('contribution 에 일부 키만 있어도 8키가 모두 채워진다', () => {
+    const r = parseManifest(makeManifest({ contribution: { problem: [{ ko: '문제', en: 'Problem' }] } }));
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(Object.keys(r.manifest.contribution).sort()).toEqual(
+        ['aiAssisted', 'design', 'problem', 'rebuild', 'requirements', 'rules', 'unverified', 'verification'],
+      );
+      expect(r.manifest.contribution.problem).toHaveLength(1);
+      expect(r.manifest.contribution.rules).toEqual([]);
+    }
   });
 });

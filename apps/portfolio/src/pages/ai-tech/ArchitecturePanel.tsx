@@ -1,16 +1,14 @@
 import { useI18n } from '@shared/i18n/I18nProvider';
-import './pages.css';
+import '../pages.css';
 
 const LAYERS = ['ui', 'registry', 'mockApi', 'engine', 'data', 'storage', 'security'] as const;
 
-export function Architecture() {
+export function ArchitecturePanel() {
   const { t } = useI18n();
   return (
-    <section className="container page">
-      <header className="page-head">
-        <h1>{t('architecture.title')}</h1>
-        <p className="muted">{t('architecture.subtitle')}</p>
-      </header>
+    <section aria-labelledby="ai-panel-h">
+      <h2 id="ai-panel-h">{t('architecture.title')}</h2>
+      <p className="muted">{t('architecture.subtitle')}</p>
       <ol className="layer-list">
         {LAYERS.map((l) => (
           <li key={l} className="panel">

@@ -2,11 +2,16 @@
   "id": "agent-office",
   "type": "live-demo",
   "category": "ai-agents",
-  "secondaryCategories": ["ai-workflow"],
+  "secondaryCategories": [
+    "ai-workflow"
+  ],
   "featured": true,
   "order": 20,
   "route": "/demo/agent-office",
-  "title": { "ko": "AI 에이전트 업무 배정 사무실", "en": "AI Agent Task Office" },
+  "title": {
+    "ko": "AI 에이전트 업무 배정 사무실",
+    "en": "AI Agent Task Office"
+  },
   "summary": {
     "ko": "채팅으로 지시하면 라우터가 이 포트폴리오의 프로젝트 목록에서 대상을 고르고(점수 표시) 역할 에이전트가 계획을 세웁니다. 사람이 승인하면 가상 도구 호출이 단계별로 실행되고, 세션은 저장해 다시 열 수 있습니다.",
     "en": "Type an instruction and a router picks a target from this portfolio's own project list, showing its scores, then role agents draft a plan. Once a person approves, simulated tool calls run step by step, and sessions are saved so you can reopen them."
@@ -20,18 +25,92 @@
     "en": "A router scores candidate projects by the instruction's words, field, tech stack and session context, and assigns steps to analysis, build, QA and report agents. A person approves, edits or rejects the plan before anything runs; each step is recorded and retried automatically on failure. Sessions are kept in the browser so a follow-up instruction can pick up the previous target."
   },
   "features": [
-    { "id": "chat-instruction", "kind": "live", "label": { "ko": "채팅 지시 입력과 예시 지시", "en": "Chat instructions with sample prompts" } },
-    { "id": "project-routing", "kind": "simulated", "label": { "ko": "이 포트폴리오의 프로젝트 목록으로 대상 라우팅(점수 근거 표시) · AI 시뮬레이션", "en": "Routing to a project from this portfolio's own project list, with the score breakdown · AI simulation" } },
-    { "id": "role-assignment", "kind": "live", "label": { "ko": "역할 에이전트 배정(분석·구현·QA·보고)", "en": "Role agents assigned (analysis, build, QA, report)" } },
-    { "id": "plan-generation", "kind": "simulated", "label": { "ko": "단계별 실행 계획 생성 · AI 시뮬레이션", "en": "Step-by-step plan generation · AI simulation" } },
-    { "id": "approval-gate", "kind": "live", "label": { "ko": "사람 승인 게이트(승인·계획 수정·반려), 승인 전에는 실행 없음", "en": "Human approval gate (approve, edit plan, reject); nothing runs before approval" } },
-    { "id": "run-timeline", "kind": "simulated", "label": { "ko": "가상 도구 호출 실행 타임라인(단계 실패 시 자동 재시도)", "en": "Execution timeline of simulated tool calls (automatic retry when a step fails)" } },
-    { "id": "session-resume", "kind": "live", "label": { "ko": "세션 저장·다시 열기·이어가기(브라우저 저장소)", "en": "Saved sessions you can reopen and continue (browser storage)" } },
-    { "id": "pixel-office", "kind": "live", "label": { "ko": "에이전트 상태를 보여 주는 픽셀 사무실", "en": "Pixel office showing each agent's status" } },
-    { "id": "orchestration-graph", "kind": "live", "label": { "ko": "지시 → 라우팅 → 배정 → 승인 → 실행 → 결과 오케스트레이션 그래프", "en": "Orchestration graph from instruction through routing, assignment, approval and execution to result" } }
+    {
+      "id": "chat-instruction",
+      "kind": "live",
+      "label": {
+        "ko": "채팅 지시 입력과 예시 지시",
+        "en": "Chat instructions with sample prompts"
+      }
+    },
+    {
+      "id": "project-routing",
+      "kind": "simulated",
+      "label": {
+        "ko": "이 포트폴리오의 프로젝트 목록으로 대상 라우팅(점수 근거 표시) · AI 시뮬레이션",
+        "en": "Routing to a project from this portfolio's own project list, with the score breakdown · AI simulation"
+      }
+    },
+    {
+      "id": "role-assignment",
+      "kind": "live",
+      "label": {
+        "ko": "역할 에이전트 배정(분석·구현·QA·보고)",
+        "en": "Role agents assigned (analysis, build, QA, report)"
+      }
+    },
+    {
+      "id": "plan-generation",
+      "kind": "simulated",
+      "label": {
+        "ko": "단계별 실행 계획 생성 · AI 시뮬레이션",
+        "en": "Step-by-step plan generation · AI simulation"
+      }
+    },
+    {
+      "id": "approval-gate",
+      "kind": "live",
+      "label": {
+        "ko": "사람 승인 게이트(승인·계획 수정·반려), 승인 전에는 실행 없음",
+        "en": "Human approval gate (approve, edit plan, reject); nothing runs before approval"
+      }
+    },
+    {
+      "id": "run-timeline",
+      "kind": "simulated",
+      "label": {
+        "ko": "가상 도구 호출 실행 타임라인(단계 실패 시 자동 재시도)",
+        "en": "Execution timeline of simulated tool calls (automatic retry when a step fails)"
+      }
+    },
+    {
+      "id": "session-resume",
+      "kind": "live",
+      "label": {
+        "ko": "세션 저장·다시 열기·이어가기(브라우저 저장소)",
+        "en": "Saved sessions you can reopen and continue (browser storage)"
+      }
+    },
+    {
+      "id": "pixel-office",
+      "kind": "live",
+      "label": {
+        "ko": "에이전트 상태를 보여 주는 픽셀 사무실",
+        "en": "Pixel office showing each agent's status"
+      }
+    },
+    {
+      "id": "orchestration-graph",
+      "kind": "live",
+      "label": {
+        "ko": "지시 → 라우팅 → 배정 → 승인 → 실행 → 결과 오케스트레이션 그래프",
+        "en": "Orchestration graph from instruction through routing, assignment, approval and execution to result"
+      }
+    }
   ],
-  "automations": ["project-routing", "role-assignment", "run-timeline"],
-  "stack": ["React", "TypeScript", "SVG", "IndexedDB", "Vitest", "Playwright"],
+  "automations": [
+    "project-routing",
+    "role-assignment",
+    "run-timeline"
+  ],
+  "stack": [
+    "React",
+    "TypeScript",
+    "SVG",
+    "IndexedDB",
+    "Vitest",
+    "Playwright"
+  ],
   "aiUsage": [
     {
       "origin": "original",
@@ -55,55 +134,312 @@
       }
     }
   ],
-  "capabilities": ["problem-definition", "agent-use", "multi-agent", "workflow-design", "ops-design", "test-automation"],
+  "capabilities": [
+    "problem-definition",
+    "agent-use",
+    "multi-agent",
+    "workflow-design",
+    "ops-design",
+    "test-automation"
+  ],
+  "focusAreas": [
+    "ai-agent",
+    "automation"
+  ],
+  "status": {
+    "implementationStatus": "live-demo",
+    "demoMode": "synthetic-static",
+    "aiIntegrationMode": "mock-llm",
+    "productionUsageStatus": "sample-only",
+    "evidenceType": "automated-tests",
+    "evidenceReference": "projects/ai-agents/agent-office/tests · tests/e2e/agent-office.spec.ts",
+    "knownLimitations": [
+      {
+        "ko": "라우팅·계획·요약은 규칙 기반 MockLLM 시뮬레이션이며 실제 AI 를 호출하지 않습니다.",
+        "en": "Routing, planning and summaries are rule-based MockLLM simulations; no real AI is called."
+      },
+      {
+        "ko": "도구 호출은 가상이며 실제 파일이나 시스템을 바꾸지 않습니다.",
+        "en": "Tool calls are simulated and change no real files or systems."
+      },
+      {
+        "ko": "세션은 이 브라우저에만 저장됩니다.",
+        "en": "Sessions are stored only in this browser."
+      }
+    ]
+  },
+  "story": {
+    "context": {
+      "ko": "자동화 프로젝트와 작업 세션이 늘면서, 지시할 때마다 대상 폴더와 이전 세션을 직접 찾아야 했습니다. AI 에이전트에게 바로 실행을 맡기기에는 잘못된 대상을 고를 위험이 있었습니다.",
+      "en": "As automation projects and work sessions grew, every instruction meant hunting for the target folder and the previous session. Handing execution straight to an AI agent risked picking the wrong target."
+    },
+    "decisions": [
+      {
+        "decision": {
+          "ko": "실행 전에 계획을 보이고 사람이 승인하는 게이트를 둔다",
+          "en": "Show the plan and require human approval before anything runs"
+        },
+        "why": {
+          "ko": "잘못된 대상 선정을 실행 전에 거를 수 있어서",
+          "en": "It catches a wrong target before execution"
+        }
+      },
+      {
+        "decision": {
+          "ko": "재구현에서는 라우팅 점수의 근거(키워드·분야·기술·세션 맥락)를 화면에 공개한다",
+          "en": "In the rebuild, show the routing score breakdown (keywords, field, stack, session context)"
+        },
+        "why": {
+          "ko": "근거가 보여야 사람이 선정 결과를 믿고 고칠 수 있어서",
+          "en": "People can trust and correct a pick only when they see why"
+        }
+      }
+    ],
+    "beforeAfter": {
+      "before": {
+        "ko": "지시할 때마다 프로젝트 폴더와 이전 세션을 직접 찾았습니다.",
+        "en": "For each instruction I looked up the project folder and the previous session by hand."
+      },
+      "after": {
+        "ko": "지시 한 줄로 대상 후보와 단계별 계획을 먼저 보고 승인한 뒤 실행 기록을 남깁니다. 재구현에서는 대상 후보마다 점수 근거를 함께 보여 줍니다.",
+        "en": "One instruction shows candidate targets and a step plan; I approve it, then each run is recorded. In the rebuild, each candidate also shows its score breakdown."
+      }
+    },
+    "future": []
+  },
   "workflow": {
-    "input": { "ko": "채팅 지시와 이 포트폴리오의 프로젝트 목록(manifest 레지스트리)", "en": "A chat instruction and this portfolio's project list (manifest registry)" },
-    "processing": { "ko": "라우터가 키워드·분야·기술·세션 맥락 점수로 대상 프로젝트를 고르고 역할 에이전트를 배정", "en": "A router picks the target by keyword, field, tech-stack and session-context scores, then assigns role agents" },
-    "agent": { "ko": "AI 시뮬레이션(MockLLM)이 계획과 결과 요약을 만들고, 역할 에이전트가 가상 도구를 단계별로 호출", "en": "An AI simulation (MockLLM) drafts the plan and summary; role agents call simulated tools step by step" },
-    "validation": { "ko": "사람 승인 게이트(승인·수정·반려)와 단계 실패 시 자동 재시도", "en": "Human approval gate (approve, edit, reject) and automatic retry when a step fails" },
-    "output": { "ko": "실행 타임라인·결과 요약·에이전트 상태(픽셀 사무실·오케스트레이션 그래프)", "en": "Execution timeline, result summary and agent status (pixel office and orchestration graph)" },
-    "feedback": { "ko": "세션 이어가기로 이전 대상이 다음 라우팅 점수에 반영됨. 반려·수정된 계획은 사람이 검토해 라우팅 규칙(키워드·분야 사전)을 직접 고침(자동 학습 없음)", "en": "Continuing a session feeds the previous target into the next routing score. A person reviews rejected and edited plans and adjusts the routing rules (keyword and field lists) by hand; nothing is learned automatically" }
+    "input": {
+      "ko": "채팅 지시와 이 포트폴리오의 프로젝트 목록(manifest 레지스트리)",
+      "en": "A chat instruction and this portfolio's project list (manifest registry)"
+    },
+    "processing": {
+      "ko": "라우터가 키워드·분야·기술·세션 맥락 점수로 대상 프로젝트를 고르고 역할 에이전트를 배정",
+      "en": "A router picks the target by keyword, field, tech-stack and session-context scores, then assigns role agents"
+    },
+    "agent": {
+      "ko": "AI 시뮬레이션(MockLLM)이 계획과 결과 요약을 만들고, 역할 에이전트가 가상 도구를 단계별로 호출",
+      "en": "An AI simulation (MockLLM) drafts the plan and summary; role agents call simulated tools step by step"
+    },
+    "validation": {
+      "ko": "사람 승인 게이트(승인·수정·반려)와 단계 실패 시 자동 재시도",
+      "en": "Human approval gate (approve, edit, reject) and automatic retry when a step fails"
+    },
+    "output": {
+      "ko": "실행 타임라인·결과 요약·에이전트 상태(픽셀 사무실·오케스트레이션 그래프)",
+      "en": "Execution timeline, result summary and agent status (pixel office and orchestration graph)"
+    },
+    "feedback": {
+      "ko": "세션 이어가기로 이전 대상이 다음 라우팅 점수에 반영됨. 반려·수정된 계획은 사람이 검토해 라우팅 규칙(키워드·분야 사전)을 직접 고침(자동 학습 없음)",
+      "en": "Continuing a session feeds the previous target into the next routing score. A person reviews rejected and edited plans and adjusts the routing rules (keyword and field lists) by hand; nothing is learned automatically"
+    }
   },
   "architecture": {
     "nodes": [
-      { "id": "chat", "label": { "ko": "채팅 지시", "en": "Chat instruction" } },
-      { "id": "registry", "label": { "ko": "프로젝트 목록 · manifest 레지스트리", "en": "Project list · manifest registry" } },
-      { "id": "router", "label": { "ko": "라우터 · MockLLM", "en": "Router · MockLLM" } },
-      { "id": "planner", "label": { "ko": "역할 배정·계획 · MockLLM", "en": "Assignment and plan · MockLLM" } },
-      { "id": "approval", "label": { "ko": "사람 승인 게이트", "en": "Human approval gate" } },
-      { "id": "runner", "label": { "ko": "실행 · JobRunner", "en": "Execution · JobRunner" } },
-      { "id": "tools", "label": { "ko": "가상 도구", "en": "Simulated tools" } },
-      { "id": "store", "label": { "ko": "IndexedDB 세션 저장소", "en": "IndexedDB session store" } },
-      { "id": "office", "label": { "ko": "픽셀 사무실·오케스트레이션 그래프", "en": "Pixel office and orchestration graph" } }
+      {
+        "id": "chat",
+        "label": {
+          "ko": "채팅 지시",
+          "en": "Chat instruction"
+        }
+      },
+      {
+        "id": "registry",
+        "label": {
+          "ko": "프로젝트 목록 · manifest 레지스트리",
+          "en": "Project list · manifest registry"
+        }
+      },
+      {
+        "id": "router",
+        "label": {
+          "ko": "라우터 · MockLLM",
+          "en": "Router · MockLLM"
+        }
+      },
+      {
+        "id": "planner",
+        "label": {
+          "ko": "역할 배정·계획 · MockLLM",
+          "en": "Assignment and plan · MockLLM"
+        }
+      },
+      {
+        "id": "approval",
+        "label": {
+          "ko": "사람 승인 게이트",
+          "en": "Human approval gate"
+        }
+      },
+      {
+        "id": "runner",
+        "label": {
+          "ko": "실행 · JobRunner",
+          "en": "Execution · JobRunner"
+        }
+      },
+      {
+        "id": "tools",
+        "label": {
+          "ko": "가상 도구",
+          "en": "Simulated tools"
+        }
+      },
+      {
+        "id": "store",
+        "label": {
+          "ko": "IndexedDB 세션 저장소",
+          "en": "IndexedDB session store"
+        }
+      },
+      {
+        "id": "office",
+        "label": {
+          "ko": "픽셀 사무실·오케스트레이션 그래프",
+          "en": "Pixel office and orchestration graph"
+        }
+      }
     ],
-    "edges": [["chat", "router"], ["registry", "router"], ["router", "planner"], ["planner", "approval"], ["approval", "runner"], ["runner", "tools"], ["runner", "store"], ["store", "router"], ["runner", "office"], ["approval", "office"]]
+    "edges": [
+      [
+        "chat",
+        "router"
+      ],
+      [
+        "registry",
+        "router"
+      ],
+      [
+        "router",
+        "planner"
+      ],
+      [
+        "planner",
+        "approval"
+      ],
+      [
+        "approval",
+        "runner"
+      ],
+      [
+        "runner",
+        "tools"
+      ],
+      [
+        "runner",
+        "store"
+      ],
+      [
+        "store",
+        "router"
+      ],
+      [
+        "runner",
+        "office"
+      ],
+      [
+        "approval",
+        "office"
+      ]
+    ]
   },
   "contribution": {
-    "me": [
-      { "ko": "문제 정의: 프로젝트·세션을 찾아다니는 시간을 줄이는 지시 → 배정 흐름", "en": "Problem definition: an instruction-to-assignment flow that cuts the time spent hunting for projects and sessions" },
-      { "ko": "역할 구성과 사람 승인 게이트 기준 설계", "en": "Designed the role set and the human approval gate criteria" },
-      { "ko": "샘플 프로젝트 검증 범위와 운영 적용 보류 결정", "en": "Set the sample-project verification scope and decided to hold off on production use" }
+    "problem": [
+      {
+        "ko": "프로젝트·세션을 찾아다니는 시간을 줄이는 지시 → 배정 흐름",
+        "en": "An instruction-to-assignment flow that cuts the time spent hunting for projects and sessions"
+      }
     ],
-    "ai": [
-      { "ko": "AI 코딩 에이전트로 화면·오케스트레이션 코드와 테스트 작성", "en": "Built the UI, orchestration code and tests with an AI coding agent" },
-      { "ko": "역할 에이전트 지시문 작성 보조", "en": "Helped write instructions for the role agents" }
+    "requirements": [],
+    "design": [
+      {
+        "ko": "역할 구성(분석·구현·QA·보고)과 사람 승인 게이트 기준 설계",
+        "en": "Designed the role set (analysis, build, QA, report) and the human approval gate criteria"
+      }
     ],
-    "addedForPortfolio": [
-      { "ko": "이 포트폴리오 레지스트리 기반 라우팅과 점수 근거 표시", "en": "Routing over this portfolio's registry with a visible score breakdown" },
-      { "ko": "규칙 기반 MockLLM·가상 도구 호출(결정적 재현)", "en": "Rule-based MockLLM and simulated tool calls (deterministic replay)" },
-      { "ko": "계획 수정(대상 변경·단계 제외)", "en": "Plan editing (change the target, skip steps)" },
-      { "ko": "오케스트레이션 그래프", "en": "Orchestration graph" },
-      { "ko": "오류·빈 데이터 시나리오(단계 재시도·실행 전체 실패·후보 없음)", "en": "Error and empty scenarios (step retry, full run failure, no candidates)" }
+    "rules": [
+      {
+        "ko": "승인 전 실행 금지 규칙",
+        "en": "Rule that nothing runs before approval"
+      },
+      {
+        "ko": "단계 실패 시 자동 재시도 규칙",
+        "en": "Rule that a failed step is retried automatically"
+      }
+    ],
+    "aiAssisted": [
+      {
+        "ko": "AI 코딩 에이전트로 화면·오케스트레이션 코드와 테스트 작성",
+        "en": "Built the UI, orchestration code and tests with an AI coding agent"
+      },
+      {
+        "ko": "역할 에이전트 지시문 작성 보조",
+        "en": "Helped write instructions for the role agents"
+      }
+    ],
+    "verification": [
+      {
+        "ko": "샘플 프로젝트 검증 범위와 운영 적용 보류 결정",
+        "en": "Set the sample-project verification scope and decided to hold off on production use"
+      }
+    ],
+    "rebuild": [
+      {
+        "ko": "이 포트폴리오 레지스트리 기반 라우팅과 점수 근거 표시",
+        "en": "Routing over this portfolio's registry with a visible score breakdown"
+      },
+      {
+        "ko": "규칙 기반 MockLLM·가상 도구 호출(결정적 재현)",
+        "en": "Rule-based MockLLM and simulated tool calls (deterministic replay)"
+      },
+      {
+        "ko": "계획 수정(대상 변경·단계 제외)",
+        "en": "Plan editing (change the target, skip steps)"
+      },
+      {
+        "ko": "오케스트레이션 그래프",
+        "en": "Orchestration graph"
+      },
+      {
+        "ko": "오류·빈 데이터 시나리오(단계 재시도·실행 전체 실패·후보 없음)",
+        "en": "Error and empty scenarios (step retry, full run failure, no candidates)"
+      }
+    ],
+    "unverified": [
+      {
+        "ko": "원본의 운영 프로젝트 적용 효과(적용하지 않음)",
+        "en": "Effects on production projects in the original (not applied)"
+      }
     ]
   },
   "lessons": [
-    { "ko": "에이전트에게 바로 실행시키기보다 계획을 먼저 보이고 사람이 승인하게 하니 잘못된 대상 선정을 실행 전에 거를 수 있었다", "en": "Showing the plan and requiring human approval before execution caught wrong target choices before anything ran" },
-    { "ko": "라우팅 점수의 근거를 보여 줘야 사람이 선정 결과를 믿고 고칠 수 있다", "en": "People trust and correct a routing decision only when its score breakdown is visible" },
-    { "ko": "운영 프로젝트에 붙이기 전에 샘플 프로젝트로 승인·세션 흐름을 먼저 검증했다", "en": "The approval and session flow was verified on sample projects before any production use" }
+    {
+      "ko": "에이전트에게 바로 실행시키기보다 계획을 먼저 보이고 사람이 승인하게 하니 잘못된 대상 선정을 실행 전에 거를 수 있었다",
+      "en": "Showing the plan and requiring human approval before execution caught wrong target choices before anything ran"
+    },
+    {
+      "ko": "재구현에서는 라우팅 점수의 근거를 보여 주어 사람이 선정 결과를 믿고 고칠 수 있게 했다",
+      "en": "In the rebuild, the routing score breakdown is shown so people can trust and correct a routing decision"
+    },
+    {
+      "ko": "운영 프로젝트에 붙이기 전에 샘플 프로젝트로 승인·세션 흐름을 먼저 검증했다",
+      "en": "The approval and session flow was verified on sample projects before any production use"
+    }
   ],
-  "tests": { "unit": 95, "e2e": 8, "updated": "2026-11-30" },
+  "tests": {
+    "unit": 95,
+    "e2e": 8,
+    "updated": "2026-11-30"
+  },
   "gate": {
-    "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true,
-    "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": true
+    "registered": true,
+    "permission": true,
+    "securityScan": true,
+    "generalized": true,
+    "reimplemented": true,
+    "syntheticData": true,
+    "demo": true,
+    "listed": true,
+    "tested": true,
+    "publishApproved": true
   }
 }

@@ -1,98 +1,112 @@
-import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FilterBar } from '@shared/components/FilterBar';
 import { ProjectCard } from '@shared/components/ProjectCard';
-import { RoiSimulator } from '@shared/components/RoiSimulator';
-import { EmptyState } from '@shared/components/StatusViews';
+import { careerSpan, formatYm } from '@shared/content/period';
 import { useI18n } from '@shared/i18n/I18nProvider';
-import { categoriesIn, filterEntries, type FilterState } from '@shared/registry/filter';
+import type { RegistryEntry } from '@shared/registry/aggregate';
+import { evidenceCounts } from '@shared/registry/status';
+import { profile } from '../profile';
 import { registry } from '../registry';
 import './pages.css';
 
-const STAT_TILES = [
-  ['liveDemos', 'home.statLiveDemos'],
-  ['projects', 'home.statProjects'],
-  ['categories', 'home.statCategories'],
-  ['features', 'home.statFeatures'],
-  ['automations', 'home.statAutomations'],
-] as const;
-
 export function Home() {
-  const { t } = useI18n();
-  const { entries, stats } = registry;
-  const [filter, setFilter] = useState<FilterState>({ category: 'all', query: '' });
-  const shown = useMemo(
-    () => filterEntries([...entries].sort((a, b) => Number(b.featured) - Number(a.featured)), filter),
-    [entries, filter],
-  );
-
+  const { t, loc } = useI18n();
+  const span = careerSpan(profile.careers.map((c) => c.start), profile.updated);
+  const featured = profile.featured
+    .map((id) => registry.entries.find((e) => e.id === id))
+    .filter((e): e is RegistryEntry => e !== undefined);
+  const scrollToFeatured = () => {
+    document.getElementById('featured')?.scrollIntoView({ block: 'start' });
+    document.getElementById('home-featured')?.focus({ preventScroll: true });
+  };
   return (
     <div className="container">
-      <section className="hero">
+      <section className="hero home-hero">
         <div>
-          <div className="kicker">{t('home.kicker')}</div>
-          <h1>{t('home.title')}</h1>
-          <p>{t('home.subtitle')}</p>
+          <div className="kicker">{loc(profile.identity.kicker)}</div>
+          <h1>{loc(profile.identity.headline)}</h1>
+          <p>{loc(profile.identity.summary)}</p>
           <div className="hero-actions">
-            <Link className="btn" to="/demo">
-              {t('home.ctaDemo')} →
-            </Link>
-            <Link className="btn btn-ghost" to="/case-studies">
-              {t('home.ctaCases')}
+            <button type="button" className="btn" onClick={scrollToFeatured}>
+              {t('home.ctaProjects')}
+            </button>
+            <Link className="btn btn-ghost" to="/career">
+              {t('home.ctaCareer')}
             </Link>
           </div>
         </div>
-        <div className="hero-art panel">
-          <div className="label">{t('home.workflowLabel')}</div>
-          <svg viewBox="0 0 300 120" role="img" aria-label={t('home.workflowLabel')}>
-            <path className="viz-edge" d="M52 60H72M130 60H150M208 60H228M262 78V100H30V78" />
-            <rect className="viz-node" x={4} y={44} width={48} height={32} rx={6} />
-            <text className="viz-text" x={28} y={64} textAnchor="middle">{t('home.art.input')}</text>
-            <rect className="viz-node" x={72} y={40} width={58} height={40} rx={6} />
-            <text className="viz-text" x={101} y={64} textAnchor="middle">{t('home.art.agent')}</text>
-            <rect className="viz-node" x={150} y={44} width={58} height={32} rx={6} />
-            <text className="viz-text" x={179} y={64} textAnchor="middle">{t('home.art.validate')}</text>
-            <rect className="viz-node" x={228} y={44} width={68} height={32} rx={6} />
-            <text className="viz-text" x={262} y={64} textAnchor="middle">{t('home.art.output')}</text>
-            <text className="viz-text" x={150} y={114} textAnchor="middle" opacity={0.7}>{t('home.art.feedback')}</text>
-          </svg>
-        </div>
-      </section>
-
-      <section className="bento" aria-label={t('home.overview')}>
-        {STAT_TILES.map(([key, label]) => (
-          <div key={key} className="tile stat panel" data-testid={`stat-${key}`}>
-            <b>{stats[key]}</b>
-            <small>{t(label)}</small>
-          </div>
-        ))}
-        <div className="tile tile-wide panel">
-          <div className="tag">{t('home.stackLabel')}</div>
-          <ul className="stack-list">
-            {stats.stack.slice(0, 12).map((s) => (
-              <li key={s.name}>{s.name}</li>
+        <aside className="panel career-summary" data-testid="career-summary" aria-labelledby="career-summary-h">
+          <h2 id="career-summary-h" className="label">{t('home.careerSummary')}</h2>
+          <p className="muted">{t('career.span', { years: span.years, months: span.months, asOf: formatYm(profile.updated.slice(0, 7)) })}</p>
+          <ol>
+            {profile.careers.map((c) => (
+              <li key={c.id}>
+                <span className="period">
+                  {formatYm(c.start)} ~ {c.end ? formatYm(c.end) : t('career.present')}
+                </span>
+                <b>{loc(c.title)}</b> <span className="muted">{loc(c.headline)}</span>
+              </li>
             ))}
-          </ul>
-        </div>
-        <div className="tile tile-roi panel">
-          <div className="tag">{t('home.roiLabel')}</div>
-          <RoiSimulator compact />
-        </div>
+          </ol>
+        </aside>
       </section>
 
-      <div className="section-head">
-        <h2>{t('home.featured')}</h2>
-        <FilterBar categories={categoriesIn(entries)} value={filter} onChange={setFilter} />
-      </div>
-      {shown.length === 0 ? (
-        <EmptyState />
-      ) : (
+      <section aria-labelledby="home-comp" className="spaced">
+        <h2 id="home-comp">{t('home.competencies')}</h2>
+        <ul className="competency-grid">
+          {profile.competencies.map((c) => (
+            <li key={c.id} className="panel">
+              <h3>{loc(c.title)}</h3>
+              <p>{loc(c.desc)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="featured" aria-labelledby="home-featured" className="spaced" data-testid="featured">
+        <h2 id="home-featured" tabIndex={-1}>{t('home.featured')}</h2>
         <div className="grid-cards">
-          {shown.map((e) => (
+          {featured.map((e) => (
             <ProjectCard key={e.id} entry={e} />
           ))}
         </div>
-      )}
+        <p>
+          <Link to="/projects">{t('home.allProjects')} →</Link>
+        </p>
+      </section>
+
+      <section aria-labelledby="home-impact" className="spaced">
+        <h2 id="home-impact">{t('home.impactTitle')}</h2>
+        <p className="muted">{t('home.impactNote')}</p>
+        <ul className="evidence-counts">
+          {evidenceCounts(registry.entries).map((c) => (
+            <li key={c.type}>
+              {t(`status.evidence.${c.type}`)} <b>{c.count}</b>
+            </li>
+          ))}
+        </ul>
+        <Link to="/impact">{t('home.impactLink')} →</Link>
+      </section>
+
+      <section aria-labelledby="home-ai" className="spaced">
+        <h2 id="home-ai">{t('home.aiTitle')}</h2>
+        <ol>
+          {profile.aiPrinciples.map((p, i) => (
+            <li key={i}>{loc(p)}</li>
+          ))}
+        </ol>
+        <Link to="/ai-technology">{t('home.aiLink')} →</Link>
+      </section>
+
+      <section aria-labelledby="home-contact" className="spaced panel">
+        <h2 id="home-contact">{t('home.contactTitle')}</h2>
+        <p>{t('home.contactText')}</p>
+        <p>
+          <a href={profile.contact.github} rel="noopener noreferrer" target="_blank">
+            GitHub
+          </a>{' '}
+          · <Link to="/about">{t('home.contactLink')}</Link>
+        </p>
+      </section>
     </div>
   );
 }

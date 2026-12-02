@@ -1,21 +1,12 @@
 .page { padding-top: var(--space-8); }
 .page-head { margin-bottom: var(--space-6); }
 .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center; padding: 40px 0 28px; }
-.hero h1 { white-space: pre-line; }
+.hero h1 { white-space: pre-line; text-wrap: balance; }
+.page-head h1 { text-wrap: balance; }
 .hero p { color: var(--muted); font-size: 16px; max-width: 560px; }
 .hero-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.hero-art { padding: 18px; }
-.hero-art .label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 8px; }
-.bento { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
-.tile { padding: var(--space-4); min-width: 0; }
-.tile-wide { grid-column: span 2; }
-.tile-roi { grid-column: span 3; }
-.stat b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent-text); }
-.stat small { color: var(--muted); font-size: 12px; }
 .stack-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0; list-style: none; }
 .stack-list li { font-size: 12px; padding: 4px 8px; border-radius: 6px; background: var(--soft); }
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: var(--space-3); margin: 34px 0 12px; flex-wrap: wrap; }
-.section-head h2 { margin: 0; }
 .detail-section { padding: var(--space-6) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
 .detail-section ul { padding-left: 1.2em; }
 /* position: relative — 표 안 .sr-only(절대 위치)가 스크롤 영역을 벗어나 문서 가로 넘침을 만들지 않게 */
@@ -29,12 +20,34 @@
 .spaced { margin-top: var(--space-8); }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; }
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tile-roi { grid-column: span 2; }
-  /* 수치 타일 5개를 2열에 놓으면 마지막 하나가 반쪽만 차므로 한 줄을 다 쓴다 */
-  .bento .stat:nth-child(5) { grid-column: span 2; }
 }
-@media (max-width: 560px) {
-  .bento { grid-template-columns: 1fr; }
-  .tile-wide, .tile-roi, .bento .stat:nth-child(5) { grid-column: auto; }
-}
+.evidence-counts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; list-style: none; padding: 0; }
+.home-hero { align-items: start; }
+.career-summary ol { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.career-summary .period { display: block; font-size: 0.8rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.competency-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; }
+/* 4개 카드가 3+1 로 남지 않게 태블릿은 2열, 모바일은 1열 */
+@media (max-width: 1024px) { .competency-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .competency-grid { grid-template-columns: 1fr; } }
+.competency-grid h3 { margin-top: 0; }
+.career section { margin-top: 2rem; }
+.career-timeline { list-style: none; margin: 0; padding: 0 0 0 1rem; display: grid; gap: 0.75rem; border-left: 2px solid var(--line); }
+.career-timeline li { display: grid; gap: 0.15rem; }
+.career-timeline .period { font-size: 0.85rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
+.career-block h3 { margin-bottom: 0.25rem; }
+.career .badges { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.detail-layout { display: grid; gap: 1.5rem; }
+@media (min-width: 1024px) { .detail-layout { grid-template-columns: 220px minmax(0, 1fr); } }
+.detail-body { min-width: 0; }
+.status-list { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; margin: 0.75rem 0; }
+.status-list dt { font-weight: 600; }
+.status-list dd { margin: 0; min-width: 0; }
+.status-list code { word-break: break-all; }
+@media (max-width: 480px) { .status-list { grid-template-columns: 1fr; } }
+
+/* 화면 본문의 패널 안쪽 여백. 공용 컴포넌트 패널은 자체 여백을 쓰므로 :where 로 우선순위를 0 으로 둔다. */
+:where(.career-summary, .competency-grid > .panel, main > .container > .panel, main > .container > section > p.panel) { padding: var(--space-4); }
+:where(.career-summary, .competency-grid > .panel, main > .container > .panel) > :last-child { margin-bottom: 0; }
+.page-head .badges { margin-bottom: var(--space-4); }
+.grid-cards + p { margin-top: var(--space-4); }

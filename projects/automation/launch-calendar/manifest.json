@@ -2,11 +2,16 @@
   "id": "launch-calendar",
   "type": "live-demo",
   "category": "business-ops",
-  "secondaryCategories": ["content-automation"],
+  "secondaryCategories": [
+    "content-automation"
+  ],
   "featured": true,
   "order": 10,
   "route": "/demo/launch-calendar",
-  "title": { "ko": "콘텐츠 공개 일정 운영 보드", "en": "Release Schedule Board" },
+  "title": {
+    "ko": "콘텐츠 공개 일정 운영 보드",
+    "en": "Release Schedule Board"
+  },
   "summary": {
     "ko": "파트너 콘텐츠의 공개 일정을 단계 보드와 월 캘린더로 관리하고, 가상 뉴스·회의록에서 AI 시뮬레이션으로 일정을 뽑아 사람이 승인하면 카드로 반영합니다.",
     "en": "Track partner content release schedules on a stage board and a month calendar. An AI simulation pulls dates out of synthetic news and meeting notes, and a person approves them before they become cards."
@@ -20,19 +25,99 @@
     "en": "A feed sync job collects new items into an inbox with automatic retries, and an AI simulation extracts title, date and confidence. After a duplicate check against existing cards, a person approves the result, the stage board updates, and every change is kept in the card history."
   },
   "features": [
-    { "id": "stage-board", "kind": "live", "label": { "ko": "단계 칸반 보드(드래그 또는 키보드 선택으로 단계 변경)", "en": "Stage kanban board (move by drag or keyboard select)" } },
-    { "id": "month-calendar", "kind": "live", "label": { "ko": "월 캘린더 보기", "en": "Month calendar view" } },
-    { "id": "card-crud", "kind": "live", "label": { "ko": "카드 등록·수정·삭제와 입력 검증", "en": "Create, edit and delete cards with validation" } },
-    { "id": "change-history", "kind": "live", "label": { "ko": "카드별 변경 이력", "en": "Per-card change history" } },
-    { "id": "due-soon", "kind": "live", "label": { "ko": "마감 임박·지연 카드 목록", "en": "Due-soon and overdue list" } },
-    { "id": "feed-sync", "kind": "simulated", "label": { "ko": "가상 뉴스·회의록 피드 동기화(실패 시 자동 재시도·실행 이력)", "en": "Synthetic news and meeting-note feed sync (auto retry, run history)" } },
-    { "id": "ai-extraction", "kind": "simulated", "label": { "ko": "AI 일정 추출(제목·날짜·신뢰도) 시뮬레이션", "en": "AI schedule extraction (title, date, confidence) simulation" } },
-    { "id": "duplicate-check", "kind": "live", "label": { "ko": "기존 카드 중복 검사", "en": "Duplicate check against existing cards" } },
-    { "id": "human-approval", "kind": "live", "label": { "ko": "사람 검토·승인 후 반영", "en": "Human review and approval before applying" } },
-    { "id": "csv-export", "kind": "live", "label": { "ko": "카드 CSV 내보내기", "en": "Export cards as CSV" } }
+    {
+      "id": "stage-board",
+      "kind": "live",
+      "label": {
+        "ko": "단계 칸반 보드(드래그 또는 키보드 선택으로 단계 변경)",
+        "en": "Stage kanban board (move by drag or keyboard select)"
+      }
+    },
+    {
+      "id": "month-calendar",
+      "kind": "live",
+      "label": {
+        "ko": "월 캘린더 보기",
+        "en": "Month calendar view"
+      }
+    },
+    {
+      "id": "card-crud",
+      "kind": "live",
+      "label": {
+        "ko": "카드 등록·수정·삭제와 입력 검증",
+        "en": "Create, edit and delete cards with validation"
+      }
+    },
+    {
+      "id": "change-history",
+      "kind": "live",
+      "label": {
+        "ko": "카드별 변경 이력",
+        "en": "Per-card change history"
+      }
+    },
+    {
+      "id": "due-soon",
+      "kind": "live",
+      "label": {
+        "ko": "마감 임박·지연 카드 목록",
+        "en": "Due-soon and overdue list"
+      }
+    },
+    {
+      "id": "feed-sync",
+      "kind": "simulated",
+      "label": {
+        "ko": "가상 뉴스·회의록 피드 동기화(실패 시 자동 재시도·실행 이력)",
+        "en": "Synthetic news and meeting-note feed sync (auto retry, run history)"
+      }
+    },
+    {
+      "id": "ai-extraction",
+      "kind": "simulated",
+      "label": {
+        "ko": "AI 일정 추출(제목·날짜·신뢰도) 시뮬레이션",
+        "en": "AI schedule extraction (title, date, confidence) simulation"
+      }
+    },
+    {
+      "id": "duplicate-check",
+      "kind": "live",
+      "label": {
+        "ko": "기존 카드 중복 검사",
+        "en": "Duplicate check against existing cards"
+      }
+    },
+    {
+      "id": "human-approval",
+      "kind": "live",
+      "label": {
+        "ko": "사람 검토·승인 후 반영",
+        "en": "Human review and approval before applying"
+      }
+    },
+    {
+      "id": "csv-export",
+      "kind": "live",
+      "label": {
+        "ko": "카드 CSV 내보내기",
+        "en": "Export cards as CSV"
+      }
+    }
   ],
-  "automations": ["feed-sync", "ai-extraction", "duplicate-check"],
-  "stack": ["React", "TypeScript", "IndexedDB", "Vitest", "Playwright"],
+  "automations": [
+    "feed-sync",
+    "ai-extraction",
+    "duplicate-check"
+  ],
+  "stack": [
+    "React",
+    "TypeScript",
+    "IndexedDB",
+    "Vitest",
+    "Playwright"
+  ],
   "aiUsage": [
     {
       "origin": "original",
@@ -56,56 +141,309 @@
       }
     }
   ],
-  "capabilities": ["problem-definition", "requirements", "agent-use", "process-automation", "data-processing", "workflow-design", "test-automation", "ops-design"],
+  "capabilities": [
+    "problem-definition",
+    "requirements",
+    "agent-use",
+    "process-automation",
+    "data-processing",
+    "workflow-design",
+    "test-automation",
+    "ops-design"
+  ],
+  "focusAreas": [
+    "automation",
+    "business"
+  ],
+  "status": {
+    "implementationStatus": "live-demo",
+    "demoMode": "synthetic-static",
+    "aiIntegrationMode": "mock-llm",
+    "productionUsageStatus": "self-reported",
+    "evidenceType": "automated-tests",
+    "evidenceReference": "projects/automation/launch-calendar/tests · tests/e2e/launch-calendar.spec.ts",
+    "knownLimitations": [
+      {
+        "ko": "일정 추출은 규칙 기반 MockLLM 시뮬레이션이며 실제 AI 를 호출하지 않습니다.",
+        "en": "Schedule extraction is a rule-based MockLLM simulation; no real AI is called."
+      },
+      {
+        "ko": "뉴스·회의록 피드와 카드는 합성 데이터입니다.",
+        "en": "The news and meeting-note feeds and the cards are synthetic data."
+      },
+      {
+        "ko": "카드와 변경 이력은 이 브라우저에만 저장됩니다.",
+        "en": "Cards and their history are stored only in this browser."
+      }
+    ]
+  },
+  "story": {
+    "context": {
+      "ko": "디지털 콘텐츠 유통 플랫폼에서 파트너 콘텐츠의 공개 일정이 뉴스·회의록·메신저에 흩어져 있었습니다. 담당자가 일정을 직접 옮겨 적었고, 누락·중복·지연을 늦게 발견했습니다.",
+      "en": "On a digital content distribution platform, release dates for partner content were scattered across news, meeting notes and chat. People copied them by hand and noticed gaps, duplicates and delays late."
+    },
+    "decisions": [
+      {
+        "decision": {
+          "ko": "재구현에서는 AI 추출 결과를 바로 등록하지 않고 \"제안 → 사람 승인\"을 거친다",
+          "en": "In the rebuild, AI extraction results are not registered directly; they go through \"suggest → human approval\""
+        },
+        "why": {
+          "ko": "중복·오등록을 화면에서 바로 거를 수 있어서",
+          "en": "Duplicates and wrong entries can be caught on screen right away"
+        },
+        "alternatives": {
+          "ko": "자동 등록(원본 방식): 추출 결과가 사람 확인 없이 보드에 바로 반영됨",
+          "en": "Automatic registration (the original approach): results reach the board without a human check"
+        }
+      },
+      {
+        "decision": {
+          "ko": "재구현에서는 동기화 작업이 실행 이력과 재시도 기록을 남긴다",
+          "en": "In the rebuild, the sync job keeps a run history and retry records"
+        },
+        "why": {
+          "ko": "어떤 소식이 빠졌는지 나중에 설명할 수 있어서",
+          "en": "It makes it possible to explain later what was missed"
+        }
+      }
+    ],
+    "beforeAfter": {
+      "before": {
+        "ko": "공개 일정을 뉴스·회의록·메신저에서 찾아 사람이 보드에 옮겨 적었습니다.",
+        "en": "Release dates were found in news, meeting notes and chat and copied onto a board by hand."
+      },
+      "after": {
+        "ko": "동기화가 새 소식을 모으면 AI 에이전트가 일정을 추출해 보드에 자동으로 추가합니다. 모든 변경은 카드 이력으로 남습니다. 재구현에서는 AI 시뮬레이션이 추출한 일정을 사람이 중복 검사 결과와 함께 보고 승인해야 카드에 반영됩니다.",
+        "en": "The sync collects new items, and an AI agent extracts the dates and adds them to the board automatically. Every change stays in the card history. In the rebuild, a person checks the dates extracted by an AI simulation together with the duplicate result and approves them before the card is updated."
+      }
+    },
+    "future": []
+  },
   "workflow": {
-    "input": { "ko": "가상 뉴스·회의록 피드(합성 데이터)", "en": "Synthetic news and meeting-note feed" },
-    "processing": { "ko": "동기화 작업(JobRunner)이 새 소식을 수신함으로 가져오고, 실패하면 재시도", "en": "A sync job (JobRunner) pulls new items into the inbox and retries on failure" },
-    "agent": { "ko": "AI 시뮬레이션(MockLLM)이 제목·날짜·신뢰도를 추출", "en": "An AI simulation (MockLLM) extracts title, date and confidence" },
-    "validation": { "ko": "날짜 형식 검사·기존 카드 중복 검사·사람 승인", "en": "Date format check, duplicate check and human approval" },
-    "output": { "ko": "단계 보드·월 캘린더의 카드와 CSV", "en": "Cards on the stage board and month calendar, plus CSV" },
-    "feedback": { "ko": "사람이 검토 화면에서 추출 결과를 고치거나 반려하고, 그 결과는 카드 이력으로 남아 다음 검토의 근거가 됨(자동 학습 없음)", "en": "A person corrects or rejects each extraction on the review screen, and the outcome stays in the card history as a reference for later reviews (no automatic learning)" }
+    "input": {
+      "ko": "가상 뉴스·회의록 피드(합성 데이터)",
+      "en": "Synthetic news and meeting-note feed"
+    },
+    "processing": {
+      "ko": "동기화 작업(JobRunner)이 새 소식을 수신함으로 가져오고, 실패하면 재시도",
+      "en": "A sync job (JobRunner) pulls new items into the inbox and retries on failure"
+    },
+    "agent": {
+      "ko": "AI 시뮬레이션(MockLLM)이 제목·날짜·신뢰도를 추출",
+      "en": "An AI simulation (MockLLM) extracts title, date and confidence"
+    },
+    "validation": {
+      "ko": "날짜 형식 검사·기존 카드 중복 검사·사람 승인",
+      "en": "Date format check, duplicate check and human approval"
+    },
+    "output": {
+      "ko": "단계 보드·월 캘린더의 카드와 CSV",
+      "en": "Cards on the stage board and month calendar, plus CSV"
+    },
+    "feedback": {
+      "ko": "사람이 검토 화면에서 추출 결과를 고치거나 반려하고, 그 결과는 카드 이력으로 남아 다음 검토의 근거가 됨(자동 학습 없음)",
+      "en": "A person corrects or rejects each extraction on the review screen, and the outcome stays in the card history as a reference for later reviews (no automatic learning)"
+    }
   },
   "architecture": {
     "nodes": [
-      { "id": "feed", "label": { "ko": "가상 피드", "en": "Synthetic feed" } },
-      { "id": "sync", "label": { "ko": "동기화 작업 · JobRunner", "en": "Sync job · JobRunner" } },
-      { "id": "inbox", "label": { "ko": "수신함", "en": "Inbox" } },
-      { "id": "llm", "label": { "ko": "AI 시뮬레이션 · MockLLM", "en": "AI simulation · MockLLM" } },
-      { "id": "dedupe", "label": { "ko": "중복 검사", "en": "Duplicate check" } },
-      { "id": "review", "label": { "ko": "사람 승인", "en": "Human approval" } },
-      { "id": "board", "label": { "ko": "단계 보드·월 캘린더", "en": "Stage board and calendar" } },
-      { "id": "store", "label": { "ko": "IndexedDB 저장소", "en": "IndexedDB store" } },
-      { "id": "csv", "label": { "ko": "CSV 내보내기", "en": "CSV export" } }
+      {
+        "id": "feed",
+        "label": {
+          "ko": "가상 피드",
+          "en": "Synthetic feed"
+        }
+      },
+      {
+        "id": "sync",
+        "label": {
+          "ko": "동기화 작업 · JobRunner",
+          "en": "Sync job · JobRunner"
+        }
+      },
+      {
+        "id": "inbox",
+        "label": {
+          "ko": "수신함",
+          "en": "Inbox"
+        }
+      },
+      {
+        "id": "llm",
+        "label": {
+          "ko": "AI 시뮬레이션 · MockLLM",
+          "en": "AI simulation · MockLLM"
+        }
+      },
+      {
+        "id": "dedupe",
+        "label": {
+          "ko": "중복 검사",
+          "en": "Duplicate check"
+        }
+      },
+      {
+        "id": "review",
+        "label": {
+          "ko": "사람 승인",
+          "en": "Human approval"
+        }
+      },
+      {
+        "id": "board",
+        "label": {
+          "ko": "단계 보드·월 캘린더",
+          "en": "Stage board and calendar"
+        }
+      },
+      {
+        "id": "store",
+        "label": {
+          "ko": "IndexedDB 저장소",
+          "en": "IndexedDB store"
+        }
+      },
+      {
+        "id": "csv",
+        "label": {
+          "ko": "CSV 내보내기",
+          "en": "CSV export"
+        }
+      }
     ],
-    "edges": [["feed", "sync"], ["sync", "inbox"], ["inbox", "llm"], ["llm", "dedupe"], ["dedupe", "review"], ["review", "board"], ["board", "store"], ["sync", "store"], ["board", "csv"]]
+    "edges": [
+      [
+        "feed",
+        "sync"
+      ],
+      [
+        "sync",
+        "inbox"
+      ],
+      [
+        "inbox",
+        "llm"
+      ],
+      [
+        "llm",
+        "dedupe"
+      ],
+      [
+        "dedupe",
+        "review"
+      ],
+      [
+        "review",
+        "board"
+      ],
+      [
+        "board",
+        "store"
+      ],
+      [
+        "sync",
+        "store"
+      ],
+      [
+        "board",
+        "csv"
+      ]
+    ]
   },
   "contribution": {
-    "me": [
-      { "ko": "문제 정의: 흩어진 공개 일정을 한 보드로 모으는 운영 흐름 설계", "en": "Problem definition: an operating flow that gathers scattered release schedules on one board" },
-      { "ko": "단계 모델과 카드 필드 설계", "en": "Stage model and card field design" },
-      { "ko": "소식 수집 → AI 추출 → 등록으로 이어지는 자동화 흐름 기획", "en": "Planned the collect → AI extract → register automation flow" },
-      { "ko": "운영 피드백을 반영한 개선 우선순위 결정", "en": "Prioritized improvements from operating feedback" }
+    "problem": [
+      {
+        "ko": "흩어진 공개 일정을 한 보드로 모으는 운영 흐름 설계",
+        "en": "An operating flow that gathers scattered release schedules on one board"
+      }
     ],
-    "ai": [
-      { "ko": "AI 코딩 에이전트로 화면·자동화 코드와 테스트 작성", "en": "Built UI, automation code and tests with an AI coding agent" },
-      { "ko": "일정 추출 에이전트의 지시문 작성 보조", "en": "Helped write instructions for the extraction agent" }
+    "requirements": [
+      {
+        "ko": "운영 피드백을 반영한 개선 우선순위 결정",
+        "en": "Prioritized improvements from operating feedback"
+      }
     ],
-    "addedForPortfolio": [
-      { "ko": "추출 신뢰도 점수", "en": "Extraction confidence score" },
-      { "ko": "사람 승인 단계(새 카드 등록·기존 카드 일정 갱신·반려)", "en": "Human approval step (create, update existing, reject)" },
-      { "ko": "합성 데이터·Mock API·브라우저 저장소", "en": "Synthetic data, Mock API and browser storage" },
-      { "ko": "오류·빈 데이터 시나리오와 동기화 재시도 이력 화면", "en": "Error and empty scenarios with a sync retry history view" },
-      { "ko": "CSV 내보내기", "en": "CSV export" }
+    "design": [
+      {
+        "ko": "단계 모델과 카드 필드 설계",
+        "en": "Stage model and card field design"
+      },
+      {
+        "ko": "소식 수집 → AI 추출 → 등록으로 이어지는 자동화 흐름 기획",
+        "en": "Planned the collect → AI extract → register automation flow"
+      }
+    ],
+    "rules": [],
+    "aiAssisted": [
+      {
+        "ko": "AI 코딩 에이전트로 화면·자동화 코드와 테스트 작성",
+        "en": "Built UI, automation code and tests with an AI coding agent"
+      },
+      {
+        "ko": "일정 추출 에이전트의 지시문 작성 보조",
+        "en": "Helped write instructions for the extraction agent"
+      }
+    ],
+    "verification": [],
+    "rebuild": [
+      {
+        "ko": "추출 신뢰도 점수",
+        "en": "Extraction confidence score"
+      },
+      {
+        "ko": "사람 승인 단계(새 카드 등록·기존 카드 일정 갱신·반려)",
+        "en": "Human approval step (create, update existing, reject)"
+      },
+      {
+        "ko": "합성 데이터·Mock API·브라우저 저장소",
+        "en": "Synthetic data, Mock API and browser storage"
+      },
+      {
+        "ko": "오류·빈 데이터 시나리오와 동기화 재시도 이력 화면",
+        "en": "Error and empty scenarios with a sync retry history view"
+      },
+      {
+        "ko": "CSV 내보내기",
+        "en": "CSV export"
+      }
+    ],
+    "unverified": [
+      {
+        "ko": "원본 운영에서의 효과(근거 비공개, 본인 진술)",
+        "en": "Effects in the original operation (evidence not public; self-reported)"
+      }
     ]
   },
   "lessons": [
-    { "ko": "자유 텍스트 추출은 실패 유형(날짜 없음·형식 오류·제목 없음)을 먼저 정의해야 운영이 안정된다", "en": "Free-text extraction stays reliable only when failure types (no date, bad format, no title) are defined up front" },
-    { "ko": "재구현하며 자동 등록 대신 '제안 → 사람 승인'으로 바꾸니 중복·오등록을 화면에서 바로 거를 수 있었다", "en": "Switching from auto-registration to 'suggest → human approval' in the rebuild made duplicates and wrong entries easy to catch" },
-    { "ko": "동기화는 실행 이력과 재시도 기록이 있어야 누락을 설명할 수 있다", "en": "A sync job needs run history and retry records to explain what was missed" }
+    {
+      "ko": "자유 텍스트 추출은 실패 유형(날짜 없음·형식 오류·제목 없음)을 먼저 정의해야 운영이 안정된다",
+      "en": "Free-text extraction stays reliable only when failure types (no date, bad format, no title) are defined up front"
+    },
+    {
+      "ko": "재구현하며 자동 등록 대신 '제안 → 사람 승인'으로 바꾸니 중복·오등록을 화면에서 바로 거를 수 있었다",
+      "en": "Switching from auto-registration to 'suggest → human approval' in the rebuild made duplicates and wrong entries easy to catch"
+    },
+    {
+      "ko": "재구현에서는 동기화의 실행 이력과 재시도 기록을 남겨 누락을 설명할 수 있게 했다",
+      "en": "In the rebuild, the sync keeps run history and retry records so what was missed can be explained"
+    }
   ],
-  "tests": { "unit": 94, "e2e": 8, "updated": "2026-11-30" },
+  "tests": {
+    "unit": 94,
+    "e2e": 8,
+    "updated": "2026-11-30"
+  },
   "gate": {
-    "registered": true, "permission": true, "securityScan": true, "generalized": true, "reimplemented": true,
-    "syntheticData": true, "demo": true, "listed": true, "tested": true, "publishApproved": true
+    "registered": true,
+    "permission": true,
+    "securityScan": true,
+    "generalized": true,
+    "reimplemented": true,
+    "syntheticData": true,
+    "demo": true,
+    "listed": true,
+    "tested": true,
+    "publishApproved": true
   }
 }

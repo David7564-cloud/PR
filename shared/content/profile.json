@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "updated": "2026-12-01",
+  "identity": {
+    "nameEn": "David",
+    "kicker": { "ko": "Business AX & AI Transformation", "en": "Business AX & AI Transformation" },
+    "headline": { "ko": "사업 현장의 문제를 발견하고 AI와 기술로 해결합니다.", "en": "I find problems in day-to-day business and solve them with AI and technology." },
+    "summary": {
+      "ko": "게임사업, 파트너십, 데이터 분석 및 사업 운영 경험을 기반으로 업무 프로세스를 재설계하고 AI를 활용한 자동화 시스템을 기획·구현합니다.",
+      "en": "Building on experience in game business, partnerships, data analysis and business operations, I redesign work processes and plan and build AI-assisted automation systems."
+    }
+  },
+  "careers": [
+    {
+      "id": "ax", "kind": "ax", "start": "2026-07", "end": null,
+      "title": { "ko": "AX 전담 조직", "en": "AX team" },
+      "headline": { "ko": "업무 자동화 기획·구현", "en": "Planning and building work automation" },
+      "items": [
+        { "ko": "소싱 업무를 목록으로 정리하고 자동화 과제를 발굴", "en": "Mapped sourcing work into a task list and identified automation candidates" },
+        { "ko": "자동화 과제의 요구사항 정의", "en": "Defined requirements for automation tasks" },
+        { "ko": "AI 코딩 에이전트로 대시보드·자동화 도구를 구현하고 테스트로 검증", "en": "Built dashboards and automation tools with AI coding agents and verified them with tests" },
+        { "ko": "팀 내 AI 활용 사례 공유와 확산", "en": "Shared and spread AI use cases within the team" }
+      ],
+      "relatedProjects": ["agent-office", "launch-calendar", "design-review-skill", "candidate-grading-design"]
+    },
+    {
+      "id": "game", "kind": "business", "start": "2023-01", "end": "2026-06",
+      "title": { "ko": "게임사업", "en": "Game business" },
+      "headline": { "ko": "게임 소싱·파트너·출시 지원", "en": "Game sourcing, partners and launch support" },
+      "items": [
+        { "ko": "모바일 게임 소싱(퍼블리셔 미팅, 게임 소개서 검토)", "en": "Mobile game sourcing (publisher meetings, game pitch review)" },
+        { "ko": "출시·사전예약 지원", "en": "Launch and pre-registration support" },
+        { "ko": "베타 테스트 프로그램 운영", "en": "Ran a beta test program" },
+        { "ko": "파트너 시상 프로그램 운영", "en": "Ran a partner award program" },
+        { "ko": "해외 마켓 리서치와 점유율 관리", "en": "Overseas market research and market-share tracking" },
+        { "ko": "매출 데이터 관리", "en": "Revenue data management" }
+      ],
+      "relatedProjects": ["partner-outreach", "launch-calendar", "market-watch", "partner-landing", "revenue-analytics"]
+    },
+    {
+      "id": "commerce", "kind": "business", "start": "2016-08", "end": "2022-12",
+      "title": { "ko": "커머스사업", "en": "Commerce business" },
+      "headline": { "ko": "상품 소싱·정산 데이터", "en": "Product sourcing and settlement data" },
+      "items": [
+        { "ko": "직매입 상품 소싱과 재고 관리", "en": "Direct-purchase product sourcing and inventory management" },
+        { "ko": "결제수단·상품유형별 거래액 정산 데이터 관리", "en": "Settlement data on transaction value by payment method and product type" },
+        { "ko": "VOC·AS 처리", "en": "Customer feedback (VOC) and after-sales handling" },
+        { "ko": "BI 도구로 매출 통계 작성", "en": "Revenue reporting with a BI tool" }
+      ],
+      "relatedProjects": ["revenue-analytics"]
+    }
+  ],
+  "competencies": [
+    { "id": "problem-definition", "title": { "ko": "사업 문제 정의", "en": "Business problem definition" }, "desc": { "ko": "현장 업무에서 반복·누락·지연이 생기는 지점을 찾아 해결할 문제로 정의합니다.", "en": "I find where work repeats, slips or stalls and frame it as a problem to solve." }, "projects": ["partner-outreach", "launch-calendar"] },
+    { "id": "process-redesign", "title": { "ko": "업무 흐름 재설계", "en": "Process redesign" }, "desc": { "ko": "수작업 단계를 수집, 검증, 승인, 기록 흐름으로 다시 설계합니다.", "en": "I rebuild manual steps into a collect, validate, approve and record flow." }, "projects": ["launch-calendar", "partner-outreach", "market-watch"] },
+    { "id": "data-analysis", "title": { "ko": "데이터 분석", "en": "Data analysis" }, "desc": { "ko": "거래액·랭킹 데이터의 지표와 비교 기준을 먼저 고정하고 분석합니다.", "en": "I fix metrics and comparison baselines for revenue and ranking data before analyzing." }, "projects": ["revenue-analytics", "market-watch"] },
+    { "id": "ai-verification", "title": { "ko": "AI 에이전트 활용과 검증", "en": "Using and verifying AI agents" }, "desc": { "ko": "AI 에 맡길 단계와 사람이 승인할 단계를 나누고 결과를 테스트로 확인합니다.", "en": "I split steps between AI and human approval and check results with tests." }, "projects": ["agent-office", "design-review-skill"] }
+  ],
+  "featured": ["agent-office", "partner-outreach", "revenue-analytics"],
+  "aiPrinciples": [
+    { "ko": "공개 데모와 재구현에서는 AI 결과를 사람이 승인한 뒤에 반영하도록 설계했습니다.", "en": "In the public demos and rebuilds, AI output is designed to be applied only after a person approves it." },
+    { "ko": "공개 데모의 AI 단계는 규칙 기반 시뮬레이션이며 화면에 표시합니다.", "en": "AI steps in the public demos are rule-based simulations and are labelled on screen." },
+    { "ko": "실행해서 확인한 결과만 완료로 봅니다.", "en": "Only results I have run and checked count as done." }
+  ],
+  "workPrinciples": [
+    { "ko": "문제를 먼저 정의하고 요구사항, 스펙, 계획, 구현 순서로 진행합니다.", "en": "I define the problem first, then move through requirements, spec, plan and build." },
+    { "ko": "근거 없는 수치는 쓰지 않고, 확인되지 않은 값은 확인되지 않았다고 적습니다.", "en": "I do not use numbers without evidence, and I mark unverified values as unverified." },
+    { "ko": "실행해서 증명한 것만 완료로 봅니다.", "en": "I treat only what I have proven by running it as done." }
+  ],
+  "interests": [
+    { "ko": "AX 기획 및 추진", "en": "AX planning and delivery" },
+    { "ko": "AI Transformation", "en": "AI transformation" },
+    { "ko": "AI 기반 업무 자동화", "en": "AI-driven work automation" },
+    { "ko": "Business Operations", "en": "Business operations" },
+    { "ko": "AI 서비스·제품 기획", "en": "AI service and product planning" }
+  ],
+  "collaboration": [
+    { "ko": "마케팅·운영 부서와 출시·프로모션 일정을 조율했습니다.", "en": "Coordinated launch and promotion schedules with marketing and operations." },
+    { "ko": "사업전략·개발자 지원 부서와 파트너 지원 범위를 협의했습니다.", "en": "Agreed partner support scope with business strategy and developer support." },
+    { "ko": "정산·법무 부서와 정산 데이터와 계약 업무를 처리했습니다.", "en": "Handled settlement data and contracts with settlement and legal." }
+  ],
+  "direction": {
+    "ko": "사업 운영 경험과 AI 활용 역량을 함께 써서, 현업이 직접 쓰고 검증할 수 있는 업무 시스템을 만드는 역할을 지향합니다.",
+    "en": "I aim to combine business operations experience with AI skills to build work systems that business teams can use and verify themselves."
+  },
+  "contact": { "github": "https://github.com/David7564-cloud" }
+}

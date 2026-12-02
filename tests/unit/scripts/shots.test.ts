@@ -5,18 +5,22 @@ import { plannedShots } from '../../../scripts/lib/shots';
 const fakeRegistry = (entries: { id: string; type: string; route?: string }[]) => ({ mode: 'production', entries, stats: {} }) as unknown as RegistryFile;
 
 describe('plannedShots', () => {
-  it('페이지 4개 + 라이브 데모마다 다크·한국어와 라이트·영어 한 장씩, 홈 모바일 한 장', () => {
+  it('페이지 6개 + 라이브 데모마다 다크·한국어와 라이트·영어 한 장씩, 홈 모바일 한 장', () => {
     const shots = plannedShots(
       fakeRegistry([
         { id: 'a-demo', type: 'live-demo', route: '/demo/a-demo' },
         { id: 'b-case', type: 'case-study' },
       ]),
     );
-    expect(shots).toHaveLength((4 + 1) * 2 + 1);
+    expect(shots).toHaveLength((6 + 1) * 2 + 1);
     expect(new Set(shots.map((s) => s.file)).size).toBe(shots.length);
     expect(shots.find((s) => s.file === 'demo-a-demo-dark-ko.png')).toMatchObject({ path: '/demo/a-demo?seed=42', theme: 'dark', lang: 'ko', mobile: false });
     expect(shots.find((s) => s.file === 'demo-a-demo-light-en.png')).toMatchObject({ theme: 'light', lang: 'en' });
     expect(shots.find((s) => s.file === 'home-dark-ko-mobile.png')).toMatchObject({ path: '/', mobile: true });
     expect(shots.some((s) => s.file.includes('b-case'))).toBe(false);
+    expect(shots.find((s) => s.file === 'ai-automation-dark-ko.png')).toMatchObject({ path: '/ai-technology/automation' });
+    expect(shots.some((s) => s.path === '/ai-automation')).toBe(false);
+    expect(shots.find((s) => s.file === 'career-dark-ko.png')).toMatchObject({ path: '/career' });
+    expect(shots.find((s) => s.file === 'impact-light-en.png')).toMatchObject({ path: '/impact' });
   });
 });

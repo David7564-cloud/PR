@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defaultDenylistPath, loadDenylist } from '@security/scanner/denylist';
 import { checkGit } from '@security/scanner/git';
 import { renderReport, reportFileName } from '@security/scanner/report';
+import { readList, readUrlAllowlist } from '@security/scanner/allowlist';
 import { createRules } from '@security/scanner/rules';
 import { checkCsp, scanDirectory, type Finding } from '@security/scanner/scan';
 
@@ -30,12 +31,8 @@ if (!denylist) {
   process.exit(1);
 }
 
-const readList = (file: string) =>
-  existsSync(file)
-    ? readFileSync(file, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
-    : [];
 const rules = createRules({
-  urlHosts: readList(join(root, 'security', 'url-allowlist.txt')),
+  ...readUrlAllowlist(join(root, 'security', 'url-allowlist.txt')),
   ticketPrefixes: readList(join(root, 'security', 'ticket-prefix-allowlist.txt')),
 });
 const ignore = readList(join(root, 'security', 'scan-ignore.txt'));
@@ -60,7 +57,7 @@ if (target === 'dist' || target === 'all') {
     process.exit(1);
   }
   targets.push('dist');
-  findings.push(...scanDirectory({ root: dist, denylist, rules, bundle: true }).map((f) => ({ ...f, file: `dist/${f.file}` })));
+  findings.push(...scanDirectory({ root: dist, denylist, rules, bundle: true, pathPrefix: 'dist/' }));
   const indexHtml = join(dist, 'index.html');
   findings.push(...checkCsp(existsSync(indexHtml) ? readFileSync(indexHtml, 'utf8') : ''));
 }

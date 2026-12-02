@@ -1,6 +1,6 @@
 import { useI18n } from '@shared/i18n/I18nProvider';
 import type { FilterState } from '@shared/registry/filter';
-import type { Category, ProjectType } from '@shared/registry/schema';
+import type { Category, FocusArea, ProjectType } from '@shared/registry/schema';
 
 export interface FilterBarProps {
   categories: Category[];
@@ -10,18 +10,27 @@ export interface FilterBarProps {
   types?: ProjectType[];
   /** 주면 기술 선택을 보인다. */
   stacks?: string[];
+  /** 주면 카테고리 칩 대신 업무 영역 칩. */
+  focusAreas?: FocusArea[];
 }
 
-export function FilterBar({ categories, value, onChange, types, stacks }: FilterBarProps) {
+export function FilterBar({ categories, value, onChange, types, stacks, focusAreas }: FilterBarProps) {
   const { t } = useI18n();
   const chips: (Category | 'all')[] = ['all', ...categories];
-  return (
-    <div className="filterbar" role="group" aria-label={t('projects.filterLabel')}>
-      {chips.map((c) => (
+  const chipGroup = focusAreas
+    ? (['all', ...focusAreas] as const).map((a) => (
+        <button key={a} className="chip" aria-pressed={(value.focus ?? 'all') === a} onClick={() => onChange({ ...value, focus: a })}>
+          {a === 'all' ? t('common.all') : t(`focus.${a}`)}
+        </button>
+      ))
+    : chips.map((c) => (
         <button key={c} className="chip" aria-pressed={value.category === c} onClick={() => onChange({ ...value, category: c })}>
           {c === 'all' ? t('common.all') : t(`categories.${c}`)}
         </button>
-      ))}
+      ));
+  return (
+    <div className="filterbar" role="group" aria-label={focusAreas ? t('projects.focusLabel') : t('projects.filterLabel')}>
+      {chipGroup}
       {types && types.length > 1 && (
         <label className="field filter-select">
           {t('projects.typeLabel')}

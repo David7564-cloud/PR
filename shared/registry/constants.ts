@@ -22,3 +22,24 @@ export const GATE_KEYS = [
   'syntheticData', 'demo', 'listed', 'tested', 'publishApproved',
 ] as const;
 export type GateKey = (typeof GATE_KEYS)[number];
+
+/** Projects 필터의 업무 영역(화면 필터 순서). 화면 순서와 같다. */
+export const FOCUS_AREAS = ['business', 'automation', 'data-analytics', 'ai-agent', 'product-service', 'quality-assurance'] as const;
+export type FocusArea = (typeof FOCUS_AREAS)[number];
+
+export const IMPLEMENTATION_STATUSES = ['live-demo', 'design-only', 'in-development'] as const;
+export const DEMO_MODES = ['synthetic-static', 'none'] as const;
+export const AI_INTEGRATION_MODES = ['mock-llm', 'rule-based', 'none', 'real-llm'] as const;
+/** 원본(실제 업무 도구)의 운영 사용 표기. self-reported = 본인 진술, 근거 비공개(사용자 결정 2026-12-01). */
+export const PRODUCTION_USAGE = ['self-reported', 'sample-only', 'not-used', 'unknown'] as const;
+export const EVIDENCE_TYPES = ['automated-tests', 'live-demo', 'design-doc', 'self-reported'] as const;
+export type EvidenceType = (typeof EVIDENCE_TYPES)[number];
+
+/** My Contribution 8항목(화면·문서 공통). 화면·문서 순서. */
+export const CONTRIBUTION_KEYS = ['problem', 'requirements', 'design', 'rules', 'aiAssisted', 'verification', 'rebuild', 'unverified'] as const;
+export type ContributionKey = (typeof CONTRIBUTION_KEYS)[number];
+/** 본인이 직접 한 일로 묶는 키(이력서 문구 "직접 한 일"). */
+export const OWN_CONTRIBUTION_KEYS = ['problem', 'requirements', 'design', 'rules', 'verification'] as const;
+
+/** 라우트와 겹쳐 프로젝트 id 로 쓸 수 없는 값(`#/projects/demos`). */
+export const RESERVED_IDS = ['demos'] as const;

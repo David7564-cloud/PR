@@ -32,8 +32,10 @@ export function rulesFor(rules: Rule[], file: string, bundle = false): Rule[] {
 }
 
 export interface Allowlists {
-  /** `host` 는 전역 허용, `<file-path>:<host>` 는 그 파일에서만 허용 */
+  /** `host` 는 전역 허용, `<file-path>:<host>` 는 그 파일에서만, `<dir>/:<host>` 는 그 폴더 아래 모든 파일에서 허용 */
   urlHosts: string[];
+  /** 정확히 이 URL 하나만 모든 파일에서 허용한다(끝의 `/` 하나는 무시). 같은 호스트의 다른 URL 은 허용하지 않는다. */
+  exactUrls?: string[];
   /** 티켓 키로 보지 않을 대문자 접두어. 기본은 없음(모두 검사) */
   ticketPrefixes?: string[];
 }
@@ -48,6 +50,7 @@ const DOC_IPS = [/^127\./, /^0\.0\.0\.0$/, /^192\.0\.2\./, /^198\.51\.100\./, /^
 export function createRules(allow: Allowlists): Rule[] {
   const globalHosts: string[] = [];
   const fileHosts = new Map<string, string[]>();
+  const dirHosts = new Map<string, string[]>();
   for (const entry of allow.urlHosts) {
     const cut = entry.lastIndexOf(':');
     if (cut > 0 && /^\d+$/.test(entry.slice(cut + 1))) {
@@ -55,18 +58,25 @@ export function createRules(allow: Allowlists): Rule[] {
       globalHosts.push(entry.slice(0, cut));
     } else if (cut > 0) {
       const file = entry.slice(0, cut);
-      fileHosts.set(file, [...(fileHosts.get(file) ?? []), entry.slice(cut + 1)]);
+      // `/` 로 끝나면 폴더 접두어(그 아래 모든 파일), 아니면 정확히 그 파일
+      const target = file.endsWith('/') ? dirHosts : fileHosts;
+      target.set(file, [...(target.get(file) ?? []), entry.slice(cut + 1)]);
     } else {
       globalHosts.push(entry);
     }
   }
   const matchHost = (host: string, list: string[]) => list.some((h) => host === h || host.endsWith(`.${h}`));
+  const dirAllowed = (host: string, file: string) =>
+    [...dirHosts].some(([prefix, hosts]) => file.startsWith(prefix) && matchHost(host, hosts));
   const hostAllowed = (host: string, file: string) =>
     host === 'localhost' ||
     host === '127.0.0.1' ||
     EXAMPLE_DOMAIN.test(host) ||
     matchHost(host, globalHosts) ||
-    matchHost(host, fileHosts.get(file) ?? []);
+    matchHost(host, fileHosts.get(file) ?? []) ||
+    dirAllowed(host, file);
+  const stripSlash = (u: string) => (u.endsWith('/') ? u.slice(0, -1) : u);
+  const exactUrls = new Set((allow.exactUrls ?? []).map(stripSlash));
   const ticketPrefixes = new Set(allow.ticketPrefixes ?? []);
 
   return [
@@ -109,6 +119,7 @@ export function createRules(allow: Allowlists): Rule[] {
       category: 'infra',
       pattern: /\b(?:https?|wss?|ftp):\/\/[^\s'"<>()\]`]+/gi,
       allow: (m, file) => {
+        if (exactUrls.has(stripSlash(m))) return true;
         try {
           const url = new URL(m);
           // 사용자 정보(계정·토큰)가 든 URL 은 어떤 호스트여도 허용하지 않는다

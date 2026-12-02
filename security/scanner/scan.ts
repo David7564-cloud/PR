@@ -221,34 +221,47 @@ export interface ScanDirectoryOptions {
   maxFileBytes?: number;
   /** dist 같은 번들 산출물 검사. 내부 호스트 규칙에서 JS 속성 접근 문맥을 제외한다(파일 이름 검사는 그대로). */
   bundle?: boolean;
+  /** 보고·허용 목록 판정에 쓰는 경로 앞에 붙일 저장소 기준 접두어(예: `dist/`). 파일 읽기에는 쓰지 않는다. */
+  pathPrefix?: string;
+}
+
+/** pathPrefix 는 비어 있거나 `/` 로 끝나야 하고 `\\`·`..` 를 담을 수 없다. */
+export function assertPathPrefix(prefix: string): void {
+  if (prefix !== '' && (!prefix.endsWith('/') || prefix.includes('\\') || prefix.includes('..'))) {
+    throw new Error(`pathPrefix 가 올바르지 않습니다: 비어 있거나 '/' 로 끝나야 하며 '\\'·'..' 는 쓸 수 없습니다`);
+  }
 }
 
 export function scanDirectory(opts: ScanDirectoryOptions): Finding[] {
-  const findings: Finding[] = [];
+  assertPathPrefix(opts.pathPrefix ?? '');
+  const walked: Finding[] = [];
   const entries: Entry[] = [];
-  walk(opts.root, opts.root, DEFAULT_IGNORE, entries, findings);
+  walk(opts.root, opts.root, DEFAULT_IGNORE, entries, walked);
+  const prefix = opts.pathPrefix ?? '';
+  const findings: Finding[] = walked.map((f) => ({ ...f, file: `${prefix}${f.file}` }));
   const ignore = opts.ignore ?? [];
   const maxBytes = opts.maxFileBytes ?? MAX_FILE_BYTES;
   for (const e of entries) {
-    findings.push(...scanName(e.rel, opts.denylist, opts.rules));
+    const name = `${prefix}${e.rel}`;
+    findings.push(...scanName(name, opts.denylist, opts.rules));
     if (e.kind === 'symlink') {
-      findings.push(meta(e.rel, 'symlink', 'filesystem'));
+      findings.push(meta(name, 'symlink', 'filesystem'));
       continue;
     }
     if (e.kind !== 'file') continue;
     if (e.size > maxBytes) {
-      findings.push(meta(e.rel, 'too-large', 'filesystem'));
+      findings.push(meta(name, 'too-large', 'filesystem'));
       continue;
     }
     let buf: Buffer;
     try {
       buf = readFileSync(join(opts.root, e.rel));
     } catch {
-      findings.push(meta(e.rel, 'unreadable', 'filesystem'));
+      findings.push(meta(name, 'unreadable', 'filesystem'));
       continue;
     }
     const rules = ignore.some((p) => matchesPath(e.rel, false, p)) ? [] : opts.rules;
-    findings.push(...scanFileContent(e.rel, buf, opts.denylist, rules, opts.bundle ?? false));
+    findings.push(...scanFileContent(name, buf, opts.denylist, rules, opts.bundle ?? false));
   }
   return findings;
 }

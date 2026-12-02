@@ -157,6 +157,26 @@ describe('scanDirectory', () => {
     expect(ids(scanDirectory({ root, denylist, rules, bundle: true }))).toEqual(['c.js:contact-phone-kr', 'c.js:denylist-term']);
   });
 
+  it('pathPrefix 는 보고 경로와 폴더 접두어 허용 판정에 쓰인다', () => {
+    const root = setup();
+    mkdirSync(join(root, 'assets'));
+    writeFileSync(join(root, 'assets', 'a.js'), 'var u="https://' + 'github.com/some-org";\n');
+    const allowed = createRules({ urlHosts: ['dist/:github.com'] });
+    expect(ids(scanDirectory({ root, denylist, rules: allowed, bundle: true, pathPrefix: 'dist/' }))).toEqual([]);
+    expect(ids(scanDirectory({ root, denylist, rules: allowed, bundle: true }))).toEqual(['assets/a.js:infra-url']);
+    expect(ids(scanDirectory({ root, denylist, rules, bundle: true, pathPrefix: 'dist/' }))).toEqual(['dist/assets/a.js:infra-url']);
+  });
+
+  it('pathPrefix 는 비어 있거나 `/` 로 끝나야 하고 `\\`·`..` 를 담을 수 없다', () => {
+    const root = setup();
+    for (const bad of ['dist', 'dist\\', 'a\\b/', '../', 'a/../b/', '/..']) {
+      expect(() => scanDirectory({ root, denylist, rules, pathPrefix: bad }), bad).toThrow(/pathPrefix/);
+    }
+    for (const good of ['', 'dist/', 'a/b/']) {
+      expect(() => scanDirectory({ root, denylist, rules, pathPrefix: good }), good).not.toThrow();
+    }
+  });
+
   it('크기 제한을 넘는 파일은 too-large', () => {
     const root = setup();
     writeFileSync(join(root, 'big.txt'), 'x'.repeat(100));

@@ -125,6 +125,14 @@ export function buildRegistry(opts: BuildOptions): BuildResult {
           continue;
         }
       }
+      // 공개 대상(ready)은 모드와 상관없이 개편 필드(업무 영역·상태·스토리)를 갖춰야 한다.
+      if (isReady(r.manifest)) {
+        const missing = (['focusAreas', 'status', 'story'] as const).filter((k) => r.manifest[k] === undefined);
+        if (missing.length > 0) {
+          errors.push(`${rel}: 공개 대상은 focusAreas·status·story 가 필요함(없음: ${missing.join(', ')})`);
+          continue;
+        }
+      }
       items.push({ manifest: r.manifest, sourceDir, includePending });
     }
   }

@@ -3,6 +3,7 @@ import { computeStats, type RegistryEntry, type RegistryFile } from '@shared/reg
 import { parseManifest } from '@shared/registry/schema';
 import {
   cell,
+  contributionSections,
   GENERATED_NOTE,
   renderDocs,
   renderInterviewGuide,
@@ -92,5 +93,17 @@ describe('renderTechStack / renderDocs', () => {
       'docs/career/resume-snippets.md',
       'docs/career/interview-guide.md',
     ]);
+  });
+});
+
+describe('contributionSections', () => {
+  it('8키가 모두 비면 없음 한 줄을 쓴다', () => {
+    const empty = entry({ contribution: {} });
+    expect(contributionSections(empty).join('|')).toContain('- 없음');
+  });
+  it('내용이 있으면 있는 키만 소제목으로 쓴다', () => {
+    const lines = contributionSections(entry({ contribution: { problem: [{ ko: '문제 하나', en: 'One' }] } })).join('|');
+    expect(lines).toContain('### 문제 정의');
+    expect(lines).not.toContain('- 없음');
   });
 });

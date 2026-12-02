@@ -3,13 +3,13 @@ import { FilterBar } from '@shared/components/FilterBar';
 import { ProjectCard } from '@shared/components/ProjectCard';
 import { EmptyState } from '@shared/components/StatusViews';
 import { useI18n } from '@shared/i18n/I18nProvider';
-import { categoriesIn, filterEntries, stacksIn, typesIn, type FilterState } from '@shared/registry/filter';
+import { categoriesIn, filterEntries, focusAreasIn, stacksIn, typesIn, type FilterState } from '@shared/registry/filter';
 import { registry } from '../registry';
 import './pages.css';
 
 export function Projects() {
   const { t } = useI18n();
-  const [filter, setFilter] = useState<FilterState>({ category: 'all', query: '', type: 'all', stack: '' });
+  const [filter, setFilter] = useState<FilterState>({ category: 'all', focus: 'all', query: '', type: 'all', stack: '' });
   const shown = useMemo(() => filterEntries(registry.entries, filter), [filter]);
   return (
     <section className="container page">
@@ -19,6 +19,7 @@ export function Projects() {
       </header>
       <FilterBar
         categories={categoriesIn(registry.entries)}
+        focusAreas={focusAreasIn(registry.entries)}
         types={typesIn(registry.entries)}
         stacks={stacksIn(registry.entries)}
         value={filter}

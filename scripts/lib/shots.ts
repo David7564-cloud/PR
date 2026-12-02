@@ -4,10 +4,13 @@ export type Theme = 'dark' | 'light';
 export type Lang = 'ko' | 'en';
 export interface Shot { file: string; path: string; theme: Theme; lang: Lang; mobile: boolean }
 
+/** README 대표 화면 목록(모든 메뉴가 아님). 파일 이름은 README 링크와 맞춰 두고 주소만 새 경로를 쓴다. */
 const PAGES: [string, string][] = [
   ['home', '/'],
+  ['career', '/career'],
   ['projects', '/projects'],
-  ['ai-automation', '/ai-automation'],
+  ['impact', '/impact'],
+  ['ai-automation', '/ai-technology/automation'],
   ['case-studies', '/case-studies'],
 ];
 /** 대표 이미지의 시드. 같은 시드 → 같은 화면. */

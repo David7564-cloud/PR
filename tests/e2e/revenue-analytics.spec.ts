@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { loadDenylist } from '@security/scanner/denylist';
-import { createRules } from '@security/scanner/rules';
-import { hashUrl, scanPage, trackErrors } from './helpers';
+import { createPageRules, hashUrl, scanPage, trackErrors } from './helpers';
 
 const DEMO = '/demo/revenue-analytics';
 const open = (page: Page, query = 'seed=42') => page.goto(hashUrl(`${DEMO}?${query}`));
@@ -204,7 +203,7 @@ test('외부 요청 0건 + 업로드·적재 후 화면·DOM·스토리지 금�
   test.setTimeout(120_000);
   const denylist = loadDenylist();
   expect(denylist, '금칙어 목록이 없습니다 (security/README.md 참조)').not.toBeNull();
-  const rules = createRules({ urlHosts: [] });
+  const rules = createPageRules();
   const external: string[] = [];
   page.on('request', (req) => {
     const url = req.url();
