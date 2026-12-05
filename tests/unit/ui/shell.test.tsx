@@ -39,6 +39,25 @@ describe('DemoHost', () => {
     expect(calls).toBe(2);
     spy.mockRestore();
   });
+  it('문서 제목은 데모 제목, 없는 데모는 페이지 없음 제목', async () => {
+    const at = (path: string) =>
+      render(
+        <I18nProvider>
+          <MemoryRouter initialEntries={[path]}>
+            <Routes>
+              <Route path="/demo/:id" element={<DemoHost />} />
+            </Routes>
+          </MemoryRouter>
+        </I18nProvider>,
+      );
+    const found = at('/demo/demo-x');
+    expect(document.title).toBe('데모 X · David AI Portfolio');
+    await screen.findByText('데모 본문');
+    found.unmount();
+    document.title = '';
+    at('/demo/no-such');
+    expect(document.title).toBe('페이지를 찾을 수 없습니다 · David AI Portfolio');
+  });
 });
 
 describe('Layout', () => {

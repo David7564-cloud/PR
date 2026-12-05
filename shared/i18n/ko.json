@@ -16,16 +16,19 @@
   },
   "aiTech": {
     "title": "AI & Technology",
+    "assistNotice": "이 저장소의 코드는 AI 코딩 에이전트와 함께 작성했습니다. 레벨은 요구사항 정의, 검증, 운영 판단 기준입니다.",
     "subtitle": "AI 활용 방식, 시스템 구조와 품질·보안 검증 결과를 프로젝트별로 소개합니다.",
     "tabsLabel": "AI & Technology 하위 메뉴",
     "tabs": {
       "automation": "AI Automation",
-      "skills": "Skills",
-      "architecture": "Architecture",
-      "quality": "Quality & Security"
+      "agent-workflow": "Agent Workflow",
+      "skills": "Technical Skills",
+      "architecture": "System Architecture",
+      "quality": "Quality Assurance",
+      "governance": "Security & Governance"
     },
     "quality": {
-      "title": "Quality & Security",
+      "title": "Quality Assurance",
       "intro": "공개하는 프로젝트는 아래 검사를 통과해야 합니다. 실행하지 않은 검사는 통과로 표시하지 않습니다.",
       "checks": {
         "typecheck": "타입 검사(TypeScript)",
@@ -39,17 +42,90 @@
       "colUnit": "단위",
       "colE2e": "E2E",
       "colUpdated": "기록일",
-      "note": "테스트 건수는 프로젝트 명세에 기록된 값이며 사업 성과 지표가 아닙니다."
+      "note": "테스트 건수는 프로젝트 명세에 기록된 값이며 사업 성과 지표가 아닙니다.",
+      "checksTitle": "공개 전 검사",
+      "methodsTitle": "검증 방식",
+      "methods": {
+        "tdd": "테스트를 먼저 쓰고 실패를 확인한 뒤 구현한다(TDD)",
+        "e2e": "데스크톱(1440)과 모바일(375) 두 화면 크기로 E2E 를 돌린다",
+        "precommit": "커밋 전에 전체 테스트와 보안 검사가 모두 통과해야 한다",
+        "standalone": "격리한 복사본에서 설치부터 다시 돌려 이 PC 에만 있는 설정에 기대지 않는지 확인한다",
+        "review": "공개 전에 별도 리뷰로 디자인 토큰과 데모 코드의 변경 여부를 diff 로 확인한다"
+      },
+      "notOutcome": "테스트 수는 업무 성과가 아닙니다. 공개 데모가 의도대로 동작하는지 확인한 기록입니다."
     }
   },
   "impact": {
     "title": "Business Impact",
     "subtitle": "실제 업무 성과, 데모 검증 결과, 가정에 따른 예상 효과를 구분해 소개합니다.",
-    "summaryTitle": "성과 근거 요약",
+    "summaryTitle": "요약",
     "notMeasured": "공개 데모의 사업 효과는 별도로 측정하지 않았습니다. 위 업무 성과는 본인이 제공한 수치입니다.",
-    "evidenceTitle": "근거 분류",
-    "tableCaption": "프로젝트별 구현 상태와 성과 근거",
-    "qualityLink": "기술 검증 및 테스트 기록 보기"
+    "tableCaption": "프로젝트 구현·사용·근거 상태",
+    "qualityLink": "기술 검증 및 테스트 기록 보기",
+    "sections": {
+      "beforeAfter": "도입 전후 비교",
+      "metrics": "프로젝트별 지표",
+      "evidence": "근거 분류",
+      "methodology": "측정 방법",
+      "benefits": "운영 효과",
+      "limitations": "한계"
+    },
+    "statusTitle": "프로젝트 상태",
+    "metricsCaption": "프로젝트별 지표 전체",
+    "cols": {
+      "id": "ID",
+      "project": "프로젝트",
+      "name": "지표",
+      "value": "값",
+      "unit": "단위",
+      "evidence": "근거",
+      "period": "기간",
+      "method": "방법",
+      "sample": "표본",
+      "assumptions": "가정",
+      "source": "출처",
+      "verified": "확인일"
+    },
+    "units": {
+      "minPerDay": "분/일",
+      "percent": "%",
+      "count": "개",
+      "people": "명"
+    },
+    "evidenceTypes": {
+      "MEASURED": "실측 (본인 제공)",
+      "BENCHMARK": "외부 기준",
+      "SIMULATION": "시뮬레이션 (가정값)",
+      "TARGET": "목표치",
+      "NOT_MEASURED": "측정 안 함"
+    },
+    "evidenceDesc": {
+      "MEASURED": "실제 업무에서 본인이 측정하거나 기록한 값입니다. 원자료는 비공개이며 독립 검증되지 않았습니다.",
+      "BENCHMARK": "외부 자료의 기준값입니다. 현재 없습니다.",
+      "SIMULATION": "ROI 계산기 프리셋처럼 설명용 가정으로 계산한 값입니다.",
+      "TARGET": "달성하려는 목표치입니다. 현재 없습니다.",
+      "NOT_MEASURED": "측정하지 않은 값입니다. 값을 비워 둡니다."
+    },
+    "rules": {
+      "r1": "값이 비어 있으면 '측정 안 함'으로 분류합니다.",
+      "r2": "실측은 측정 방법이 있어야 합니다. 방법이 없으면 '본인 제공 · 측정 방법 미제공'으로 표시합니다.",
+      "r3": "테스트 수는 업무 성과로 세지 않습니다.",
+      "r4": "합산은 단위가 같고 전후 값이 모두 있는 지표만 합니다."
+    },
+    "notProvided": "미제공",
+    "methodMissing": "본인 제공 · 측정 방법 미제공",
+    "afterMissing": "개선 후 미제공",
+    "allProjects": "여러 프로젝트",
+    "before": "도입 전",
+    "after": "도입 후",
+    "methodUnknown": "미제공 (원자료 비공개)",
+    "methodPrinciple": "업무 성과(본인 제공)와 공개 데모의 결과(테스트·시뮬레이션)를 섞지 않습니다.",
+    "limits": {
+      "l1": "업무 성과 수치는 본인이 제공한 값이며 독립 검증을 거치지 않았습니다.",
+      "l2": "테스트 수와 통과율은 공개 데모의 품질 근거일 뿐 업무 성과가 아닙니다.",
+      "l3": "공개 데모가 만든 사업 효과는 측정하지 않았습니다.",
+      "l4": "ROI 계산 결과는 입력한 가정에 따른 추정입니다."
+    }
   },
   "common": {
     "breadcrumb": "현재 위치",
@@ -60,7 +136,7 @@
     "simulated": "시뮬레이션",
     "comingSoon": "준비 중",
     "back": "돌아가기",
-    "disclaimer": "모든 데모 데이터는 가상으로 생성되었으며 실제 회사 정보·실적과 무관합니다.",
+    "disclaimer": "데모 데이터는 모두 가상으로 생성했습니다. 경력과 업무 성과 수치는 본인이 제공한 정보입니다.",
     "skipToContent": "본문으로 건너뛰기",
     "copyright": "© David · AI Portfolio",
     "aiSimulated": "AI 시뮬레이션",
@@ -100,6 +176,7 @@
   },
   "projects": {
     "title": "Projects",
+    "listHeading": "프로젝트 목록",
     "subtitle": "구현한 데모와 업무 개선 사례를 한곳에서 확인할 수 있습니다. 유형·업무 영역·기술별로 살펴보세요.",
     "searchPlaceholder": "프로젝트·기술 검색",
     "searchLabel": "검색",
@@ -110,7 +187,7 @@
     "focusLabel": "업무 영역 필터",
     "typeGroup": "프로젝트 유형 선택",
     "allTypes": "전체 프로젝트",
-    "caseTypes": "Case Studies"
+    "caseTypes": "STAR 사례"
   },
   "focus": {
     "business": "사업",
@@ -146,7 +223,7 @@
       "automated-tests": "자동 테스트",
       "live-demo": "라이브 데모",
       "design-doc": "설계 문서",
-      "self-reported": "본인 진술"
+      "self-reported": "본인 제공"
     },
     "labels": {
       "impl": "구현 상태",
@@ -163,7 +240,9 @@
     "problem": "해결한 문제",
     "features": "핵심 기능",
     "role": "내 역할",
-    "screenAlt": "{title} 데모 화면"
+    "screenAlt": "{title} 데모 화면",
+    "starCase": "STAR 사례",
+    "viewCase": "사례 보기"
   },
   "categories": {
     "ai-workflow": "AI 워크플로 자동화",
@@ -177,7 +256,7 @@
   },
   "type": {
     "live-demo": "Live Demo",
-    "case-study": "Case Study"
+    "case-study": "설계 사례"
   },
   "detail": {
     "sections": {
@@ -229,7 +308,6 @@
     "testsSummary": "단위 테스트 {unit}건 · E2E {e2e}건 · 갱신 {updated}",
     "noDemo": "이 프로젝트는 사례 소개만 제공합니다.",
     "openDemo": "데모 열기",
-    "empty": "정리 중입니다.",
     "architectureHint": "이 구조도는 포트폴리오 데모 시스템 기준입니다.",
     "noAi": "런타임 AI 기능 없음 · 설계·개발 단계에서 AI를 활용했습니다."
   },
@@ -279,37 +357,85 @@
   },
   "roi": {
     "title": "ROI Simulator",
-    "subtitle": "입력값을 바꿔 자동화 효과를 계산해 보세요.",
-    "disclaimer": "가상 시뮬레이션 결과이며 실제 성과가 아닙니다.",
+    "subtitle": "작업 하나를 기준으로 자동화 효과와 비용을 가정해 계산합니다.",
+    "groups": {
+      "task": "작업 가정",
+      "cost": "비용 가정"
+    },
     "inputs": {
+      "headcount": "사용 인원 (명)",
+      "runsPerPersonMonth": "1인당 월 처리 건수 (건)",
       "beforeMinutes": "자동화 전 처리 시간 (분/건)",
       "afterMinutes": "자동화 후 처리 시간 (분/건)",
-      "dailyCount": "일일 발생 건수",
-      "workDays": "월 근무일",
+      "adoptionRate": "도입률 (%)",
       "hourlyCost": "시간당 인건비 (원)",
-      "successRate": "자동화 성공률 (%)"
+      "buildCost": "초기 구축비 (원)",
+      "apiMonthly": "월 API 비용 (원)",
+      "infraMonthly": "월 인프라 비용 (원)",
+      "maintenanceMonthly": "월 유지보수 비용 (원)"
     },
     "outputs": {
-      "savingRate": "업무 시간 절감률",
-      "monthlyHours": "월간 절감 시간",
-      "yearlyHours": "연간 절감 시간",
-      "monthlyCost": "월 예상 비용 절감액",
-      "yearlyCost": "연 예상 비용 절감액",
-      "monthlyAutomated": "월 자동화 처리 건수"
+      "savedHours": "월 절감 시간",
+      "laborValue": "월 인건비 환산 가치",
+      "monthlyOpex": "월 운영비",
+      "monthlyNet": "월 순효과",
+      "year1Net": "1년 순효과",
+      "year1Roi": "1년 ROI",
+      "paybackMonths": "회수 기간"
     },
-    "slower": "자동화 후 처리 시간이 더 길어 예상 절감 효과가 음수로 표시됩니다.",
+    "scenarios": {
+      "conservative": "보수",
+      "base": "기본",
+      "optimistic": "낙관"
+    },
+    "scenarioNote": "보수: 도입률 ×{ca}, 유지보수비 ×{cm} · 낙관: 도입률 ×{oa} (최대 100%) · 기본: 입력값 그대로",
+    "resultsCaption": "시나리오별 계산 결과",
+    "colItem": "항목",
+    "errors": {
+      "required": "숫자를 입력하세요.",
+      "negative": "0 이상으로 입력하세요.",
+      "integer": "1 이상의 정수로 입력하세요.",
+      "range": "0~100 사이로 입력하세요."
+    },
+    "invalid": "입력을 확인하세요. 잘못된 칸이 있으면 결과를 계산하지 않습니다.",
+    "reason": {
+      "noCost": "산출 불가 (비용 입력 필요)",
+      "noPayback": "회수 불가",
+      "noBuildCost": "초기 비용 없음"
+    },
+    "slower": "자동화 후 처리 시간이 더 길어 시간이 늘어납니다. 절감 시간이 음수로 표시됩니다.",
+    "loss": "1년 ROI 가 음수입니다. 이 가정에서는 손실입니다.",
+    "laborNote": "인건비 환산 가치는 절감 시간을 인건비로 바꾼 값이며 실제 비용 절감이 아닙니다.",
+    "doubleCount": "여러 업무를 합산할 때는 같은 시간이 중복되지 않게 따로 확인하세요.",
+    "disclaimer": "이 계산은 입력한 가정에 따른 추정입니다. 실제 비용 절감이나 성과를 보장하지 않습니다. 인건비 환산 가치는 실제로 지출이 줄어든 금액과 다릅니다.",
     "hours": "{value}시간",
     "won": "{value}원",
-    "count": "{value}건",
-    "invalid": "0 이상의 값을 입력하세요. 성공률은 0~100, 근무일은 31 이하입니다.",
+    "months": "{value}개월",
     "presetLabel": "프리셋",
     "presetDefault": "기본 가정값",
     "presetCustom": "직접 입력값",
-    "presetNote": "프리셋은 데모별 설명용 가정값이며 실제 업무 수치가 아닙니다."
+    "presetNote": "프리셋은 데모별 설명용 가정값(SIMULATION)이며 실제 업무 수치가 아닙니다. 비용은 0으로 두었습니다.",
+    "copy": "결과 복사",
+    "copied": "결과를 복사했습니다.",
+    "copyFallback": "복사할 결과",
+    "csv": "CSV 내려받기"
   },
   "automation": {
     "title": "AI Automation",
-    "subtitle": "프로젝트별 구현 역량을 확인할 수 있습니다. 구현하지 않은 항목은 비워 두었습니다.",
+    "subtitle": "프로젝트별 AI 활용 방식과 구현 역량을 확인할 수 있습니다.",
+    "matrixTitle": "역량 매트릭스",
+    "usage": {
+      "title": "AI 활용 3종 구분",
+      "note": "세 가지를 섞어 쓰지 않습니다. AI 보조 개발은 이 저장소의 모든 코드에 해당합니다. 원본 서비스의 AI 는 실제 업무 도구에서 AI 가 하던 일입니다(본인 제공). Mock AI 는 공개 데모가 외부 호출 없이 흉내 내는 부분입니다.",
+      "caption": "AI 활용 3종 구분",
+      "colProject": "프로젝트",
+      "colAssisted": "AI 보조 개발",
+      "colOriginal": "원본 서비스 실행 중 AI",
+      "colMock": "공개 데모의 Mock AI",
+      "yes": "사용",
+      "none": "없음",
+      "mock": { "mock-llm": "Mock LLM", "rule-based": "규칙 기반" }
+    },
     "matrixCaption": "역량 × 프로젝트 매트릭스",
     "capability": "역량",
     "evidence": "구현됨 · {project} · {capability} 근거 보기",
@@ -330,17 +456,165 @@
     },
     "impactLink": "실제 업무 개선 성과 보기"
   },
+  "agentWorkflow": {
+    "title": "Agent Workflow",
+    "intro": "업무 도구를 만들 때 사람과 AI 에이전트가 나누는 역할입니다. 판단과 승인은 사람이 하고, 초안과 반복 작업은 AI 가 합니다.",
+    "stepsTitle": "작업 절차",
+    "human": "사람",
+    "ai": "AI",
+    "steps": {
+      "define": {
+        "name": "문제 정의",
+        "human": "어떤 반복 업무를 줄일지 정하고 성공 기준을 적는다",
+        "ai": "질문으로 빠진 조건을 찾는다"
+      },
+      "brainstorm": {
+        "name": "브레인스토밍",
+        "human": "접근안 중 하나를 고른다",
+        "ai": "접근안 2~3개와 장단점을 낸다"
+      },
+      "spec": {
+        "name": "스펙",
+        "human": "스펙을 읽고 승인하거나 고친다",
+        "ai": "결정 사항을 스펙 문서로 정리한다"
+      },
+      "plan": {
+        "name": "구현 계획",
+        "human": "범위와 순서를 확인한다",
+        "ai": "태스크를 파일·테스트 단위로 나눈다"
+      },
+      "testFirst": {
+        "name": "테스트 먼저",
+        "human": "기대 동작이 요구사항과 맞는지 본다",
+        "ai": "실패하는 테스트를 먼저 쓴다"
+      },
+      "build": {
+        "name": "구현",
+        "human": "막히는 결정을 내린다",
+        "ai": "테스트를 통과하는 코드를 쓴다"
+      },
+      "review": {
+        "name": "리뷰 에이전트",
+        "human": "지적 중 반영할 것을 고른다",
+        "ai": "별도 에이전트가 코드를 검토한다"
+      },
+      "security": {
+        "name": "보안 검사",
+        "human": "걸린 항목을 판단하고 예외는 직접 승인한다",
+        "ai": "금칙어·시크릿·외부 URL·git 이력을 스캔한다"
+      },
+      "approval": {
+        "name": "사용자 승인",
+        "human": "화면을 보고 공개 여부를 정한다",
+        "ai": "승인 전에는 공개 작업을 하지 않는다"
+      },
+      "export": {
+        "name": "공개 export",
+        "human": "push 를 따로 승인한다",
+        "ai": "허용 경로만 담은 단일 커밋을 만든다"
+      }
+    },
+    "casesTitle": "실패와 대응",
+    "casesNote": "이 저장소를 공개하면서 실제로 겪은 문제입니다(공개 재구현).",
+    "parts": {
+      "problem": "문제",
+      "cause": "원인",
+      "fix": "해결",
+      "verification": "검증"
+    },
+    "cases": {
+      "labelScan": {
+        "title": "승인한 경력 라벨이 금칙어 검사에 걸림",
+        "problem": "공개하기로 승인한 경력 라벨이 금칙어 스캐너에 걸려 보안 검사가 실패했다.",
+        "cause": "금칙어 검사가 저장소 전체에 같은 규칙을 적용했다.",
+        "fix": "승인한 라벨을 정해진 파일과 위치에서만 허용하는 위치 한정 예외를 두었다. 다른 곳에 쓰이면 계속 실패한다.",
+        "verification": "예외 위치 밖에 같은 단어를 넣으면 실패하는 테스트와 보안 검사 PASS 로 확인했다."
+      },
+      "historyScan": {
+        "title": "같은 예외가 git 이력 검사에는 빠짐",
+        "problem": "소스 검사는 통과했지만 git 이력 검사가 같은 라벨로 실패했다.",
+        "cause": "예외를 소스 검사에만 연결하고 이력 검사에는 연결하지 않았다.",
+        "fix": "이력 검사도 같은 위치 한정 예외를 쓰게 했다.",
+        "verification": "이력 검사 단위 테스트와 보안 검사 전체 PASS 로 확인했다."
+      },
+      "exportList": {
+        "title": "공개 export 에서 배포 워크플로가 빠짐",
+        "problem": "새로 export 한 결과에 배포 워크플로와 이관 스크립트가 없었다.",
+        "cause": "export 허용 목록에 해당 파일이 없었다.",
+        "fix": "허용 목록에 세 파일(배포 워크플로 2개와 이관 스크립트)을 추가했다.",
+        "verification": "세 파일을 export 파일 목록 테스트에 추가해 실리는지 확인했다."
+      }
+    }
+  },
+  "governance": {
+    "title": "Security & Governance",
+    "intro": "회사 정보가 공개 저장소에 들어가지 않도록 둔 장치와, 공개 전에 거치는 단계입니다.",
+    "safeguardsTitle": "공개 안전장치",
+    "safeguards": {
+      "synthetic": "데모 데이터는 모두 시드 기반 생성기로 만든 가상 데이터다. 실제 데이터는 열지도 변형하지도 않는다.",
+      "network": "외부 네트워크 요청을 CSP 로 막고, E2E 에서 외부 요청 0건을 확인한다.",
+      "mockAi": "AI 기능은 Mock AI 로만 동작한다. 외부 AI 서비스를 부르지 않는다.",
+      "scanner": "금칙어 스캐너가 소스, 빌드 결과, git 이력을 모두 검사한다. 금칙어 목록은 저장소 밖에 둔다.",
+      "exemption": "공개를 승인한 경력 라벨만 정해진 위치에서 예외로 허용한다.",
+      "gates": "프로젝트마다 10단계 공개 게이트를 둔다. 공개 승인을 뺀 9단계 중 하나라도 미완이면 운영 빌드에서 빠지고, 공개 승인이 없으면 최종 공개 export 가 막힌다.",
+      "squash": "공개 저장소에는 작업 이력 대신 허용 경로만 담은 단일 커밋을 올린다.",
+      "approval": "push 와 배포는 사용자가 따로 승인한 뒤에만 한다."
+    },
+    "gatesTitle": "공개 게이트 통과 현황",
+    "gatesCaption": "공개 게이트 통과 현황 (실린 프로젝트 {total}개)",
+    "colGate": "게이트",
+    "colPassed": "통과",
+    "passed": "{passed} / {total}",
+    "gates": {
+      "registered": "프로젝트 등록",
+      "permission": "공개 권한 확인",
+      "securityScan": "보안 검사",
+      "generalized": "기능 일반화",
+      "reimplemented": "독립 재구현",
+      "syntheticData": "가상 데이터 생성",
+      "demo": "데모 구축",
+      "listed": "포트폴리오 등록",
+      "tested": "테스트",
+      "publishApproved": "공개 승인"
+    },
+    "gatesNote": "공개 권한과 공개 승인은 사용자만 바꿀 수 있습니다. 공개본에는 모든 게이트를 통과한 항목만 실립니다.",
+    "principlesTitle": "AI 이용 원칙",
+    "principles": {
+      "pii": "개인정보는 AI 에 입력하지 않는다. 일부를 가린 값도 입력하지 않는다.",
+      "internalInfo": "내부 정보는 회사가 지정한 AI 서비스에서만 쓴다.",
+      "noBypass": "보안 통제가 실행을 막으면 우회하지 않고 멈춘 뒤 확인을 받는다.",
+      "general": "프로젝트 설명과 데모는 일반화한 문장으로 쓰고, 경력의 회사명은 본인이 공개를 승인한 표기만 쓴다."
+    }
+  },
   "skills": {
-    "title": "Skills",
-    "subtitle": "기술별로 사용한 프로젝트를 확인하세요.",
-    "usedIn": "{count}개 프로젝트",
-    "empty": "등록된 기술이 없습니다."
+    "title": "Technical Skills",
+    "rulesCaption": "레벨 기준",
+    "levels": { "practical": "Practical", "hands-on": "Hands-on", "familiar": "Familiar", "learning": "Learning" },
+    "levelRules": {
+      "practical": "실무 도구에서 반복적으로 운영 사용(본인 제공)",
+      "hands-on": "공개 저장소에 구현과 테스트 근거가 있음",
+      "familiar": "사용, 설정, 리뷰 경험은 있으나 독립 구현 근거가 적음",
+      "learning": "학습 중이며 근거가 없음"
+    },
+    "scope": "실제 범위",
+    "evidence": "근거",
+    "limits": "한계"
   },
   "architecture": {
-    "title": "Architecture",
+    "title": "System Architecture",
     "subtitle": "이 포트폴리오는 서버 없이 브라우저 안에서 동작합니다.",
+    "viewLabel": "보기 선택",
+    "views": { "business": "Business View", "technical": "Technical View" },
+    "business": {
+      "request": { "name": "업무 요청", "desc": "반복 업무나 확인 요청이 들어온다" },
+      "collect": { "name": "데이터 수집", "desc": "필요한 자료를 정해진 형식으로 모은다" },
+      "process": { "name": "처리·AI 판단", "desc": "규칙으로 정리하고 AI 가 초안이나 후보를 낸다" },
+      "review": { "name": "사람 검토", "desc": "담당자가 결과를 확인하고 승인하거나 고친다" },
+      "deliver": { "name": "결과 전달", "desc": "확정된 결과를 화면, 파일, 알림으로 전달한다" },
+      "feedback": { "name": "피드백", "desc": "오류와 예외를 규칙과 테스트에 반영한다" }
+    },
     "layers": {
-      "ui": "React UI · 7개 메뉴 · 데모 라우트",
+      "ui": "React UI · {count}개 메뉴 · 데모 라우트",
       "registry": "Project Registry · manifest 자동 집계",
       "mockApi": "Mock API · 지연·오류 주입",
       "engine": "JobRunner · MockLLM",
@@ -1460,5 +1734,43 @@
     "notFoundTitle": "페이지를 찾을 수 없습니다",
     "notFoundBody": "주소를 확인하거나 홈으로 이동하세요.",
     "goHome": "홈으로"
+  },
+  "caseStudy": {
+    "viewLabel": "보기 선택",
+    "overview": "프로젝트 개요",
+    "case": "사례 연구",
+    "sections": {
+      "situation": "상황",
+      "task": "과제",
+      "decisions": "결정",
+      "actions": "행동",
+      "result": "결과",
+      "errors": "오류와 해결",
+      "learning": "배운 점",
+      "limits-next": "한계와 다음 단계"
+    },
+    "source": {
+      "original": "원본 업무",
+      "rebuild": "공개 재구현"
+    },
+    "who": {
+      "me": "나",
+      "ai": "AI",
+      "both": "함께"
+    },
+    "alternative": "대안",
+    "pros": "장점",
+    "cons": "단점",
+    "notProvided": "미제공",
+    "noMetric": "업무 성과 측정 안 함",
+    "baseline": "개선 전 업무 기준",
+    "errorParts": {
+      "problem": "문제",
+      "cause": "원인",
+      "fix": "해결",
+      "verification": "검증"
+    },
+    "limits": "한계",
+    "next": "다음 개선"
   }
 }

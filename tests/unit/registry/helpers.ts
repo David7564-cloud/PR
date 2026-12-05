@@ -41,3 +41,19 @@ export const STORY = {
 };
 /** 공개 대상(ready)이 갖춰야 할 개편 필드를 모두 채운 덮어쓰기 값. */
 export const COMPLETE = { focusAreas: ['automation'], status: STATUS, story: STORY, tests: { unit: 1, e2e: 1, updated: '2026-12-01' } };
+/** 최소 조건을 채운 사례(caseStudy). */
+export const CASE = {
+  situation: [{ text: L('Situation'), source: 'original' }],
+  task: [{ text: L('Task'), source: 'original' }],
+  decisions: [
+    { decision: L('Decision A'), why: L('Why A'), source: 'original', alternatives: [{ option: L('Option'), cons: L('Cons') }] },
+    { decision: L('Decision B'), why: L('Why B'), source: 'rebuild', alternatives: [] },
+  ],
+  actions: [
+    { who: 'me', text: L('Me'), source: 'original' },
+    { who: 'ai', text: L('AI'), source: 'original' },
+  ],
+  result: { metricIds: [], notes: [] },
+  errors: [{ problem: L('P'), cause: L('C'), fix: L('F'), verification: L('V'), source: 'rebuild' }],
+  learning: [{ text: L('Learning'), source: 'rebuild' }],
+};

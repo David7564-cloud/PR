@@ -1,39 +1,38 @@
 import { Link } from 'react-router-dom';
+import { OutcomeCards } from '@shared/components/OutcomeCards';
 import { RoiSimulator } from '@shared/components/RoiSimulator';
 import { ROI_PRESETS } from '@shared/engine/roi-presets';
 import { useI18n } from '@shared/i18n/I18nProvider';
-import { evidenceCounts } from '@shared/registry/status';
+import { useDocumentTitle } from '@shared/lib/document-title';
 import { registry } from '../registry';
-import { OutcomeCards } from '@shared/components/OutcomeCards';
+import { BeforeAfter, Benefits, EvidenceClasses, EvidenceTally, Limitations, Methodology, MetricsTable } from './impact/ImpactSections';
 import './pages.css';
 
 export function Impact() {
   const { t, loc } = useI18n();
+  useDocumentTitle(t('impact.title'));
   const entries = registry.entries;
   const withStatus = entries.filter((e) => e.status);
+  const simulationCount = Object.keys(ROI_PRESETS).length;
   return (
     <div className="container page">
       <header className="page-head">
         <h1>{t('impact.title')}</h1>
         <p className="muted">{t('impact.subtitle')}</p>
       </header>
-      <OutcomeCards />
       <section aria-labelledby="impact-summary">
         <h2 id="impact-summary">{t('impact.summaryTitle')}</h2>
+        <OutcomeCards showTitle={false} />
         <p className="panel">{t('impact.notMeasured')}</p>
-        <ul className="evidence-counts">
-          {evidenceCounts(entries).map((c) => (
-            <li key={c.type}>
-              {t(`status.evidence.${c.type}`)} <b>{c.count}</b>
-            </li>
-          ))}
-        </ul>
+        <EvidenceTally simulationCount={simulationCount} />
       </section>
+      <BeforeAfter />
+      <MetricsTable />
       <section aria-labelledby="impact-evidence" className="spaced">
-        <h2 id="impact-evidence">{t('impact.evidenceTitle')}</h2>
+        <h3 id="impact-evidence">{t('impact.statusTitle')}</h3>
         <div className="matrix-wrap">
           <table className="matrix">
-            <caption className="sr-only">{t('impact.tableCaption')}</caption>
+            <caption>{t('impact.tableCaption')}</caption>
             <thead>
               <tr>
                 <th scope="col">{t('aiTech.quality.colProject')}</th>
@@ -56,11 +55,17 @@ export function Impact() {
             </tbody>
           </table>
         </div>
-        <p><Link to="/ai-technology/quality">{t('impact.qualityLink')} →</Link></p>
+        <p>
+          <Link to="/ai-technology/quality">{t('impact.qualityLink')} →</Link>
+        </p>
       </section>
+      <EvidenceClasses simulationCount={simulationCount} />
       <div className="spaced">
         <RoiSimulator presets={entries.filter((e) => e.type === 'live-demo' && ROI_PRESETS[e.id]).map((e) => ({ id: e.id, label: loc(e.title) }))} />
       </div>
+      <Methodology />
+      <Benefits />
+      <Limitations />
     </div>
   );
 }

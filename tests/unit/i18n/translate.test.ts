@@ -59,4 +59,8 @@ describe('i18n', () => {
       expect(translate(lang, 'nav.switchLangLabel')).toContain(translate(lang, 'nav.switchLang'));
     }
   });
+  it('본인 제공 근거는 다른 화면과 같은 용어를 쓴다', () => {
+    expect(translate('ko', 'status.evidence.self-reported')).toBe('본인 제공');
+    expect(translate('en', 'status.evidence.self-reported')).toBe('Self-reported');
+  });
 });

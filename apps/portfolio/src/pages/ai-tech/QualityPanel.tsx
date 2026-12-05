@@ -4,6 +4,7 @@ import { registry } from '../../registry';
 import '../pages.css';
 
 const CHECKS = ['typecheck', 'unit', 'e2e', 'security', 'standalone'] as const;
+const METHODS = ['tdd', 'e2e', 'precommit', 'standalone', 'review'] as const;
 
 export function QualityPanel() {
   const { t, loc } = useI18n();
@@ -12,9 +13,16 @@ export function QualityPanel() {
     <section aria-labelledby="ai-panel-h">
       <h2 id="ai-panel-h">{t('aiTech.quality.title')}</h2>
       <p className="muted">{t('aiTech.quality.intro')}</p>
+      <h3>{t('aiTech.quality.checksTitle')}</h3>
       <ul>
         {CHECKS.map((c) => (
           <li key={c}>{t(`aiTech.quality.checks.${c}`)}</li>
+        ))}
+      </ul>
+      <h3 id="qa-methods">{t('aiTech.quality.methodsTitle')}</h3>
+      <ul aria-labelledby="qa-methods">
+        {METHODS.map((m) => (
+          <li key={m}>{t(`aiTech.quality.methods.${m}`)}</li>
         ))}
       </ul>
       <div className="matrix-wrap">
@@ -43,6 +51,7 @@ export function QualityPanel() {
         </table>
       </div>
       <p className="muted">{t('aiTech.quality.note')}</p>
+      <p>{t('aiTech.quality.notOutcome')}</p>
     </section>
   );
 }

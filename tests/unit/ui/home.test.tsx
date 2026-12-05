@@ -47,6 +47,6 @@ describe('Home', () => {
   it('숫자 타일·ROI 계산기가 없다', () => {
     show();
     expect(screen.queryByTestId('stat-automations')).toBeNull();
-    expect(screen.queryByTestId('roi-monthlyHours')).toBeNull();
+    expect(screen.queryByTestId('roi-base-savedHours')).toBeNull();
   });
 });

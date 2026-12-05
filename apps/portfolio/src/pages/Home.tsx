@@ -3,6 +3,7 @@ import { CompetencyCard } from '@shared/components/CompetencyCard';
 import { ProjectCard } from '@shared/components/ProjectCard';
 import { careerSpan, formatYm } from '@shared/content/period';
 import { useI18n } from '@shared/i18n/I18nProvider';
+import { useDocumentTitle } from '@shared/lib/document-title';
 import type { RegistryEntry } from '@shared/registry/aggregate';
 import { profile } from '../profile';
 import { registry } from '../registry';
@@ -12,6 +13,7 @@ import './pages.css';
 
 export function Home() {
   const { t, loc } = useI18n();
+  useDocumentTitle();
   const span = careerSpan(profile.careers.map((c) => c.start), profile.updated);
   const featured = profile.featured
     .map((id) => registry.entries.find((e) => e.id === id))

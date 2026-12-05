@@ -59,6 +59,52 @@ const storySchema = z
   .strict();
 export type ProjectStory = z.infer<typeof storySchema>;
 
+const SOURCES = ['original', 'rebuild'] as const;
+const source = z.enum(SOURCES);
+const caseItem = z.object({ text: localized, source }).strict();
+const HAS_DIGIT = /\d/;
+
+const caseStudySchema = z
+  .object({
+    situation: z.array(caseItem).min(1),
+    task: z.array(caseItem).min(1),
+    decisions: z
+      .array(
+        z
+          .object({
+            decision: localized,
+            why: localized,
+            source,
+            alternatives: z
+              .array(
+                z
+                  .object({ option: localized, pros: localized.optional(), cons: localized.optional() })
+                  .strict()
+                  .refine((a) => a.pros !== undefined || a.cons !== undefined, '대안에는 장점이나 단점 중 하나가 필요합니다'),
+              )
+              .default([]),
+          })
+          .strict(),
+      )
+      .min(1)
+      .refine((ds) => ds.some((d) => d.alternatives.length > 0), '대안이 있는 결정이 1개 이상 필요합니다'),
+    actions: z.array(z.object({ who: z.enum(['me', 'ai', 'both']), text: localized, source }).strict()).min(1),
+    result: z
+      .object({ metricIds: z.array(z.string().min(1)), notes: z.array(caseItem).default([]) })
+      .strict()
+      .refine(
+        (r) => r.metricIds.length > 0 || !r.notes.some((n) => HAS_DIGIT.test(n.text.ko) || HAS_DIGIT.test(n.text.en)),
+        '숫자가 있는 결과 문장은 metricIds 가 필요합니다',
+      ),
+    errors: z
+      .array(z.object({ problem: localized, cause: localized, fix: localized, verification: localized, source }).strict())
+      .min(1),
+    learning: z.array(caseItem).min(1),
+  })
+  .strict();
+export type CaseStudy = z.infer<typeof caseStudySchema>;
+export type CaseSource = (typeof SOURCES)[number];
+
 const contributionSchema = z
   .object({
     problem: z.array(localized).default([]),
@@ -111,6 +157,7 @@ export const manifestSchema = z
     focusAreas: z.array(z.enum(FOCUS_AREAS)).min(1).optional(),
     status: statusSchema.optional(),
     story: storySchema.optional(),
+    caseStudy: caseStudySchema.optional(),
     workflow: z
       .object({ input: localized, processing: localized, agent: localized, validation: localized, output: localized, feedback: localized })
       .strict(),

@@ -3,16 +3,8 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useI18n } from '@shared/i18n/I18nProvider';
 import { useTheme } from '../theme';
 import { PortfolioPdfLink } from '@shared/components/PortfolioPdfLink';
+import { NAV } from './nav';
 import './layout.css';
-
-const NAV = [
-  ['/', 'nav.home'],
-  ['/career', 'nav.career'],
-  ['/projects', 'nav.projects'],
-  ['/impact', 'nav.impact'],
-  ['/ai-technology', 'nav.aiTech'],
-  ['/about', 'nav.about'],
-] as const;
 
 export function Layout() {
   const { t, lang, setLang } = useI18n();

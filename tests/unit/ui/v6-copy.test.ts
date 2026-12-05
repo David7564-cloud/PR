@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { projectCopy } from '@shared/content/project-copy';
-import { outcomes } from '@shared/content/outcomes';
+import { outcomes } from '@shared/content/impact';
 describe('V6 content',()=>{
  it('eight projects have bilingual summary, problem and role',()=>{
   expect(Object.keys(projectCopy)).toHaveLength(8);

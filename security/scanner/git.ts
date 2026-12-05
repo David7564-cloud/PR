@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import type { Denylist } from './denylist';
 import type { Rule, RuleCategory } from './rules';
 import { scanText, type Finding } from './scan';
+import { applyExemptions, type Exemption, type ExemptionLookup } from './exemptions';
 
 /**
  * 이력(diff·태그 메시지)에는 금칙어와 시크릿·연락처 규칙만 적용한다.
@@ -31,7 +32,24 @@ export interface GitCheckResult {
   warnings: string[];
 }
 
-export function checkGit(cwd: string, denylist: Denylist, rules: Rule[]): GitCheckResult {
+/**
+ * Applies the location-scoped exemptions to each file section of a `git log -p` patch,
+ * keyed by the post-image path of its `diff --git` header. Lines keep their count.
+ */
+export function redactPatchByFile(patch: string, exemptions: ExemptionLookup): string {
+  let phrases: Exemption[] = [];
+  return patch
+    .split('\n')
+    .map((line) => {
+      if (line.startsWith('commit ')) phrases = [];
+      const header = /^diff --git a\/.* b\/(.*)$/.exec(line);
+      if (header) phrases = exemptions(header[1]);
+      return phrases.length ? applyExemptions(line, phrases) : line;
+    })
+    .join('\n');
+}
+
+export function checkGit(cwd: string, denylist: Denylist, rules: Rule[], exemptions?: ExemptionLookup): GitCheckResult {
   const warnings: string[] = [];
   const findings: Finding[] = [];
   if (!existsSync(join(cwd, '.git'))) {
@@ -49,7 +67,12 @@ export function checkGit(cwd: string, denylist: Denylist, rules: Rule[]): GitChe
   // --diff-merges=first-parent: 머지 커밋에서만 생긴 변경(충돌 해결 등)도 diff 로 출력한다
   const patch = git(cwd, ['log', '--all', '-p', '--no-color', '--no-ext-diff', '--diff-merges=first-parent', '--format=commit %H']);
   if (patch === null) unreadable = true;
-  else findings.push(...scanText(patch, '<git-history>', denylist, historyRules));
+  else if (!exemptions) findings.push(...scanText(patch, '<git-history>', denylist, historyRules));
+  else {
+    // Same split as the file scan: other rules on the original diff, the denylist on the redacted diff.
+    findings.push(...scanText(patch, '<git-history>', { ...denylist, terms: [], exact: [] }, historyRules));
+    findings.push(...scanText(redactPatchByFile(patch, exemptions), '<git-history>', { ...denylist, colors: [] }, []));
+  }
 
   const tags = git(cwd, ['for-each-ref', 'refs/tags', '--format=%(contents)']);
   if (tags === null) unreadable = true;

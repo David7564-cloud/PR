@@ -53,8 +53,8 @@
       "id": "ai-draft",
       "kind": "simulated",
       "label": {
-        "ko": "AI 소개 메일 초안(한·영·일·중) 시뮬레이션",
-        "en": "AI intro mail drafts (Korean, English, Japanese, Chinese) simulation"
+        "ko": "AI 소개 메일 초안(한·영·일·중)",
+        "en": "AI intro mail drafts (Korean, English, Japanese, Chinese)"
       }
     },
     {
@@ -77,8 +77,8 @@
       "id": "delivery-status",
       "kind": "simulated",
       "label": {
-        "ko": "발송·반송·회신 상태 시뮬레이션",
-        "en": "Sent, bounced and replied status simulation"
+        "ko": "발송·반송·회신 상태",
+        "en": "Sent, bounced and replied status"
       }
     },
     {
@@ -232,6 +232,207 @@
       }
     },
     "future": []
+  },
+  "caseStudy": {
+    "situation": [
+      {
+        "text": {
+          "ko": "디지털 콘텐츠 유통 플랫폼의 파트너 후보 발굴과 연락·추적을 스프레드시트와 수동 메일로 처리했습니다. 이미 거래 중인 파트너에게 다시 연락하거나 반송된 주소를 계속 쓰는 일이 생겼습니다.",
+          "en": "Finding, contacting and tracking partner candidates for a digital content distribution platform was done with spreadsheets and manual mail. Existing partners were contacted again, and bounced addresses kept being used."
+        },
+        "source": "original"
+      }
+    ],
+    "task": [
+      {
+        "text": {
+          "ko": "기존 파트너를 다시 연락하지 않고 반송 주소를 정리하면서, 소개 메일을 안전하게 자동으로 보내야 했습니다.",
+          "en": "Send intro mail automatically and safely, without recontacting existing partners and while cleaning up bounced addresses."
+        },
+        "source": "original"
+      }
+    ],
+    "decisions": [
+      {
+        "decision": {
+          "ko": "기존 파트너 제외는 정확 일치만 쓰지 않고, 표기 차이를 흡수하는 이름 키와 사람 확인 구간을 함께 쓴다",
+          "en": "Exclude existing partners with a name key that absorbs spelling differences plus a human review band, not exact matches alone"
+        },
+        "why": {
+          "ko": "정확 일치만으로는 표기가 다른 기존 파트너를 걸러 내지 못해서",
+          "en": "Exact matching alone misses existing partners written differently"
+        },
+        "source": "original",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "정확 일치만 사용",
+              "en": "Exact matches only"
+            },
+            "cons": {
+              "ko": "표기가 다른 기존 파트너를 걸러 내지 못함",
+              "en": "Existing partners written differently are not filtered out"
+            }
+          }
+        ]
+      },
+      {
+        "decision": {
+          "ko": "반송은 일시·영구로 나눠 재시도 정책을 다르게 적용한다",
+          "en": "Split soft and hard bounces and apply a different retry policy to each"
+        },
+        "why": {
+          "ko": "반송 주소를 제때 정리해야 같은 실패가 반복되지 않아서",
+          "en": "Bounced addresses must be cleaned up in time, or the same failure repeats"
+        },
+        "source": "original",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "모든 반송을 같은 횟수로 재시도한다",
+              "en": "Retry every bounce the same number of times"
+            },
+            "cons": {
+              "ko": "영구 반송 주소에 계속 보내 같은 실패가 반복된다",
+              "en": "Mail keeps going to hard-bounced addresses and the same failure repeats"
+            }
+          }
+        ]
+      },
+      {
+        "decision": {
+          "ko": "자동 발송은 dry-run 을 기본값으로 두고 일일 한도와 실행 이력을 함께 둔다",
+          "en": "Make dry-run the default for automated sending, with a daily cap and a run history"
+        },
+        "why": {
+          "ko": "이 안전장치가 있어야 운영자가 안심하고 자동 발송을 켤 수 있어서",
+          "en": "Operators can switch automated sending on with confidence only when these safeguards exist"
+        },
+        "source": "original",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "처음부터 실제로 발송한다",
+              "en": "Send for real from the start"
+            },
+            "cons": {
+              "ko": "설정 실수가 곧바로 실제 메일로 나간다",
+              "en": "A configuration mistake goes straight out as real mail"
+            }
+          }
+        ]
+      },
+      {
+        "decision": {
+          "ko": "재구현에서는 사람이 고친 초안과 언어가 바뀐 초안을 전용 오류 코드로 막는다",
+          "en": "In the rebuild, block human-edited and language-changed drafts with dedicated error codes"
+        },
+        "why": {
+          "ko": "화면의 실패 문구와 다음 할 일 안내가 오류 코드 단위로 정해져 있어서",
+          "en": "Failure messages and next-step hints on screen are defined per error code"
+        },
+        "source": "rebuild",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "상태 오류 하나에 이유 키를 붙인다(리뷰 제안)",
+              "en": "One state error with a reason key (review suggestion)"
+            },
+            "cons": {
+              "ko": "화면 문구가 오류 코드 단위로 정해져 있어 이유에 맞는 안내를 보여 줄 수 없다",
+              "en": "Screen messages are defined per error code, so no reason-specific guidance can be shown"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "who": "me",
+        "text": {
+          "ko": "문제 정의, 요구사항, 검토, 승인, 운영 판단을 맡았습니다.",
+          "en": "I owned problem definition, requirements, review, approval and operating decisions."
+        },
+        "source": "original"
+      },
+      {
+        "who": "ai",
+        "text": {
+          "ko": "AI 코딩 에이전트가 코드와 테스트 초안을 썼습니다. 개발 인력 없이 AI 에이전트와 함께 만들었습니다.",
+          "en": "An AI coding agent drafted the code and tests. It was built with an AI agent, without a development team."
+        },
+        "source": "original"
+      }
+    ],
+    "result": {
+      "metricIds": [
+        "M05"
+      ],
+      "notes": []
+    },
+    "errors": [
+      {
+        "problem": {
+          "ko": "AI 초안을 다시 만들면 사람이 고친 초안이 말없이 덮어써졌고, 메일 언어를 바꾼 뒤에도 이전 언어 초안을 승인할 수 있었습니다.",
+          "en": "Regenerating an AI draft silently overwrote a human-edited one, and a draft in the old language could still be approved after the mail language changed."
+        },
+        "cause": {
+          "ko": "초안 생성과 승인이 초안의 수정 여부와 언어 변경을 확인하지 않았습니다.",
+          "en": "Draft generation and approval did not check whether the draft was edited or its language had changed."
+        },
+        "fix": {
+          "ko": "고친 초안은 덮어쓰기를 확인해야 다시 만들고, 언어가 바뀐 초안은 승인 전에 다시 만들게 했습니다.",
+          "en": "Edited drafts are regenerated only after an overwrite confirmation, and language-changed drafts must be regenerated before approval."
+        },
+        "verification": {
+          "ko": "초안 핸들러 테스트를 추가해 확인했습니다.",
+          "en": "Added draft handler tests."
+        },
+        "source": "rebuild"
+      },
+      {
+        "problem": {
+          "ko": "한글이나 가나로 된 이름은 이름 키가 비어 기존 파트너와 매칭되지 않고, 두 번째부터 중복으로 버려졌습니다.",
+          "en": "Names in Hangul or Kana produced an empty name key, so they never matched existing partners and were dropped as duplicates from the second one on."
+        },
+        "cause": {
+          "ko": "이름 키가 영문 소문자와 숫자만 남겼습니다.",
+          "en": "The name key kept only Latin lowercase letters and digits."
+        },
+        "fix": {
+          "ko": "어느 문자 체계든 글자와 숫자를 남기게 했고, 글자·숫자가 없는 빈 키끼리는 중복으로 보지 않게 했습니다.",
+          "en": "The key now keeps letters and digits of any script, and empty keys (no letters or digits) are never treated as duplicates of each other."
+        },
+        "verification": {
+          "ko": "매칭 테스트와 수집 테스트를 추가해 확인했습니다.",
+          "en": "Added matching and collection tests."
+        },
+        "source": "rebuild"
+      }
+    ],
+    "learning": [
+      {
+        "text": {
+          "ko": "정확 일치만으로는 표기가 다른 같은 대상을 찾지 못합니다.",
+          "en": "Exact matching alone cannot find the same target written differently."
+        },
+        "source": "original"
+      },
+      {
+        "text": {
+          "ko": "사람이 고친 결과는 AI 가 다시 만들 때 명시적인 확인 없이 덮어쓰면 안 됩니다.",
+          "en": "Human edits must never be overwritten by AI regeneration without explicit confirmation."
+        },
+        "source": "rebuild"
+      },
+      {
+        "text": {
+          "ko": "이름 정규화 규칙은 여러 문자 체계의 입력으로 먼저 검증해야 합니다.",
+          "en": "Name normalization rules must be tested with inputs in several scripts first."
+        },
+        "source": "rebuild"
+      }
+    ]
   },
   "workflow": {
     "input": {

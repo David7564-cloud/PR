@@ -16,16 +16,19 @@
   },
   "aiTech": {
     "title": "AI & Technology",
+    "assistNotice": "Code in this repository was written with an AI coding agent. Levels reflect requirements definition, verification and operating judgment.",
     "subtitle": "How I use AI, the tech I work with, the system structure, and quality and security checks, each tied to project evidence.",
     "tabsLabel": "AI & Technology sections",
     "tabs": {
       "automation": "AI Automation",
-      "skills": "Skills",
-      "architecture": "Architecture",
-      "quality": "Quality & Security"
+      "agent-workflow": "Agent Workflow",
+      "skills": "Technical Skills",
+      "architecture": "System Architecture",
+      "quality": "Quality Assurance",
+      "governance": "Security & Governance"
     },
     "quality": {
-      "title": "Quality & Security",
+      "title": "Quality Assurance",
       "intro": "Published projects must pass the checks below. A check that was not run is never shown as passed.",
       "checks": {
         "typecheck": "Type check (TypeScript)",
@@ -39,17 +42,90 @@
       "colUnit": "Unit",
       "colE2e": "E2E",
       "colUpdated": "Recorded",
-      "note": "Test counts are values recorded in each manifest, not business results."
+      "note": "Test counts are values recorded in each manifest, not business results.",
+      "checksTitle": "Checks before release",
+      "methodsTitle": "How it is verified",
+      "methods": {
+        "tdd": "Write tests first, see them fail, then implement (TDD)",
+        "e2e": "Run E2E at desktop (1440) and mobile (375) sizes",
+        "precommit": "All tests and security checks must pass before each commit",
+        "standalone": "Reinstall and rerun in an isolated copy so nothing depends on this machine's setup",
+        "review": "Before release, a separate review diffs design tokens and demo code for changes"
+      },
+      "notOutcome": "Test counts are not business outcomes. They record that the public demos work as intended."
     }
   },
   "impact": {
     "title": "Business Impact",
     "subtitle": "Workplace outcomes, demo verification and illustrative estimates are presented separately.",
-    "summaryTitle": "Evidence summary",
+    "summaryTitle": "Summary",
     "notMeasured": "Business results of the public rebuilds have not been measured. The figures above are self-reported workplace outcomes.",
-    "evidenceTitle": "Evidence classification",
-    "tableCaption": "Implementation and outcome evidence by project",
-    "qualityLink": "View technical verification and test records"
+    "tableCaption": "Project implementation, usage and evidence status",
+    "qualityLink": "View technical verification and test records",
+    "sections": {
+      "beforeAfter": "Before and after",
+      "metrics": "Metrics by project",
+      "evidence": "Evidence classification",
+      "methodology": "Measurement methodology",
+      "benefits": "Operational benefits",
+      "limitations": "Limitations"
+    },
+    "statusTitle": "Project status",
+    "metricsCaption": "All metrics by project",
+    "cols": {
+      "id": "ID",
+      "project": "Project",
+      "name": "Metric",
+      "value": "Value",
+      "unit": "Unit",
+      "evidence": "Evidence",
+      "period": "Period",
+      "method": "Method",
+      "sample": "Sample",
+      "assumptions": "Assumptions",
+      "source": "Source",
+      "verified": "Verified"
+    },
+    "units": {
+      "minPerDay": "min/day",
+      "percent": "%",
+      "count": "items",
+      "people": "people"
+    },
+    "evidenceTypes": {
+      "MEASURED": "Measured (self-reported)",
+      "BENCHMARK": "Benchmark",
+      "SIMULATION": "Simulation (assumed)",
+      "TARGET": "Target",
+      "NOT_MEASURED": "Not measured"
+    },
+    "evidenceDesc": {
+      "MEASURED": "Values measured or recorded at work by me. Original records are not public and not independently verified.",
+      "BENCHMARK": "Reference values from external sources. None at present.",
+      "SIMULATION": "Values calculated from illustrative assumptions, such as ROI calculator presets.",
+      "TARGET": "Goals to reach. None at present.",
+      "NOT_MEASURED": "Values that were not measured. Left empty."
+    },
+    "rules": {
+      "r1": "An empty value is classified as not measured.",
+      "r2": "Measured values need a method. Without one they are labeled 'Self-reported · method not provided'.",
+      "r3": "Test counts are not counted as work outcomes.",
+      "r4": "Only metrics with the same unit and both before and after values are added up."
+    },
+    "notProvided": "Not provided",
+    "methodMissing": "Self-reported · method not provided",
+    "afterMissing": "After value not provided",
+    "allProjects": "Several projects",
+    "before": "Before",
+    "after": "After",
+    "methodUnknown": "Not provided (original records are private)",
+    "methodPrinciple": "Work outcomes (self-reported) are kept separate from public-demo results (tests, simulations).",
+    "limits": {
+      "l1": "Work outcome figures are self-reported and not independently verified.",
+      "l2": "Test counts and pass rates show demo quality, not work outcomes.",
+      "l3": "Business effects of the public demos were not measured.",
+      "l4": "ROI results are estimates based on the assumptions entered."
+    }
   },
   "common": {
     "breadcrumb": "Breadcrumb",
@@ -60,7 +136,7 @@
     "simulated": "Simulated",
     "comingSoon": "Coming soon",
     "back": "Back",
-    "disclaimer": "All demo data is synthetically generated and unrelated to any real company information or results.",
+    "disclaimer": "All demo data is synthetic. Career history and work outcome figures are self-reported.",
     "skipToContent": "Skip to content",
     "copyright": "© David · AI Portfolio",
     "aiSimulated": "AI simulation",
@@ -100,6 +176,7 @@
   },
   "projects": {
     "title": "Projects",
+    "listHeading": "Project list",
     "subtitle": "Browse runnable demos and work-improvement case studies in one place by type, focus area or technology.",
     "searchPlaceholder": "Search projects or tech",
     "searchLabel": "Search",
@@ -110,7 +187,7 @@
     "focusLabel": "Focus area filter",
     "typeGroup": "Project type selection",
     "allTypes": "All projects",
-    "caseTypes": "Case Studies"
+    "caseTypes": "STAR cases"
   },
   "focus": {
     "business": "Business",
@@ -163,7 +240,9 @@
     "problem": "Problem addressed",
     "features": "Key features",
     "role": "My role",
-    "screenAlt": "{title} demo screen"
+    "screenAlt": "{title} demo screen",
+    "starCase": "STAR case",
+    "viewCase": "View case"
   },
   "categories": {
     "ai-workflow": "AI Workflow Automation",
@@ -177,7 +256,7 @@
   },
   "type": {
     "live-demo": "Live Demo",
-    "case-study": "Case Study"
+    "case-study": "Design case"
   },
   "detail": {
     "sections": {
@@ -229,7 +308,6 @@
     "testsSummary": "{unit} unit tests · {e2e} E2E · updated {updated}",
     "noDemo": "This project is presented as a case study only.",
     "openDemo": "Open demo",
-    "empty": "In progress.",
     "architectureHint": "This diagram describes the portfolio demo system.",
     "noAi": "No runtime AI feature · AI was used during design and development."
   },
@@ -279,37 +357,85 @@
   },
   "roi": {
     "title": "ROI Simulator",
-    "subtitle": "Change the inputs to estimate the effect of automation.",
-    "disclaimer": "Hypothetical simulation. These are not real results.",
+    "subtitle": "Estimate the effect and cost of automating one task under your own assumptions.",
+    "groups": {
+      "task": "Task assumptions",
+      "cost": "Cost assumptions"
+    },
     "inputs": {
+      "headcount": "Users (people)",
+      "runsPerPersonMonth": "Runs per person per month",
       "beforeMinutes": "Time before automation (min/task)",
       "afterMinutes": "Time after automation (min/task)",
-      "dailyCount": "Tasks per day",
-      "workDays": "Work days per month",
+      "adoptionRate": "Adoption rate (%)",
       "hourlyCost": "Hourly labor cost (KRW)",
-      "successRate": "Automation success rate (%)"
+      "buildCost": "Initial build cost (KRW)",
+      "apiMonthly": "Monthly API cost (KRW)",
+      "infraMonthly": "Monthly infrastructure cost (KRW)",
+      "maintenanceMonthly": "Monthly maintenance cost (KRW)"
     },
     "outputs": {
-      "savingRate": "Time saved rate",
-      "monthlyHours": "Hours saved per month",
-      "yearlyHours": "Hours saved per year",
-      "monthlyCost": "Monthly cost saved",
-      "yearlyCost": "Yearly cost saved",
-      "monthlyAutomated": "Tasks automated per month"
+      "savedHours": "Hours saved per month",
+      "laborValue": "Monthly labor value",
+      "monthlyOpex": "Monthly operating cost",
+      "monthlyNet": "Monthly net effect",
+      "year1Net": "First-year net effect",
+      "year1Roi": "First-year ROI",
+      "paybackMonths": "Payback period"
     },
-    "slower": "Time after automation is longer, so the savings are negative.",
+    "scenarios": {
+      "conservative": "Conservative",
+      "base": "Base",
+      "optimistic": "Optimistic"
+    },
+    "scenarioNote": "Conservative: adoption ×{ca}, maintenance ×{cm} · Optimistic: adoption ×{oa} (max 100%) · Base: your inputs",
+    "resultsCaption": "Results by scenario",
+    "colItem": "Item",
+    "errors": {
+      "required": "Enter a number.",
+      "negative": "Enter 0 or more.",
+      "integer": "Enter a whole number of 1 or more.",
+      "range": "Enter a value between 0 and 100."
+    },
+    "invalid": "Check your inputs. Results are not calculated while a field is invalid.",
+    "reason": {
+      "noCost": "Not calculable (enter costs)",
+      "noPayback": "No payback",
+      "noBuildCost": "No initial cost"
+    },
+    "slower": "The automated time is longer, so time increases. Saved hours are shown as negative.",
+    "loss": "First-year ROI is negative. Under these assumptions this is a loss.",
+    "laborNote": "Labor value converts saved hours into labor cost. It is not an actual cost saving.",
+    "doubleCount": "When adding up several tasks, check separately that the same hours are not counted twice.",
+    "disclaimer": "This is an estimate based on your assumptions. It does not guarantee actual cost savings or results. Labor value is not money actually saved.",
     "hours": "{value} h",
     "won": "KRW {value}",
-    "count": "{value} tasks",
-    "invalid": "Enter values of 0 or more. Success rate is 0–100 and work days at most 31.",
+    "months": "{value} months",
     "presetLabel": "Preset",
     "presetDefault": "Default assumptions",
     "presetCustom": "Custom values",
-    "presetNote": "Presets are illustrative assumptions per demo, not real work figures."
+    "presetNote": "Presets are illustrative per-demo assumptions (SIMULATION), not workplace figures. Costs are left at 0.",
+    "copy": "Copy results",
+    "copied": "Results copied.",
+    "copyFallback": "Results to copy",
+    "csv": "Download CSV"
   },
   "automation": {
     "title": "AI Automation",
-    "subtitle": "Shows where each capability is actually implemented. Unimplemented cells stay empty.",
+    "subtitle": "See how each project uses AI and which capabilities it implements.",
+    "matrixTitle": "Capability matrix",
+    "usage": {
+      "title": "Three kinds of AI use",
+      "note": "These are kept apart. AI-assisted development covers all code in this repository. Original-service AI is what AI did inside the real work tools (self-reported). Mock AI is what the public demos imitate without external calls.",
+      "caption": "Three kinds of AI use",
+      "colProject": "Project",
+      "colAssisted": "AI-assisted development",
+      "colOriginal": "AI in the original service",
+      "colMock": "Mock AI in the public demo",
+      "yes": "Used",
+      "none": "None",
+      "mock": { "mock-llm": "Mock LLM", "rule-based": "Rule-based" }
+    },
     "matrixCaption": "Capability × project matrix",
     "capability": "Capability",
     "evidence": "Implemented · {project} · {capability}: see evidence",
@@ -330,17 +456,165 @@
     },
     "impactLink": "View workplace outcomes"
   },
+  "agentWorkflow": {
+    "title": "Agent Workflow",
+    "intro": "How work is split between a person and an AI agent when building work tools. People decide and approve; AI drafts and repeats.",
+    "stepsTitle": "Workflow steps",
+    "human": "Human",
+    "ai": "AI",
+    "steps": {
+      "define": {
+        "name": "Define the problem",
+        "human": "Pick the repetitive work to cut and write success criteria",
+        "ai": "Ask questions to find missing conditions"
+      },
+      "brainstorm": {
+        "name": "Brainstorm",
+        "human": "Choose one approach",
+        "ai": "Offer two or three approaches with trade-offs"
+      },
+      "spec": {
+        "name": "Spec",
+        "human": "Read, approve or revise the spec",
+        "ai": "Write decisions into a spec document"
+      },
+      "plan": {
+        "name": "Implementation plan",
+        "human": "Check scope and order",
+        "ai": "Split tasks by file and test"
+      },
+      "testFirst": {
+        "name": "Tests first",
+        "human": "Check expected behavior matches requirements",
+        "ai": "Write failing tests first"
+      },
+      "build": {
+        "name": "Build",
+        "human": "Make blocking decisions",
+        "ai": "Write code that passes the tests"
+      },
+      "review": {
+        "name": "Review agent",
+        "human": "Choose which findings to apply",
+        "ai": "A separate agent reviews the code"
+      },
+      "security": {
+        "name": "Security checks",
+        "human": "Judge flagged items and approve exemptions",
+        "ai": "Scan for denylisted terms, secrets, external URLs and git history"
+      },
+      "approval": {
+        "name": "User approval",
+        "human": "Review the screens and decide on release",
+        "ai": "Does no release work before approval"
+      },
+      "export": {
+        "name": "Public export",
+        "human": "Approve the push separately",
+        "ai": "Build a single commit with allowed paths only"
+      }
+    },
+    "casesTitle": "Failures and fixes",
+    "casesNote": "Real problems met while publishing this repository (public rebuild).",
+    "parts": {
+      "problem": "Problem",
+      "cause": "Cause",
+      "fix": "Fix",
+      "verification": "Verification"
+    },
+    "cases": {
+      "labelScan": {
+        "title": "Approved career labels tripped the denylist scan",
+        "problem": "Career labels approved for publication tripped the denylist scanner and failed the security check.",
+        "cause": "The scanner applied one rule to the whole repository.",
+        "fix": "Added a location-scoped exemption that allows the approved labels only in set files and positions. Any other use still fails.",
+        "verification": "A test that fails when the same word appears outside the allowed location, and a passing security check."
+      },
+      "historyScan": {
+        "title": "The same exemption was missing from the git history scan",
+        "problem": "The source scan passed but the git history scan failed on the same labels.",
+        "cause": "The exemption was wired into the source scan only.",
+        "fix": "The history scan now uses the same location-scoped exemption.",
+        "verification": "History scan unit tests and a full passing security check."
+      },
+      "exportList": {
+        "title": "The deploy workflow was left out of the public export",
+        "problem": "A fresh export had no deploy workflow or migration script.",
+        "cause": "Those files were not on the export allow list.",
+        "fix": "Added three files (two deploy workflows and the migration script) to the allow list.",
+        "verification": "Added the three files to the export file list test to confirm they ship."
+      }
+    }
+  },
+  "governance": {
+    "title": "Security & Governance",
+    "intro": "Safeguards that keep company information out of the public repository, and the steps before release.",
+    "safeguardsTitle": "Release safeguards",
+    "safeguards": {
+      "synthetic": "All demo data is synthetic, made by seeded generators. Real data is never opened or transformed.",
+      "network": "CSP blocks external network requests, and E2E tests confirm zero external requests.",
+      "mockAi": "AI features run on Mock AI only. No external AI service is called.",
+      "scanner": "A denylist scanner checks source, build output and git history. The denylist lives outside the repository.",
+      "exemption": "Only career labels approved for release are allowed, and only in set locations.",
+      "gates": "Each project passes a 10-step release gate. Any open step other than release approval drops it from the production build, and without release approval the final public export is blocked.",
+      "squash": "The public repository receives a single commit with allowed paths, not the working history.",
+      "approval": "Pushes and deploys happen only after separate user approval."
+    },
+    "gatesTitle": "Release gate status",
+    "gatesCaption": "Release gate status ({total} projects listed)",
+    "colGate": "Gate",
+    "colPassed": "Passed",
+    "passed": "{passed} / {total}",
+    "gates": {
+      "registered": "Registered",
+      "permission": "Release permission",
+      "securityScan": "Security scan",
+      "generalized": "Generalized",
+      "reimplemented": "Independent rebuild",
+      "syntheticData": "Synthetic data",
+      "demo": "Demo built",
+      "listed": "Listed",
+      "tested": "Tested",
+      "publishApproved": "Release approved"
+    },
+    "gatesNote": "Only the user can set release permission and release approval. The public build includes only items that pass every gate.",
+    "principlesTitle": "AI use principles",
+    "principles": {
+      "pii": "Never enter personal information into AI, including partly masked values.",
+      "internalInfo": "Use internal information only in AI services the company has designated.",
+      "noBypass": "When a security control blocks something, stop and ask instead of working around it.",
+      "general": "Project descriptions and demos use generalized wording, and company names in the career history appear only in the form I have approved for release."
+    }
+  },
   "skills": {
-    "title": "Skills",
-    "subtitle": "See which projects use each technology.",
-    "usedIn": "{count} projects",
-    "empty": "No technologies registered yet."
+    "title": "Technical Skills",
+    "rulesCaption": "Level criteria",
+    "levels": { "practical": "Practical", "hands-on": "Hands-on", "familiar": "Familiar", "learning": "Learning" },
+    "levelRules": {
+      "practical": "Used repeatedly in real work tools (self-reported)",
+      "hands-on": "Implementation and tests in the public repository",
+      "familiar": "Used, configured or reviewed, with little independent build evidence",
+      "learning": "Learning, no evidence yet"
+    },
+    "scope": "Actual scope",
+    "evidence": "Evidence",
+    "limits": "Limits"
   },
   "architecture": {
-    "title": "Architecture",
+    "title": "System Architecture",
     "subtitle": "This portfolio runs entirely in the browser with no server.",
+    "viewLabel": "Choose a view",
+    "views": { "business": "Business View", "technical": "Technical View" },
+    "business": {
+      "request": { "name": "Work request", "desc": "A repetitive task or check comes in" },
+      "collect": { "name": "Data collection", "desc": "Gather the needed data in a set format" },
+      "process": { "name": "Processing and AI judgment", "desc": "Rules tidy the data; AI drafts or proposes candidates" },
+      "review": { "name": "Human review", "desc": "The owner checks, approves or edits the result" },
+      "deliver": { "name": "Delivery", "desc": "Send the confirmed result as a screen, file or alert" },
+      "feedback": { "name": "Feedback", "desc": "Feed errors and exceptions back into rules and tests" }
+    },
     "layers": {
-      "ui": "React UI · 7 menus · demo routes",
+      "ui": "React UI · {count} menus · demo routes",
       "registry": "Project Registry · manifest-driven stats",
       "mockApi": "Mock API · latency & fault injection",
       "engine": "JobRunner · MockLLM",
@@ -1460,5 +1734,43 @@
     "notFoundTitle": "Page not found",
     "notFoundBody": "Check the address or go back home.",
     "goHome": "Go home"
+  },
+  "caseStudy": {
+    "viewLabel": "Choose a view",
+    "overview": "Project overview",
+    "case": "Case study",
+    "sections": {
+      "situation": "Situation",
+      "task": "Task",
+      "decisions": "Decisions",
+      "actions": "Actions",
+      "result": "Result",
+      "errors": "Errors and fixes",
+      "learning": "Learning",
+      "limits-next": "Limits and next steps"
+    },
+    "source": {
+      "original": "Original work",
+      "rebuild": "Public rebuild"
+    },
+    "who": {
+      "me": "Me",
+      "ai": "AI",
+      "both": "Together"
+    },
+    "alternative": "Alternative",
+    "pros": "Pros",
+    "cons": "Cons",
+    "notProvided": "Not provided",
+    "noMetric": "No business outcome measured",
+    "baseline": "Before improvement",
+    "errorParts": {
+      "problem": "Problem",
+      "cause": "Cause",
+      "fix": "Fix",
+      "verification": "Verification"
+    },
+    "limits": "Limits",
+    "next": "Next improvements"
   }
 }

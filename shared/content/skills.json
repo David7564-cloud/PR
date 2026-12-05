@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "updated": "2026-12-06",
+  "skills": [
+    {
+      "id": "ai-coding-agent",
+      "name": { "ko": "AI 코딩 에이전트 워크플로", "en": "AI coding agent workflow" },
+      "purpose": { "ko": "개발 인력 없이 요구사항부터 테스트까지 AI 에이전트와 함께 업무 도구를 만든다.", "en": "Build work tools with an AI agent, from requirements to tests, without a development team." },
+      "projects": ["agent-office", "launch-calendar", "revenue-analytics", "market-watch", "partner-outreach", "partner-landing", "design-review-skill", "candidate-grading-design"],
+      "scope": { "ko": "문제 정의, 스펙, 구현 계획, 테스트 우선 구현, 리뷰, 보안 검사, 승인 뒤 공개까지의 절차 운영", "en": "Running the full loop: problem definition, spec, plan, test-first build, review, security checks and approval before release" },
+      "evidence": { "ko": "원본 업무 도구 운영(본인 제공, 근거 비공개)과 이 공개 저장소의 작업 절차", "en": "Original work tools in daily use (self-reported, evidence private) and this public repository's workflow" },
+      "evidenceKind": "both",
+      "limits": { "ko": "코드는 AI 에이전트가 작성했고, 본인은 요구사항·검증·운영 판단을 맡았다.", "en": "Code was written with an AI agent; my part was requirements, verification and operating decisions." },
+      "level": "practical",
+      "confirmed": true
+    },
+    {
+      "id": "prompt-mock-llm",
+      "name": { "ko": "프롬프트 설계 / Mock LLM", "en": "Prompt design / Mock LLM" },
+      "purpose": { "ko": "AI 결과를 사람이 검토할 수 있는 형태로 받도록 입력과 출력 규칙을 설계한다.", "en": "Design input and output rules so AI results arrive in a form people can review." },
+      "projects": ["partner-outreach", "agent-office", "launch-calendar"],
+      "scope": { "ko": "공개 데모 3개의 MockLLM 응답 규칙, 신뢰도 표시, 사람 확인 단계", "en": "MockLLM response rules, confidence display and human review steps in three public demos" },
+      "evidence": { "ko": "공개 저장소의 데모 코드와 테스트", "en": "Demo code and tests in the public repository" },
+      "evidenceKind": "public-repo",
+      "limits": { "ko": "공개 데모는 실제 LLM 을 호출하지 않는다(외부 요청 0건).", "en": "Public demos never call a real LLM (zero external requests)." },
+      "level": "hands-on",
+      "confirmed": true
+    },
+    {
+      "id": "data-analysis",
+      "name": { "ko": "데이터 분석과 정산 집계", "en": "Data analysis and settlement aggregation" },
+      "purpose": { "ko": "거래 데이터를 결제수단·상품유형별로 집계해 정산과 실적 보고에 쓴다.", "en": "Aggregate transaction data by payment method and product type for settlement and performance reporting." },
+      "projects": ["revenue-analytics"],
+      "scope": { "ko": "스프레드시트·피벗 기반 집계, 일별 데이터 검증, 시장 점유율 산출", "en": "Spreadsheet and pivot aggregation, daily data checks, market share calculation" },
+      "evidence": { "ko": "실무 수행(본인 제공, 근거 비공개)", "en": "Workplace practice (self-reported, evidence private)" },
+      "evidenceKind": "self-reported",
+      "limits": { "ko": "원자료와 결과는 비공개다. 공개 데모는 합성 데이터만 쓴다.", "en": "Original data and results are private. The public demo uses synthetic data only." },
+      "level": "practical",
+      "confirmed": true
+    },
+    {
+      "id": "bi-dashboard",
+      "name": { "ko": "BI 대시보드", "en": "BI dashboards" },
+      "purpose": { "ko": "매출 통계를 팀이 매일 볼 수 있는 대시보드로 만든다.", "en": "Turn sales statistics into dashboards the team checks daily." },
+      "projects": [],
+      "scope": { "ko": "BI 도구 대시보드 구성과 운영", "en": "Building and running dashboards in a BI tool" },
+      "evidence": { "ko": "실무 수행(본인 제공, 근거 비공개)", "en": "Workplace practice (self-reported, evidence private)" },
+      "evidenceKind": "self-reported",
+      "limits": { "ko": "공개 저장소에 BI 도구 산출물은 없다.", "en": "No BI tool artifacts are in the public repository." },
+      "level": "practical",
+      "confirmed": true
+    },
+    {
+      "id": "scripting",
+      "name": { "ko": "업무 자동화 스크립트 (Node.js, Python, PowerShell)", "en": "Automation scripts (Node.js, Python, PowerShell)" },
+      "purpose": { "ko": "반복 수작업(수집, 변환, 보고)을 스크립트로 바꾼다.", "en": "Replace repetitive manual work (collection, conversion, reporting) with scripts." },
+      "projects": [],
+      "scope": { "ko": "데이터 수집·변환·보고 스크립트의 요구사항 정의와 운영", "en": "Defining and running collection, conversion and reporting scripts" },
+      "evidence": { "ko": "실무 수행(본인 제공, 근거 비공개)", "en": "Workplace practice (self-reported, evidence private)" },
+      "evidenceKind": "self-reported",
+      "limits": { "ko": "스크립트는 AI 에이전트와 함께 작성했다. 원본 코드는 공개하지 않는다.", "en": "Scripts were written with an AI agent. Original code is not public." },
+      "level": "practical",
+      "confirmed": true
+    },
+    {
+      "id": "scheduling",
+      "name": { "ko": "작업 스케줄러 기반 정기 실행", "en": "Scheduled job runs" },
+      "purpose": { "ko": "수집과 보고를 정해진 시각에 자동으로 돌리고 실패를 다시 시도한다.", "en": "Run collection and reports at fixed times and retry failures automatically." },
+      "projects": ["market-watch"],
+      "scope": { "ko": "정기 실행 등록, 재시도, 실패 판정 규칙", "en": "Registering scheduled runs, retries and failure rules" },
+      "evidence": { "ko": "실무 수행(본인 제공, 근거 비공개)", "en": "Workplace practice (self-reported, evidence private)" },
+      "evidenceKind": "self-reported",
+      "limits": { "ko": "공개 데모는 브라우저 안에서 실행 흐름만 보여 준다.", "en": "The public demo only shows the run flow inside the browser." },
+      "level": "practical",
+      "confirmed": true
+    },
+    {
+      "id": "react-ts",
+      "name": { "ko": "React + TypeScript", "en": "React + TypeScript" },
+      "purpose": { "ko": "서버 없이 브라우저에서 동작하는 업무 데모 화면을 만든다.", "en": "Build business demo screens that run in the browser without a server." },
+      "projects": ["agent-office", "launch-calendar", "revenue-analytics", "market-watch", "partner-outreach", "partner-landing"],
+      "scope": { "ko": "공개 데모 6개와 포트폴리오 셸", "en": "Six public demos and the portfolio shell" },
+      "evidence": { "ko": "공개 저장소의 코드와 테스트", "en": "Code and tests in the public repository" },
+      "evidenceKind": "public-repo",
+      "limits": { "ko": "AI 코딩 에이전트와 함께 작성했다. 대규모 서비스 운영 경험은 아니다.", "en": "Written with an AI coding agent. Not large-scale service operation experience." },
+      "level": "hands-on",
+      "confirmed": true
+    },
+    {
+      "id": "testing",
+      "name": { "ko": "Vitest / Playwright", "en": "Vitest / Playwright" },
+      "purpose": { "ko": "요구사항을 테스트로 먼저 고정하고 데스크톱·모바일 화면을 검증한다.", "en": "Pin requirements as tests first and verify desktop and mobile screens." },
+      "projects": ["agent-office", "launch-calendar", "revenue-analytics", "market-watch", "partner-outreach", "partner-landing"],
+      "scope": { "ko": "단위 테스트, E2E(1440·375), 외부 요청 0건 검사", "en": "Unit tests, E2E at 1440 and 375, zero external request checks" },
+      "evidence": { "ko": "공개 저장소의 테스트 코드", "en": "Test code in the public repository" },
+      "evidenceKind": "public-repo",
+      "limits": { "ko": "테스트 수는 업무 성과가 아니다.", "en": "Test counts are not business outcomes." },
+      "level": "hands-on",
+      "confirmed": true
+    },
+    {
+      "id": "indexeddb",
+      "name": { "ko": "IndexedDB", "en": "IndexedDB" },
+      "purpose": { "ko": "데모 상태를 서버 없이 브라우저에 저장한다.", "en": "Keep demo state in the browser without a server." },
+      "projects": ["agent-office", "launch-calendar", "revenue-analytics", "market-watch", "partner-outreach", "partner-landing"],
+      "scope": { "ko": "데모 데이터 저장, 초기화, 오래된 응답 무시", "en": "Storing demo data, resets, ignoring stale responses" },
+      "evidence": { "ko": "공개 저장소의 코드와 테스트", "en": "Code and tests in the public repository" },
+      "evidenceKind": "public-repo",
+      "limits": { "ko": "브라우저 로컬 저장만 다룬다. 서버 데이터베이스 운영은 아니다.", "en": "Browser-local storage only. Not server database operation." },
+      "level": "hands-on",
+      "confirmed": true
+    },
+    {
+      "id": "security-scan",
+      "name": { "ko": "금칙어 스캐너 / CSP", "en": "Denylist scanner / CSP" },
+      "purpose": { "ko": "회사 정보와 비밀이 공개 저장소에 들어가지 않게 막는다.", "en": "Keep company information and secrets out of the public repository." },
+      "projects": [],
+      "scope": { "ko": "소스·빌드 결과·git 이력 스캔, 위치를 한정한 예외, 외부 요청 차단", "en": "Scanning source, build output and git history, location-scoped exemptions, blocking external requests" },
+      "evidence": { "ko": "공개 저장소의 스캐너 코드와 테스트", "en": "Scanner code and tests in the public repository" },
+      "evidenceKind": "public-repo",
+      "limits": { "ko": "이 저장소용 검사다. 범용 보안 제품이 아니다.", "en": "Checks built for this repository, not a general security product." },
+      "level": "hands-on",
+      "confirmed": true
+    },
+    {
+      "id": "ci-pages",
+      "name": { "ko": "GitHub Actions / Pages", "en": "GitHub Actions / Pages" },
+      "purpose": { "ko": "공개 사이트를 검사한 뒤에만 배포한다.", "en": "Deploy the public site only after checks pass." },
+      "projects": [],
+      "scope": { "ko": "배포 워크플로, 디자인 잠금 비교, 정적 사이트 배포", "en": "Deploy workflow, design lock diff, static site deployment" },
+      "evidence": { "ko": "공개 저장소의 워크플로 파일", "en": "Workflow files in the public repository" },
+      "evidenceKind": "public-repo",
+      "limits": { "ko": "정적 사이트 배포만 다룬다.", "en": "Static site deployment only." },
+      "level": "hands-on",
+      "confirmed": true
+    },
+    {
+      "id": "svg-viz",
+      "name": { "ko": "SVG 시각화", "en": "SVG visualization" },
+      "purpose": { "ko": "흐름과 상태를 그림으로 보여 준다.", "en": "Show flows and states as pictures." },
+      "projects": ["agent-office", "partner-landing"],
+      "scope": { "ko": "데모 화면의 정적 SVG 구성", "en": "Static SVG in demo screens" },
+      "evidence": { "ko": "공개 저장소의 데모 코드", "en": "Demo code in the public repository" },
+      "evidenceKind": "public-repo",
+      "limits": { "ko": "차트 라이브러리 수준의 독립 구현 근거는 적다.", "en": "Little evidence of independent chart-library-level work." },
+      "level": "familiar",
+      "confirmed": true
+    }
+  ]
+}

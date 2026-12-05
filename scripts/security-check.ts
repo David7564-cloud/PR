@@ -6,6 +6,8 @@ import { checkGit } from '@security/scanner/git';
 import { renderReport, reportFileName } from '@security/scanner/report';
 import { readList, readUrlAllowlist } from '@security/scanner/allowlist';
 import { createRules } from '@security/scanner/rules';
+import { exemptionLookup } from '@security/scanner/exemptions';
+import { careerExemptionScopes } from '@security/scanner/career-exemptions';
 import { checkCsp, scanDirectory, type Finding } from '@security/scanner/scan';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +38,7 @@ const rules = createRules({
   ticketPrefixes: readList(join(root, 'security', 'ticket-prefix-allowlist.txt')),
 });
 const ignore = readList(join(root, 'security', 'scan-ignore.txt'));
+const exemptions = exemptionLookup(careerExemptionScopes);
 
 const findings: Finding[] = [];
 const warnings: string[] = [];
@@ -43,9 +46,9 @@ const targets: string[] = [];
 
 if (target === 'src' || target === 'all') {
   targets.push('src');
-  findings.push(...scanDirectory({ root, denylist, rules, ignore }));
+  findings.push(...scanDirectory({ root, denylist, rules, ignore, exemptions }));
   if (!skipGit) {
-    const g = checkGit(root, denylist, rules);
+    const g = checkGit(root, denylist, rules, exemptions);
     findings.push(...g.findings);
     warnings.push(...g.warnings);
   }
@@ -57,7 +60,7 @@ if (target === 'dist' || target === 'all') {
     process.exit(1);
   }
   targets.push('dist');
-  findings.push(...scanDirectory({ root: dist, denylist, rules, bundle: true, pathPrefix: 'dist/' }));
+  findings.push(...scanDirectory({ root: dist, denylist, rules, bundle: true, pathPrefix: 'dist/', exemptions }));
   const indexHtml = join(dist, 'index.html');
   findings.push(...checkCsp(existsSync(indexHtml) ? readFileSync(indexHtml, 'utf8') : ''));
 }

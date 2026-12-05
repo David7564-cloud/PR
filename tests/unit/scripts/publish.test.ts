@@ -16,11 +16,13 @@ import {
   renderExportReport,
   rewriteForExport,
   selectExportFiles,
+  skillsGate,
   strayProjectFiles,
   treeProblems,
   WORK_DOC_REF,
   workDocRefs,
 } from '../../../scripts/lib/publish';
+import { unconfirmedSkills } from '@shared/content/skills';
 import { makeManifest } from '../registry/helpers';
 
 const m = (over: Record<string, unknown>): Manifest => {
@@ -84,10 +86,16 @@ describe('selectExportFiles (허용 목록)', () => {
 });
 
 describe('Pages 배포 워크플로', () => {
-  it('Pages 워크플로 한 파일만 싣고 .github 의 다른 파일은 뺀다', () => {
-    const { include, exclude } = selectExportFiles(['.github/workflows/pages.yml', '.github/workflows/other.yml', '.github/CODEOWNERS']);
-    expect(include).toEqual(['.github/workflows/pages.yml']);
+  it('공개 저장소의 워크플로 3개만 싣고 .github 의 다른 파일은 뺀다', () => {
+    const workflows = ['.github/workflows/import-v5.yml', '.github/workflows/pages.yml', '.github/workflows/v6-release.yml'];
+    const { include, exclude } = selectExportFiles([...workflows, '.github/workflows/other.yml', '.github/CODEOWNERS']);
+    expect(include).toEqual(workflows);
     expect(exclude).toEqual(['.github/CODEOWNERS', '.github/workflows/other.yml']);
+  });
+  it('V5 이관 스크립트는 싣고 integration 의 다른 파일은 뺀다', () => {
+    const { include, exclude } = selectExportFiles(['integration/apply-v5.mjs', 'integration/other.mjs']);
+    expect(include).toEqual(['integration/apply-v5.mjs']);
+    expect(exclude).toEqual(['integration/other.mjs']);
   });
   it('수동 배포도 동일한 보안 검증을 거치고 dist 만 배포한다', () => {
     const yml = readFileSync('.github/workflows/pages.yml', 'utf8');
@@ -292,5 +300,20 @@ describe('보고서: 빠진 데모의 사전 키', () => {
       candidate: true, projects: ['a-demo'], pending: [{ id: 'c-demo', reasons: ['게이트 미완: permission'] }], excludedPrefixes: [],
     });
     expect(md).toContain('공용 사전(shared/i18n)의 키는 남는다');
+  });
+});
+
+describe('skillsGate (기술 레벨 사용자 확인)', () => {
+  it('최종 export 는 미확인 항목이 있으면 실패한다', () => {
+    expect(skillsGate(['a', 'b'], false)).toEqual({ fail: '기술 레벨을 사용자가 확인하지 않은 항목이 있어 최종 export 를 만들지 않습니다: a, b' });
+  });
+  it('후보 export 는 경고만 낸다', () => {
+    expect(skillsGate(['a'], true)).toEqual({ warn: '  기술 레벨 미확인(후보라 계속): a' });
+  });
+  it('모두 확인되면 통과한다', () => {
+    expect(skillsGate([], false)).toEqual({});
+  });
+  it('저장소의 기술 항목은 모두 확인돼 최종 export 조건을 통과한다(2026-12-06)', () => {
+    expect(skillsGate(unconfirmedSkills(), false)).toEqual({});
   });
 });

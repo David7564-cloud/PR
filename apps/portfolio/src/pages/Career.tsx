@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Career as CareerItem } from '@shared/content/schema';
 import { careerSpan, formatYm } from '@shared/content/period';
 import { useI18n } from '@shared/i18n/I18nProvider';
+import { useDocumentTitle } from '@shared/lib/document-title';
 import { profile } from '../profile';
 import './pages.css';
 
@@ -13,6 +14,7 @@ function SectionHeading({ k, t }: { k: SectionKey; t: (key: string) => string })
 
 export function Career() {
   const { t, loc } = useI18n();
+  useDocumentTitle(t('career.title'));
   const span = careerSpan(profile.careers.map((c) => c.start), profile.updated);
   const period = (c: CareerItem) => `${formatYm(c.start)} ~ ${c.end ? formatYm(c.end) : t('career.present')}`;
   const experience = (kind: CareerItem['kind']) =>

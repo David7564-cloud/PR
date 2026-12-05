@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-06",
+  "metrics": [
+    { "id": "M01", "projectId": "revenue-analytics", "name": { "ko": "매출 분석 일 소요 시간", "en": "Daily time spent on revenue analysis" }, "before": 60, "after": 3, "unit": "min/day", "detail": null, "evidence": "MEASURED", "reporter": "self", "period": { "ko": "2026년 7월 도입 전후", "en": "Before and after adoption in July 2026" }, "method": { "ko": "도입 전 스프레드시트 수작업 집계 시간과 도입 후 대시보드 확인 시간을 본인 업무로 비교", "en": "Compared my own time on manual spreadsheet aggregation before adoption with time spent checking the dashboard after" }, "sample": { "ko": "본인 일상 업무(1명)", "en": "My own daily work (1 person)" }, "assumptions": null, "source": { "ko": "본인 제공", "en": "Self-reported" }, "verifiedAt": null, "combine": "daily-time" },
+    { "id": "M02", "projectId": "launch-calendar", "name": { "ko": "출시 일정 관리 일 소요 시간", "en": "Daily time spent on release scheduling" }, "before": 30, "after": 1, "unit": "min/day", "detail": null, "evidence": "MEASURED", "reporter": "self", "period": null, "method": { "ko": "도입 전 일정 수기 정리 시간과 도입 후 확인 시간을 본인 업무로 비교", "en": "Compared my own time on organizing schedules by hand before adoption with time spent checking after" }, "sample": { "ko": "본인 일상 업무(1명)", "en": "My own daily work (1 person)" }, "assumptions": null, "source": { "ko": "본인 제공", "en": "Self-reported" }, "verifiedAt": null, "combine": "daily-time" },
+    { "id": "M03", "projectId": "market-watch", "name": { "ko": "정기 시장 리포트 생성 성공률", "en": "Scheduled market report generation success rate" }, "value": 100, "unit": "percent", "detail": { "ko": "기존 수동 확인 일평균 30분 · 측정 기간 및 실행 건수 미제공", "en": "Previously 30 min/day manually; period and run count not provided" }, "evidence": "MEASURED", "reporter": "self", "period": null, "method": { "ko": "정기 실행 기록의 성공 회차 비율", "en": "Share of successful runs in the scheduled run log" }, "sample": null, "assumptions": null, "source": { "ko": "본인 제공", "en": "Self-reported" }, "verifiedAt": null },
+    { "id": "M04a", "projectId": null, "name": { "ko": "업무 개선 도구", "en": "Work improvement tools" }, "value": 8, "unit": "count", "detail": null, "evidence": "MEASURED", "reporter": "self", "period": null, "method": { "ko": "실제 운영 중인 업무 도구 수를 본인이 집계", "en": "Count of work tools in actual operation, tallied by me" }, "sample": null, "assumptions": null, "source": { "ko": "본인 제공", "en": "Self-reported" }, "verifiedAt": null },
+    { "id": "M04b", "projectId": null, "name": { "ko": "실제 활용 인원", "en": "Actual users" }, "value": 20, "unit": "people", "detail": null, "evidence": "MEASURED", "reporter": "self", "period": null, "method": { "ko": "도구를 실제로 쓰는 인원을 본인이 파악", "en": "Number of people actually using the tools, identified by me" }, "sample": null, "assumptions": null, "source": { "ko": "본인 제공", "en": "Self-reported" }, "verifiedAt": null },
+    { "id": "M05", "projectId": "partner-outreach", "name": { "ko": "파트너 후보 탐색 일 소요 시간", "en": "Daily time spent on partner discovery" }, "before": 60, "after": null, "lowerBound": true, "unit": "min/day", "detail": { "ko": "기존 후보 탐색 일평균 60분 이상 · 개선 후 시간과 후보 확보 건수 미확인", "en": "Previously 60+ min/day; new time and qualified lead count not provided" }, "evidence": "NOT_MEASURED", "reporter": "self", "period": null, "method": null, "sample": null, "assumptions": null, "source": { "ko": "본인 제공", "en": "Self-reported" }, "verifiedAt": null }
+  ],
+  "cards": [
+    { "id": "revenue-analytics", "metricIds": ["M01"], "title": { "ko": "매출 분석 자동화", "en": "Revenue analysis automation" }, "detail": { "ko": "일평균 60분 → 3분 (57분 절감)", "en": "60 → 3 min/day (57 min saved)" } },
+    { "id": "launch-calendar", "metricIds": ["M02"], "title": { "ko": "출시 캘린더", "en": "Release schedule" }, "detail": { "ko": "일평균 30분 → 1분 (29분 절감)", "en": "30 → 1 min/day (29 min saved)" } },
+    { "id": "market-watch", "metricIds": ["M03"], "title": { "ko": "정기 시장 리포트 생성 성공률", "en": "Scheduled market report generation success" }, "detail": { "ko": "기존 수동 확인 일평균 30분 · 측정 기간 및 실행 건수 미제공", "en": "Previously 30 min/day manually; period and run count not provided" } },
+    { "id": "adoption", "metricIds": ["M04a", "M04b"], "title": { "ko": "업무 개선 및 활용", "en": "Work improvements and adoption" }, "detail": { "ko": "업무 개선 도구 8개 · 실제 활용 인원 20명", "en": "8 work improvement tools · 20 actual users" } },
+    { "id": "partner-outreach", "metricIds": ["M05"], "title": { "ko": "파트너 후보 발굴", "en": "Partner discovery" }, "detail": { "ko": "기존 후보 탐색 일평균 60분 이상 · 개선 후 시간과 후보 확보 건수 미확인", "en": "Previously 60+ min/day; new time and qualified lead count not provided" } }
+  ],
+  "combineGroups": [
+    { "id": "daily-time", "label": { "ko": "매출 분석과 출시 일정 관리 합산", "en": "Revenue analysis and release scheduling combined" } }
+  ],
+  "benefits": [
+    { "projectId": "revenue-analytics", "text": { "ko": "수작업 스프레드시트 집계를 일별 자동 집계로 바꿔 팀이 같은 기준의 숫자를 매일 본다.", "en": "Manual spreadsheet aggregation became an automated daily rollup, so the team sees numbers on the same basis every day." } },
+    { "projectId": "launch-calendar", "text": { "ko": "흩어진 출시 일정을 한 화면에 모으고, 뉴스와 회의록에서 새 일정을 자동으로 추가한다.", "en": "Scattered release schedules are gathered on one screen, and new dates from news and meeting notes are added automatically." } },
+    { "projectId": "market-watch", "text": { "ko": "정기 리포트가 실패하면 자동으로 다시 시도하고, 회차가 빠지면 실패로 판정해 바로 알 수 있다.", "en": "When a scheduled report fails it is retried automatically, and a missing run is judged a failure so it is noticed right away." } },
+    { "projectId": "partner-outreach", "text": { "ko": "발송 대기부터 완료 처리, 깨진 주소 정리까지 한 흐름으로 관리한다.", "en": "Everything from queued sends to marking them done and cleaning up broken addresses is managed in one flow." } }
+  ]
+}

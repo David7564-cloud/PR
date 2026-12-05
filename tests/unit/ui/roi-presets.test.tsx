@@ -16,8 +16,8 @@ describe('RoiSimulator 프리셋', () => {
     expect(before.value).toBe('60');
     fireEvent.change(screen.getByLabelText(/^프리셋/), { target: { value: 'market-watch' } });
     expect(before.value).toBe(String(ROI_PRESETS['market-watch'].beforeMinutes));
-    expect((screen.getByLabelText('자동화 성공률 (%)') as HTMLInputElement).value).toBe(String(Math.round(ROI_PRESETS['market-watch'].successRate * 100)));
-    expect(screen.getByText('프리셋은 데모별 설명용 가정값이며 실제 업무 수치가 아닙니다.')).toBeTruthy();
+    expect((screen.getByLabelText('도입률 (%)') as HTMLInputElement).value).toBe(String(ROI_PRESETS['market-watch'].adoptionRate));
+    expect(screen.getByText('프리셋은 데모별 설명용 가정값(SIMULATION)이며 실제 업무 수치가 아닙니다. 비용은 0으로 두었습니다.')).toBeTruthy();
     fireEvent.change(screen.getByLabelText(/^프리셋/), { target: { value: '' } });
     expect(before.value).toBe('60');
   });

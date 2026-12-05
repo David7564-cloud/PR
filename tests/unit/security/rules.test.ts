@@ -227,9 +227,12 @@ describe('허용 목록 파일', () => {
     });
     expect(gh).toEqual(['package-lock.json:github.com']);
   });
-  it('url 항목은 공개 프로필 URL 하나뿐이다', () => {
+  it('url 항목은 공개 프로필 URL 과 공개 포트폴리오 정본 URL 두 개뿐이다', () => {
     const urls = read('security/url-allowlist.txt').filter((e) => /^url\s/.test(e));
-    expect(urls).toEqual(['url ' + 'https://' + 'github.com' + '/David7564-cloud']);
+    expect(urls).toEqual([
+      'url ' + 'https://' + 'github.com' + '/David7564-cloud',
+      'url ' + 'https://' + 'david7564-cloud.github.io' + '/PR',
+    ]);
   });
   it('티켓 접두어 허용 목록 파일이 기존 접두어를 담는다', () => {
     expect(read('security/ticket-prefix-allowlist.txt')).toEqual(['DEMO', 'ISO', 'RFC', 'SHA', 'UTF', 'CVE', 'WCAG', 'TLS', 'ES']);

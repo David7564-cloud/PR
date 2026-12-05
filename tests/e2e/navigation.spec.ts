@@ -45,9 +45,12 @@ test('AI & Technology 탭은 방향키로 이동하고 주소가 바뀐다', asy
   await page.goto(hashUrl('/ai-technology/automation'));
   await page.getByRole('tab', { name: 'AI Automation' }).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page).toHaveURL(/#\/ai-technology\/skills$/);
-  await expect(page.getByRole('tab', { name: 'Skills' })).toBeFocused();
-  await expect(page.getByRole('tab', { name: 'Skills' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page).toHaveURL(/#\/ai-technology\/agent-workflow$/);
+  await expect(page.getByRole('tab', { name: 'Agent Workflow' })).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(page).toHaveURL(/#\/ai-technology\/governance$/);
+  await expect(page.getByRole('tab', { name: 'Security & Governance' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab')).toHaveCount(6);
 });
 
 test('상세 목차로 섹션 이동, 브레드크럼으로 Projects 복귀', async ({ page }) => {

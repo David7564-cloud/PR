@@ -9,7 +9,7 @@ import type { RegistryFile } from '@shared/registry/aggregate';
 
 export const ROUTES = [
   '/', '/career', '/projects', '/projects/fixture-alpha', '/projects/fixture-beta', '/projects/launch-calendar', '/projects/agent-office', '/projects/revenue-analytics', '/projects/demos', '/demo', '/demo/fixture-alpha',
-  '/demo/launch-calendar', '/demo/agent-office', '/demo/revenue-analytics', '/impact', '/ai-automation', '/skills', '/architecture', '/ai-technology/automation', '/ai-technology/skills', '/ai-technology/architecture', '/ai-technology/quality', '/case-studies', '/about', '/projects/market-watch', '/demo/market-watch', '/projects/partner-outreach', '/demo/partner-outreach', '/projects/partner-landing', '/demo/partner-landing',
+  '/demo/launch-calendar', '/demo/agent-office', '/demo/revenue-analytics', '/impact', '/ai-automation', '/skills', '/architecture', '/ai-technology/automation', '/ai-technology/skills', '/ai-technology/architecture', '/ai-technology/quality', '/ai-technology/agent-workflow', '/ai-technology/governance', '/case-studies', '/about', '/projects/market-watch', '/demo/market-watch', '/projects/partner-outreach', '/demo/partner-outreach', '/projects/partner-landing', '/demo/partner-landing',
   '/projects/design-review-skill', '/projects/candidate-grading-design', '/no-such-page',
 ];
 

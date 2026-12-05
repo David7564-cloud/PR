@@ -35,14 +35,8 @@
 .roi { display: grid; gap: var(--space-3); padding: var(--space-6); }
 .roi-inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
 .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
-.roi-outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
-.roi-outputs div { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-2); }
-.roi-outputs dt { font-size: 12px; color: var(--muted); }
-.roi-outputs dd { margin: 0; font-size: 22px; font-weight: 800; color: var(--accent-text); }
 .roi-note { font-size: 11px; color: var(--muted); }
 .roi-warn { color: var(--warn); font-weight: 600; }
-.roi-compact output { display: block; font-size: 22px; font-weight: 800; color: var(--accent-text); }
-.roi-compact input[type='range'] { width: 100%; accent-color: var(--accent-text); }
 .filterbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .filterbar input[type='search'] { margin-left: auto; min-width: 200px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; }
 .toast-stack { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 60; display: grid; gap: var(--space-2); width: min(360px, calc(100vw - 32px)); pointer-events: none; }
@@ -94,10 +88,10 @@
   .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workflow li:not(:last-child)::after { content: none; }
-  .roi-inputs, .roi-outputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roi-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .grid-cards, .roi-inputs, .roi-outputs { grid-template-columns: 1fr; }
+  .grid-cards, .roi-inputs { grid-template-columns: 1fr; }
   .filterbar input[type='search'] { margin-left: 0; width: 100%; min-width: 0; }
   .chart-axis { font-size: 16px; }
 }
@@ -150,3 +144,8 @@
 .project-kpi-detail {font-size:14px;line-height:1.6;color:var(--text);}
 .project-kpi small {font-size:12px;color:var(--muted);line-height:1.5;}
 @media (max-width:650px){.card[data-testid="project-card"] .card-body{padding:18px;}.card[data-testid="project-card"] h3{font-size:19px;}.project-kpi-value{font-size:30px;}}
+.roi fieldset.roi-inputs { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--space-3); margin: 0 0 var(--space-3); }
+.roi fieldset.roi-inputs legend { padding: 0 var(--space-2); font-weight: 600; }
+.field-error { display: block; color: var(--danger, var(--accent-text)); font-size: 0.875rem; }
+.roi-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-3) 0; }
+.roi-table td { white-space: nowrap; }

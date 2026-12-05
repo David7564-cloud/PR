@@ -77,8 +77,8 @@
       "id": "ai-extraction",
       "kind": "simulated",
       "label": {
-        "ko": "AI 일정 추출(제목·날짜·신뢰도) 시뮬레이션",
-        "en": "AI schedule extraction (title, date, confidence) simulation"
+        "ko": "AI 일정 추출(제목·날짜·신뢰도)",
+        "en": "AI schedule extraction (title, date, confidence)"
       }
     },
     {
@@ -218,7 +218,12 @@
         "en": "The sync collects new items, and an AI agent extracts the dates and adds them to the board automatically. Every change stays in the card history. In the rebuild, a person checks the dates extracted by an AI simulation together with the duplicate result and approves them before the card is updated."
       }
     },
-    "future": []
+    "future": [
+      {
+        "ko": "카드 항목을 화면에서 직접 편집하는 기능 확장",
+        "en": "Extend the feature for editing card fields directly on screen"
+      }
+    ]
   },
   "workflow": {
     "input": {

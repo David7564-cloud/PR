@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '@shared/i18n/I18nProvider';
+import { useDocumentTitle } from '@shared/lib/document-title';
 
 export function LoadingState() {
   const { t } = useI18n();
@@ -39,6 +40,7 @@ export function ErrorState({ onRetry }: { onRetry?: () => void }) {
 
 export function NotFoundView() {
   const { t } = useI18n();
+  useDocumentTitle(t('states.notFoundTitle'));
   return (
     <section className="container page">
       <h1>{t('states.notFoundTitle')}</h1>

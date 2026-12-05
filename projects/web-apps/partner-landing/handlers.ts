@@ -48,7 +48,7 @@ export function registerPartnerLanding(api: MockApi, deps: PartnerLandingDeps = 
       const body = (req.body ?? {}) as { ref?: unknown; lang?: unknown };
       if (!isLandingLang(body.lang)) throw validationError({ lang: 'invalid' });
       // 방문자는 어떤 링크로 왔든 랜딩을 본다: 형식이 맞는 코드는 발급 여부와 상관없이 그 코드로(등록되지 않은 코드 행),
-      // 형식이 틀리거나 없는 코드는 무시하고 직접 방문으로 센다(코디네이터 결정 2026-11-30).
+      // 형식이 틀리거나 없는 코드는 무시하고 직접 방문으로 센다.
       const ref = isReferralCode(body.ref) ? body.ref : null;
       s.seq.visit += 1;
       const visit: Visit = { id: `visit-${pad4(s.seq.visit)}`, date: s.today, ref, lang: body.lang, origin: 'live' };

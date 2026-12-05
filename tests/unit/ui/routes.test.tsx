@@ -34,6 +34,8 @@ describe('라우트', () => {
     ['/architecture', 'architecture'],
     ['/ai-technology', 'automation'],
     ['/ai-technology/nope', 'automation'],
+    ['/ai-technology/agent-workflow', 'agent-workflow'],
+    ['/ai-technology/governance', 'governance'],
   ])('%s → AI & Technology 의 %s 탭', async (path, tab) => {
     at(path);
     expect(await screen.findByRole('heading', { level: 1, name: 'AI & Technology' })).toBeTruthy();
@@ -46,7 +48,7 @@ describe('라우트', () => {
     first.focus();
     fireEvent.keyDown(first, { key: 'ArrowRight' });
     const next = await screen.findByRole('tab', { selected: true });
-    expect(next.id).toBe('tab-skills');
+    expect(next.id).toBe('tab-agent-workflow');
     expect(document.activeElement).toBe(next);
     expect(screen.getByRole('heading', { level: 1, name: 'AI & Technology' })).toBe(heading);
   });

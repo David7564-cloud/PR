@@ -3,6 +3,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildRegistry, stripBom } from '@shared/registry/build';
 import { parseProfile, profileRefErrors } from '@shared/content/schema';
+import { parseSkills, skillsRefErrors, skillsWarnings } from '@shared/content/skills-schema';
+import { impactRefErrors, impactWarnings, parseImpact } from '@shared/content/impact-schema';
+import { caseMetricErrors } from '@shared/registry/case-study';
 
 const cwd = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -25,6 +28,22 @@ const profileRel = 'shared/content/profile.json';
 const pr = parseProfile(JSON.parse(stripBom(readFileSync(join(cwd, profileRel), 'utf8'))));
 if (!pr.ok) errors.push(...pr.errors.map((e) => `${profileRel}: ${e}`));
 else errors.push(...profileRefErrors(pr.profile, file.entries.map((e) => e.id)).map((e) => `${profileRel}: ${e}`));
+const projectIds = file.entries.map((e) => e.id);
+const impactRel = 'shared/content/impact.json';
+const ir = parseImpact(JSON.parse(stripBom(readFileSync(join(cwd, impactRel), 'utf8'))));
+if (!ir.ok) errors.push(...ir.errors.map((e) => `${impactRel}: ${e}`));
+else {
+  errors.push(...impactRefErrors(ir.impact, projectIds).map((e) => `${impactRel}: ${e}`));
+  for (const w of impactWarnings(ir.impact)) console.warn(`[registry] 경고 ${impactRel}: ${w}`);
+  errors.push(...caseMetricErrors(file.entries, ir.impact.metrics.map((m) => m.id)));
+}
+const skillsRel = 'shared/content/skills.json';
+const sr = parseSkills(JSON.parse(stripBom(readFileSync(join(cwd, skillsRel), 'utf8'))));
+if (!sr.ok) errors.push(...sr.errors.map((e) => `${skillsRel}: ${e}`));
+else {
+  errors.push(...skillsRefErrors(sr.file, projectIds).map((e) => `${skillsRel}: ${e}`));
+  for (const w of skillsWarnings(sr.file)) console.warn(`[registry] 경고 ${skillsRel}: ${w}`);
+}
 if (errors.length > 0) {
   console.error('[registry] manifest 오류:');
   for (const e of errors) console.error(`  - ${e}`);

@@ -5,6 +5,8 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { findManifests, stripBom } from '@shared/registry/build';
 import { parseManifest } from '@shared/registry/schema';
+import { parseSkills } from '@shared/content/skills-schema';
+import { unconfirmedSkills } from '@shared/content/skills';
 import {
   demoLoaderIds,
   emailKind,
@@ -18,6 +20,7 @@ import {
   renderExportReport,
   rewriteForExport,
   selectExportFiles,
+  skillsGate,
   strayProjectFiles,
   treeProblems,
   workDocRefs,
@@ -79,6 +82,13 @@ if (plan.blockers.length > 0) {
   );
 }
 if (plan.included.length === 0) fail('실을 프로젝트가 없습니다.');
+
+// 2-1. 기술 레벨은 사용자가 항목마다 확인해야 공개한다.
+const sk = parseSkills(JSON.parse(stripBom(readFileSync(join(root, 'shared', 'content', 'skills.json'), 'utf8'))));
+if (!sk.ok) fail(`skills.json 오류\n  ${sk.errors.join('\n  ')}`);
+const sg = skillsGate(unconfirmedSkills(sk.file.skills), candidate);
+if (sg.fail) fail(sg.fail);
+if (sg.warn) console.log(sg.warn);
 
 // 3. 데모 지연 로더 = 실리는 라이브 데모(도달 경로 없는 청크·없는 폴더 import 방지)
 const loaderIssues = loaderProblems(demoLoaderIds(readFileSync(join(root, 'apps', 'portfolio', 'src', 'demos.ts'), 'utf8')), plan.included);

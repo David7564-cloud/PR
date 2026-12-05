@@ -15,8 +15,7 @@ test('unified project gallery counts, type deep links, search and language persi
  await expect(page).toHaveURL(/#\/projects\?type=live-demo$/);
  await expect(cards).toHaveCount(entries.filter(e=>e.type==='live-demo').length);
  await cases.click();
- await expect(cards).toHaveCount(entries.filter(e=>e.type==='case-study').length);
- await expect(cards.locator('a').filter({hasText:/Live Demo/})).toHaveCount(0);
+ await expect(cards).toHaveCount(entries.filter(e=>e.caseStudy).length);
  await page.reload();
  await expect(cases).toHaveAttribute('aria-pressed','true');
  await page.getByRole('button',{name:'영어로 보기'}).click();

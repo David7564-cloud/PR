@@ -25,7 +25,10 @@ test('게이트 미완 프로젝트는 상세도 404', async ({ page }) => {
   await expect(page.getByText('페이지를 찾을 수 없습니다')).toBeVisible();
 });
 
-test('상세 페이지 15개 섹션', async ({ page }) => {
+test('상세 페이지: 목차 수 = 섹션 수, 정리 중 문구 없음', async ({ page }) => {
   await page.goto(hashUrl('/projects/fixture-alpha'));
-  await expect(page.locator('.detail-section')).toHaveCount(15);
+  const n = await page.locator('.detail-section').count();
+  expect(n).toBeGreaterThanOrEqual(9);
+  await expect(page.getByRole('navigation', { name: '목차' }).locator('button.toc-link')).toHaveCount(n);
+  await expect(page.locator('.detail-section', { hasText: '정리 중입니다.' })).toHaveCount(0);
 });

@@ -31,7 +31,7 @@ describe.each(['dark', 'light'] as const)('%s 테마 WCAG AA', (theme) => {
   });
 });
 
-describe('저장된 테마가 없을 때(기본 다크, 사용자 결정)', () => {
+describe('저장된 테마가 없을 때(기본 다크)', () => {
   it('OS 색 설정(prefers-color-scheme)으로 토큰을 바꾸지 않고, :root 기본값이 다크 블록이다', () => {
     expect(css).not.toMatch(/prefers-color-scheme/);
     expect(css).toMatch(/:root,\s*\[data-theme='dark'\]\s*\{/);

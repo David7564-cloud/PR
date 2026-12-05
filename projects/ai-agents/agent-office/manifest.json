@@ -37,8 +37,8 @@
       "id": "project-routing",
       "kind": "simulated",
       "label": {
-        "ko": "이 포트폴리오의 프로젝트 목록으로 대상 라우팅(점수 근거 표시) · AI 시뮬레이션",
-        "en": "Routing to a project from this portfolio's own project list, with the score breakdown · AI simulation"
+        "ko": "AI 대상 라우팅: 이 포트폴리오의 프로젝트 목록 기준(점수 근거 표시)",
+        "en": "AI routing to a project from this portfolio's own project list, with the score breakdown"
       }
     },
     {
@@ -53,8 +53,8 @@
       "id": "plan-generation",
       "kind": "simulated",
       "label": {
-        "ko": "단계별 실행 계획 생성 · AI 시뮬레이션",
-        "en": "Step-by-step plan generation · AI simulation"
+        "ko": "AI 단계별 실행 계획 생성",
+        "en": "AI step-by-step plan generation"
       }
     },
     {
@@ -205,7 +205,181 @@
         "en": "One instruction shows candidate targets and a step plan; I approve it, then each run is recorded. In the rebuild, each candidate also shows its score breakdown."
       }
     },
-    "future": []
+    "future": [
+      {
+        "ko": "새 프로젝트 만들기와 여러 직원이 함께 일하는 협업 흐름 추가",
+        "en": "Add creating new projects and a collaboration flow where several staff agents work together"
+      }
+    ]
+  },
+  "caseStudy": {
+    "situation": [
+      {
+        "text": {
+          "ko": "자동화 프로젝트와 작업 세션이 늘면서, 지시할 때마다 대상 폴더와 이전 세션을 직접 찾아야 했습니다.",
+          "en": "As automation projects and work sessions grew, every instruction meant hunting for the target folder and the previous session."
+        },
+        "source": "original"
+      }
+    ],
+    "task": [
+      {
+        "text": {
+          "ko": "지시 한 줄로 대상을 고르되, AI 가 잘못된 대상을 실행하지 않게 실행 전에 사람이 확인할 수 있어야 했습니다.",
+          "en": "Pick the target from one instruction, while letting a person check before anything runs so the AI never executes on the wrong target."
+        },
+        "source": "original"
+      }
+    ],
+    "decisions": [
+      {
+        "decision": {
+          "ko": "실행 전에 계획을 보이고 사람이 승인하는 게이트를 둔다",
+          "en": "Show the plan and require human approval before anything runs"
+        },
+        "why": {
+          "ko": "잘못된 대상 선정을 실행 전에 거를 수 있어서",
+          "en": "It catches a wrong target before execution"
+        },
+        "source": "original",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "계획 확인 없이 바로 실행한다",
+              "en": "Run right away without checking the plan"
+            },
+            "cons": {
+              "ko": "잘못 고른 대상이 실행된 뒤에야 드러난다",
+              "en": "A wrongly picked target only shows up after it has run"
+            }
+          }
+        ]
+      },
+      {
+        "decision": {
+          "ko": "재구현에서는 라우팅 점수의 근거(키워드·분야·기술·세션 맥락)를 화면에 공개한다",
+          "en": "In the rebuild, show the routing score breakdown (keywords, field, stack, session context)"
+        },
+        "why": {
+          "ko": "근거가 보여야 사람이 선정 결과를 믿고 고칠 수 있어서",
+          "en": "People can trust and correct a pick only when they see why"
+        },
+        "source": "rebuild",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "선정 결과만 보여 준다",
+              "en": "Show only the selection result"
+            },
+            "cons": {
+              "ko": "왜 골랐는지 몰라 사람이 결과를 고치기 어렵다",
+              "en": "Without knowing why it was picked, people find it hard to correct the result"
+            }
+          }
+        ]
+      },
+      {
+        "decision": {
+          "ko": "재구현에서는 시드나 시나리오가 다른 요청을 상태를 다시 만들지 않고 거부한다",
+          "en": "In the rebuild, reject requests whose seed or scenario differs instead of rebuilding state"
+        },
+        "why": {
+          "ko": "시드나 시나리오를 바꿀 때 저장소를 먼저 비우므로, 값이 다른 요청은 늦게 도착한 이전 요청뿐이어서",
+          "en": "Storage is cleared first whenever the seed or scenario changes, so a mismatched request can only be a late one from before"
+        },
+        "source": "rebuild",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "다른 시드로 저장된 상태는 버리고 새로 만든다(처음 계획)",
+              "en": "Discard state saved with another seed and rebuild it (original plan)"
+            },
+            "cons": {
+              "ko": "이전 세계의 늦은 요청이 새 세계를 덮어쓰거나, 비워진 저장소에 이전 세계를 다시 심는다",
+              "en": "A late request from the old world overwrites the new one or replants the old world in cleared storage"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "who": "me",
+        "text": {
+          "ko": "문제 정의, 요구사항, 검토, 승인, 운영 판단을 맡았습니다.",
+          "en": "I owned problem definition, requirements, review, approval and operating decisions."
+        },
+        "source": "original"
+      },
+      {
+        "who": "ai",
+        "text": {
+          "ko": "AI 코딩 에이전트가 코드와 테스트 초안을 썼습니다. 개발 인력 없이 AI 에이전트와 함께 만들었습니다.",
+          "en": "An AI coding agent drafted the code and tests. It was built with an AI agent, without a development team."
+        },
+        "source": "original"
+      }
+    ],
+    "result": {
+      "metricIds": [],
+      "notes": []
+    },
+    "errors": [
+      {
+        "problem": {
+          "ko": "초기화나 시나리오 변경 뒤 늦게 도착한 이전 요청이 새 상태를 덮어쓰거나, 늦은 응답이 새 화면에 실패 알림을 띄웠습니다.",
+          "en": "After a reset or scenario change, late requests from before overwrote the new state, and late responses showed failure toasts on the new screen."
+        },
+        "cause": {
+          "ko": "저장소는 시드나 시나리오가 다른 요청이 오면 상태를 새로 만들었고, 화면은 응답이 같은 API 인스턴스와 화면 수명 안에서 도착했는지 확인하지 않았습니다.",
+          "en": "Storage rebuilt state for a request with a different seed or scenario, and the screen did not check whether a response arrived within the same API instance and screen lifetime."
+        },
+        "fix": {
+          "ko": "저장소는 시드나 시나리오가 다른 요청을 거부하고, 화면은 API 인스턴스와 화면 수명에 묶인 표시로 늦은 응답을 버리게 했습니다.",
+          "en": "Storage rejects requests with a different seed or scenario, and the screen drops late responses using a token tied to the API instance and screen lifetime."
+        },
+        "verification": {
+          "ko": "상태 핸들러와 화면 테스트에 늦은 응답 사례를 추가해 확인했습니다.",
+          "en": "Added late-response cases to the state handler and screen tests."
+        },
+        "source": "rebuild"
+      },
+      {
+        "problem": {
+          "ko": "실행 진행 상황이 화면 읽기 프로그램에 전달되지 않았고, 지시 입력의 검증 오류도 알림으로 읽히지 않았습니다.",
+          "en": "Run progress did not reach screen readers, and validation errors in the instruction input were not announced."
+        },
+        "cause": {
+          "ko": "타임라인에 진행 상황을 알리는 상태 영역이 없었고, 지시 입력의 검증 오류에 알림 역할이 없었습니다.",
+          "en": "The timeline had no status region for progress, and validation errors in the instruction input had no alert role."
+        },
+        "fix": {
+          "ko": "타임라인에 항상 있는 진행 알림 영역(담당자·도구·상태·시도 번호)을 두고, 검증 오류는 alert 로 알리게 했습니다.",
+          "en": "Added an always-present progress status region (owner, tool, state, attempt) to the timeline and announced validation errors as alerts."
+        },
+        "verification": {
+          "ko": "화면 컴포넌트 테스트로 상태 영역과 alert 를 확인했습니다.",
+          "en": "Component tests check the status region and the alert."
+        },
+        "source": "rebuild"
+      }
+    ],
+    "learning": [
+      {
+        "text": {
+          "ko": "AI 에게 실행을 맡기려면 실행 전에 사람이 대상을 확인하는 단계가 먼저 있어야 합니다.",
+          "en": "Before handing execution to AI, a person must be able to confirm the target first."
+        },
+        "source": "original"
+      },
+      {
+        "text": {
+          "ko": "비동기 응답은 보낸 시점의 상태에 묶어 확인해야 새 상태를 덮어쓰지 않습니다.",
+          "en": "Async responses must be checked against the state they were sent from, or they overwrite the new state."
+        },
+        "source": "rebuild"
+      }
+    ]
   },
   "workflow": {
     "input": {

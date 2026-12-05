@@ -1,9 +1,11 @@
 import { useI18n } from '@shared/i18n/I18nProvider';
+import { useDocumentTitle } from '@shared/lib/document-title';
 import { profile } from '../profile';
 import './pages.css';
 
 export function About() {
   const { t, loc } = useI18n();
+  useDocumentTitle(t('about.title'));
   return (
     <div className="container page">
       <header className="page-head">

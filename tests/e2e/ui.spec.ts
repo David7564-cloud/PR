@@ -51,9 +51,9 @@ test('언어 설정은 새로고침 뒤에도 유지된다', async ({ page }) =>
 
 test('ROI 입력이 결과를 바꾼다', async ({ page }) => {
   await page.goto(hashUrl('/impact'));
-  await expect(page.getByTestId('roi-monthlyHours')).toContainText('181.5');
+  await expect(page.getByTestId('roi-base-savedHours')).toContainText('181.5');
   await page.getByLabel('자동화 전 처리 시간 (분/건)').fill('120');
-  await expect(page.getByTestId('roi-monthlyHours')).toContainText('379.5');
+  await expect(page.getByTestId('roi-base-savedHours')).toContainText('379.5');
 });
 
 test('모바일 메뉴', async ({ page }, info) => {

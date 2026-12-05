@@ -5,7 +5,7 @@ import type { Profile } from '@shared/content/schema';
 import type { RegistryFile, RegistryEntry } from '@shared/registry/aggregate';
 import type { Localized } from '@shared/registry/schema';
 import { projectCopy } from '@shared/content/project-copy';
-import { outcomes, outcomeNote, combined } from '@shared/content/outcomes';
+import { outcomes, outcomeNote, combined } from '@shared/content/impact';
 import { approvedCareerFields, emptyTerms } from '@security/scanner/public-career';
 import { loadDenylist, normalizeText } from '@security/scanner/denylist';
 import { createRules } from '@security/scanner/rules';
@@ -21,7 +21,7 @@ if(!list)throw Error('Private release list is required');
 const denylist=list;
 const rules=createRules({urlHosts:[],exactUrls:readUrlAllowlist('security/url-allowlist.txt').exactUrls});
 const esc=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-const base='https://david7564-cloud.github.io/mypr/';
+const base='https://david7564-cloud.github.io/PR/';
 const fonts=[400,600,800].map(w=>{
  const names:Record<number,string>={400:'4Regular',600:'6SemiBold',800:'8ExtraBold'};
  return '@font-face{font-family:Paperlogy;src:url(data:font/ttf;base64,'+readFileSync('shared/design-system/fonts/Paperlogy-'+names[w]+'.ttf').toString('base64')+') format("truetype");font-weight:'+w+';}';

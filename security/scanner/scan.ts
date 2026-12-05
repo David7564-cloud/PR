@@ -3,6 +3,7 @@ import { extname, join, relative, sep } from 'node:path';
 import { findColors, findExact, findTerms, type Denylist } from './denylist';
 import { detectImage, jpegHasMetadata, pngMetadataChunks } from './image-meta';
 import { rulesFor, type Rule } from './rules';
+import { applyExemptions, type Exemption, type ExemptionLookup } from './exemptions';
 
 export interface Finding {
   file: string;
@@ -162,7 +163,16 @@ function decodeTexts(buf: Buffer): string[] | null {
   return [utf8, new TextDecoder('euc-kr').decode(buf)];
 }
 
-function scanFileContent(rel: string, buf: Buffer, denylist: Denylist, rules: Rule[], bundle: boolean): Finding[] {
+/** With exemptions: other rules see the original text, the denylist sees the text with the exempt phrases redacted. */
+function scanWithExemptions(text: string, rel: string, denylist: Denylist, rules: Rule[], bundle: boolean, phrases: Exemption[]): Finding[] {
+  if (phrases.length === 0) return scanText(text, rel, denylist, rules, bundle);
+  return [
+    ...scanText(text, rel, { ...denylist, terms: [], exact: [] }, rules, bundle),
+    ...scanText(applyExemptions(text, phrases), rel, { ...denylist, colors: [] }, [], bundle),
+  ];
+}
+
+function scanFileContent(rel: string, buf: Buffer, denylist: Denylist, rules: Rule[], bundle: boolean, phrases: Exemption[] = []): Finding[] {
   const ext = extname(rel).toLowerCase();
   if (ext === '.map') return [meta(rel, 'build-sourcemap', 'build')];
   const image = detectImage(buf);
@@ -177,7 +187,7 @@ function scanFileContent(rel: string, buf: Buffer, denylist: Denylist, rules: Ru
   const out: Finding[] = [];
   const seen = new Set<string>();
   texts.forEach((text, i) => {
-    for (const f of scanText(text, rel, denylist, rules, bundle)) {
+    for (const f of scanWithExemptions(text, rel, denylist, rules, bundle, phrases)) {
       const key = `${f.line}|${f.ruleId}|${f.masked}`;
       if (i > 0 && seen.has(key)) continue;
       seen.add(key);
@@ -223,6 +233,8 @@ export interface ScanDirectoryOptions {
   bundle?: boolean;
   /** 보고·허용 목록 판정에 쓰는 경로 앞에 붙일 저장소 기준 접두어(예: `dist/`). 파일 읽기에는 쓰지 않는다. */
   pathPrefix?: string;
+  /** Location-scoped denylist exemptions, looked up by the reported path (with pathPrefix). */
+  exemptions?: ExemptionLookup;
 }
 
 /** pathPrefix 는 비어 있거나 `/` 로 끝나야 하고 `\\`·`..` 를 담을 수 없다. */
@@ -261,7 +273,7 @@ export function scanDirectory(opts: ScanDirectoryOptions): Finding[] {
       continue;
     }
     const rules = ignore.some((p) => matchesPath(e.rel, false, p)) ? [] : opts.rules;
-    findings.push(...scanFileContent(name, buf, opts.denylist, rules, opts.bundle ?? false));
+    findings.push(...scanFileContent(name, buf, opts.denylist, rules, opts.bundle ?? false, opts.exemptions?.(name) ?? []));
   }
   return findings;
 }

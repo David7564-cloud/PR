@@ -5,7 +5,7 @@ import type { RegistryEntry } from '@shared/registry/aggregate';
 import { CategoryTag, WipBadge } from './Badge';
 import { screenFor } from './screens';
 import { StatusBadges } from './StatusBadges';
-import { outcomes } from '@shared/content/outcomes';
+import { outcomes } from '@shared/content/impact';
 import { projectCopy } from '@shared/content/project-copy';
 
 export function ProjectCard({ entry }: { entry: RegistryEntry }) {
@@ -51,11 +51,17 @@ export function ProjectCard({ entry }: { entry: RegistryEntry }) {
               {t('type.case-study')}
             </span>
           )}
+          {entry.caseStudy && (
+            <span className="badge" data-testid="star-badge">
+              {t('card.starCase')}
+            </span>
+          )}
         </div>
         <StatusBadges status={entry.status} />
         <div className="card-actions">
           <Link to={`/projects/${entry.id}`}>{t('common.viewDetail')}</Link>
           {entry.route && <Link to={entry.route}>{t('common.liveDemo')} →</Link>}
+          {entry.caseStudy && <Link to={`/projects/${entry.id}?view=case`}>{t('card.viewCase')} →</Link>}
         </div>
       </div>
     </article>

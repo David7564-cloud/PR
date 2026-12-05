@@ -12,5 +12,7 @@ package-lock.json:opencollective.com
 package-lock.json:tidelift.com
 # 번들 폰트의 라이선스 안내 URL(SIL OFL 1.1, 공개). 그 파일에서만 허용한다.
 shared/design-system/fonts/LICENSE.txt:scripts.sil.org
-# 공개 GitHub 연락처 링크(사용자 결정 2026-12-01). 정확한 프로필 URL 1개만 허용한다(호스트·경로 접두어 허용 없음).
+# 공개 GitHub 연락처 링크. 정확한 프로필 URL 1개만 허용한다(호스트·경로 접두어 허용 없음).
 url https://github.com/David7564-cloud
+# 공개 포트폴리오 정본 주소. PDF 링크의 기준 주소 1개만 허용한다.
+url https://david7564-cloud.github.io/PR

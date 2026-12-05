@@ -123,7 +123,12 @@
         "en": "(Design) Each card keeps per-criterion scores and an AI-estimated grade with reasons, and the reviewer uses them as a reference for the grade."
       }
     },
-    "future": []
+    "future": [
+      {
+        "ko": "카드 항목 점수화와 AI 추정 등급 구현(설계 완료, 구현 대기)",
+        "en": "Implement card field scoring and AI-estimated grades (design done, implementation pending)"
+      }
+    ]
   },
   "workflow": {
     "input": {

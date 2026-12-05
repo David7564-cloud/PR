@@ -197,6 +197,203 @@
     },
     "future": []
   },
+  "caseStudy": {
+    "situation": [
+      {
+        "text": {
+          "ko": "디지털 콘텐츠 유통 플랫폼에서 매출 자료가 유통 채널마다 흩어져 있었습니다. 채널 점유율과 추이는 수작업 피벗으로 계산했고, 중복·누락된 날짜는 늦게 발견했습니다.",
+          "en": "On a digital content distribution platform, revenue data was scattered across distribution channels. Channel share and trends were computed with manual pivots, and duplicate or missing days were noticed late."
+        },
+        "source": "original"
+      }
+    ],
+    "task": [
+      {
+        "text": {
+          "ko": "흩어진 일별 매출 자료를 같은 기준으로 모으고, 중복과 누락을 늦지 않게 찾아야 했습니다.",
+          "en": "Gather scattered daily revenue data on one basis and catch duplicates and gaps early."
+        },
+        "source": "original"
+      }
+    ],
+    "decisions": [
+      {
+        "decision": {
+          "ko": "재구현에서는 적재 전에 검증 보고서를 보여 주고, 사람이 확인한 뒤 적재한다",
+          "en": "In the rebuild, show a validation report before loading, and load only after a person checks it"
+        },
+        "why": {
+          "ko": "중복·누락을 사람이 바로 판단할 수 있어서",
+          "en": "A person can judge duplicates and gaps right away"
+        },
+        "source": "rebuild",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "검증 없이 바로 적재하고 이상은 나중에 고친다",
+              "en": "Load right away without checks and fix problems later"
+            },
+            "cons": {
+              "ko": "중복·누락이 집계에 섞인 뒤에야 발견된다",
+              "en": "Duplicates and gaps are found only after they have mixed into the totals"
+            }
+          }
+        ]
+      },
+      {
+        "decision": {
+          "ko": "합계보다 기준일과 비교 구간(전일·월 누적)을 먼저 고정한다",
+          "en": "Fix the as-of date and comparison windows (previous day, month to date) before the totals"
+        },
+        "why": {
+          "ko": "숫자 해석이 사람마다 엇갈리지 않아서",
+          "en": "Everyone reads the numbers the same way"
+        },
+        "source": "original",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "합계만 먼저 보여 준다",
+              "en": "Show only the totals first"
+            },
+            "cons": {
+              "ko": "기준일이 사람마다 달라 같은 숫자를 다르게 읽는다",
+              "en": "People use different as-of dates and read the same numbers differently"
+            }
+          }
+        ]
+      },
+      {
+        "decision": {
+          "ko": "재구현에서는 시드나 시나리오가 다른 요청을 상태를 다시 만들지 않고 거부한다",
+          "en": "In the rebuild, reject requests whose seed or scenario differs instead of rebuilding state"
+        },
+        "why": {
+          "ko": "시드나 시나리오를 바꿀 때 저장소를 먼저 비우므로, 값이 다른 요청은 늦게 도착한 이전 요청뿐이어서",
+          "en": "Storage is cleared first whenever the seed or scenario changes, so a mismatched request can only be a late one from before"
+        },
+        "source": "rebuild",
+        "alternatives": [
+          {
+            "option": {
+              "ko": "다른 시드로 저장된 상태는 버리고 새로 만든다(처음 계획)",
+              "en": "Discard state saved with another seed and rebuild it (original plan)"
+            },
+            "cons": {
+              "ko": "이전 세계의 늦은 요청이 새 세계를 덮어쓸 수 있다",
+              "en": "A late request from the old world can overwrite the new one"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "who": "me",
+        "text": {
+          "ko": "문제 정의, 요구사항, 검토, 승인, 운영 판단을 맡았습니다.",
+          "en": "I owned problem definition, requirements, review, approval and operating decisions."
+        },
+        "source": "original"
+      },
+      {
+        "who": "ai",
+        "text": {
+          "ko": "AI 코딩 에이전트가 코드와 테스트 초안을 썼습니다. 개발 인력 없이 AI 에이전트와 함께 만들었습니다.",
+          "en": "An AI coding agent drafted the code and tests. It was built with an AI agent, without a development team."
+        },
+        "source": "original"
+      }
+    ],
+    "result": {
+      "metricIds": [
+        "M01"
+      ],
+      "notes": []
+    },
+    "errors": [
+      {
+        "problem": {
+          "ko": "데이터 기간 밖 날짜가 들어오면 기준일이 먼 미래로 튀거나 누락일 계산이 지나치게 길어졌고, 적재분과 업로드 사이의 빈 날짜는 누락으로 잡히지 않았고, 형식 오류 행의 날짜는 누락일로 한 번 더 잡혔습니다.",
+          "en": "Dates outside the data period pushed the as-of date far into the future or made the missing-day scan run far too long, gaps between loaded data and an upload were not flagged, and dates of malformed rows were also counted as missing days."
+        },
+        "cause": {
+          "ko": "날짜 범위를 검사하지 않았고, 누락일 계산이 업로드 파일 안에서만 시작했습니다.",
+          "en": "Date ranges were not checked, and the missing-day scan started only inside the uploaded file."
+        },
+        "fix": {
+          "ko": "기간 밖 날짜는 형식 오류로 거르고, 이미 적재된 마지막 날짜부터 누락일을 세며, 형식 오류 행의 날짜는 다시 세지 않게 했습니다.",
+          "en": "Out-of-range dates are format errors, missing days are counted from the last loaded date, and dates of malformed rows are not counted again."
+        },
+        "verification": {
+          "ko": "검증 단위 테스트를 추가했고, 기존 기대값은 그대로 통과했습니다.",
+          "en": "Added validation unit tests; existing expectations still pass unchanged."
+        },
+        "source": "rebuild"
+      },
+      {
+        "problem": {
+          "ko": "샘플의 오류 주입이 원래 검증에서 걸러지는 행에서 나올 수 있어, 중복·누락 검사가 제대로 동작하는지 보여 주지 못했습니다.",
+          "en": "Sample fault injection could pick rows that validation already rejected, so it could fail to show that duplicate and gap checks work."
+        },
+        "cause": {
+          "ko": "주입할 기준 행을 고를 때 검증 통과 여부를 보지 않았습니다.",
+          "en": "Base rows for injection were picked without checking whether they pass validation."
+        },
+        "fix": {
+          "ko": "중복과 누락의 기준 행은 검증을 통과하는 행에서 고르고, 모르는 채널은 누가 봐도 가짜인 id 를 쓰게 했습니다.",
+          "en": "Duplicate and gap base rows now come from rows that pass validation, and unknown channels use an obviously fake id."
+        },
+        "verification": {
+          "ko": "생성기 테스트를 추가해 확인했습니다.",
+          "en": "Added generator tests."
+        },
+        "source": "rebuild"
+      },
+      {
+        "problem": {
+          "ko": "그날 적재할 행이 없거나 모두 걸러지면 자동 수집이 같은 날짜를 계속 다시 수집했습니다.",
+          "en": "When a day had no loadable rows, auto-ingest kept collecting the same date again."
+        },
+        "cause": {
+          "ko": "다음 수집일을 적재된 마지막 날짜로만 계산했습니다.",
+          "en": "The next ingest date was computed only from the last loaded date."
+        },
+        "fix": {
+          "ko": "마지막으로 다룬 날짜를 상태에 두고, 행이 없는 날도 이력을 남기고 넘어가게 했습니다.",
+          "en": "State now keeps the last handled date, and days with no rows are recorded in history and skipped."
+        },
+        "verification": {
+          "ko": "다음 수집일 계산을 별도 함수로 빼서 테스트했습니다.",
+          "en": "Moved next-date logic into a separate function and tested it."
+        },
+        "source": "rebuild"
+      }
+    ],
+    "learning": [
+      {
+        "text": {
+          "ko": "숫자 해석을 맞추려면 합계보다 기준일과 비교 구간을 먼저 정해야 합니다.",
+          "en": "To agree on numbers, fix the as-of date and comparison windows before the totals."
+        },
+        "source": "original"
+      },
+      {
+        "text": {
+          "ko": "검증 로직은 실패해야 할 입력이 실제로 실패하는지로 확인해야 합니다.",
+          "en": "Validation must be checked with inputs that are supposed to fail."
+        },
+        "source": "rebuild"
+      },
+      {
+        "text": {
+          "ko": "자동 실행은 처리할 것이 없는 날도 진행 위치를 남겨야 멈추지 않습니다.",
+          "en": "Automated runs must record progress even on days with nothing to process, or they stall."
+        },
+        "source": "rebuild"
+      }
+    ]
+  },
   "workflow": {
     "input": {
       "ko": "가상 일별 매출 CSV(합성 데이터)와 사용자가 고른 CSV 파일(브라우저 안에서만 읽음)",

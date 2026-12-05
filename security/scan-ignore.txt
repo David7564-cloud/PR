@@ -1,2 +1,4 @@
 # 스캔 제외 경로 접두어. 정규식 정의 파일처럼 오탐이 구조적인 파일만 넣는다.
 security/scanner/rules.ts
+# 일회성 V5 이관 스크립트: 정규식 이스케이프 문자열(`\\.`)이 UNC 경로 규칙에 걸리는 구조적 오탐.
+integration/apply-v5.mjs

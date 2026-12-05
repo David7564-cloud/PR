@@ -86,7 +86,7 @@ describe('Partner Landing 데모', () => {
     expect(screen.getByRole('tab', { name: '랜딩 미리보기' }).getAttribute('aria-selected')).toBe('true');
     expect(screen.getByTestId('pl-landing').getAttribute('lang')).toBe('en');
   });
-  it('잘못된 코드는 코드 없는 방문으로 기록한다(코디네이터 결정)', async () => {
+  it('잘못된 코드는 코드 없는 방문으로 기록한다', async () => {
     renderDemo('seed=42&ref=Bad_Code');
     expect(await screen.findByText('추천 코드 형식이 올바르지 않아 코드 없는 방문으로 기록했습니다.')).toBeTruthy();
     fireEvent.click(screen.getByRole('tab', { name: '유입 통계' }));

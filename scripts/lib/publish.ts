@@ -8,7 +8,9 @@ export const EXPORT_MARKER = 'david-portfolio-export';
 /** 공개 저장소에 싣는 폴더(접두어)와 루트 파일. 나머지 추적 파일은 싣지 않는다. */
 export const EXPORT_DIRS = ['apps/', 'docs/', 'projects/', 'screenshots/', 'scripts/', 'security/', 'shared/', 'synthetic-data/', 'tests/'] as const;
 export const EXPORT_FILES = [
-  '.env.example', '.gitattributes', '.github/workflows/pages.yml', '.gitignore', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'README.md', 'package-lock.json', 'package.json',
+  // 배포 워크플로 3개와 V5 이관 스크립트는 공개 저장소 V6 기준으로 싣는다.
+  '.env.example', '.gitattributes', '.github/workflows/import-v5.yml', '.github/workflows/pages.yml', '.github/workflows/v6-release.yml', '.gitignore',
+  'integration/apply-v5.mjs', 'AGENTS.md', 'CLAUDE.md', 'LICENSE', 'README.md', 'package-lock.json', 'package.json',
   'playwright.config.ts', 'security-check.bat', 'setup.bat', 'start.bat', 'test.bat', 'tsconfig.json', 'vite.config.ts', 'vitest.config.ts',
 ] as const;
 // 작업 문서 이름은 조각으로 만든다. 이 파일도 export 에 실리고, 실리는 파일은 그 이름을 담지 않아야 한다(WORK_DOC_REF).
@@ -17,7 +19,7 @@ const WORK_LOG = ['docs', 'PROG' + 'RESS.md'].join('/');
 const DECISION_LOG = ['docs', 'DECI' + 'SIONS.md'].join('/');
 /** 허용 폴더 안이어도 항상 빼는 것: 내부 설계·계획, 검사 이력. */
 export const EXPORT_EXCLUDE_PREFIXES: readonly string[] = [INTERNAL_DOCS_DIR, 'security/reports/'];
-/** 작업 이력 문서(사용자 결정 2026-12-01: 공개 저장소에서 뺀다). */
+/** 작업 이력 문서(공개 저장소에서 뺀다). */
 export const EXPORT_EXCLUDE_FILES: readonly string[] = [WORK_LOG, DECISION_LOG];
 /** 게이트 미완 프로젝트 폴더의 제외 묶음 이름(보고서). */
 export const PENDING_GROUP = '게이트 미완 프로젝트';
@@ -278,4 +280,13 @@ export function renderExportReport(s: ExportSummary): string {
     '- push 는 사용자 명시 승인 뒤에만',
     '',
   ].join('\n');
+}
+
+/** 기술 레벨 사용자 확인. 최종 export 는 미확인 항목이 있으면 실패, 후보는 경고만. */
+export function skillsGate(unconfirmed: readonly string[], candidate: boolean): { fail?: string; warn?: string } {
+  if (unconfirmed.length === 0) return {};
+  const list = unconfirmed.join(', ');
+  return candidate
+    ? { warn: `  기술 레벨 미확인(후보라 계속): ${list}` }
+    : { fail: `기술 레벨을 사용자가 확인하지 않은 항목이 있어 최종 export 를 만들지 않습니다: ${list}` };
 }
