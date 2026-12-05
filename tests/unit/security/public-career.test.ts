@@ -16,6 +16,12 @@ describe('reviewed career labels',()=>{
   expect(careerFieldScopes['/projects']).toBeUndefined();
   expect(careerFieldScopes['/demo/launch-calendar']).toBeUndefined();
  });
+ it('removed related-project labels no longer have a scoped exception',()=>{
+  for(const lang of ['ko','en'] as const) {
+   expect(Object.keys(approvedCareerFields(lang)).some(k=>k.startsWith('related:'))).toBe(false);
+  }
+  expect(careerFieldScopes['/career'].some(s=>s.selector.includes('career-related'))).toBe(false);
+ });
  it('preserves strict private-list checks on all unapproved text',()=>{
   const list=parseDenylist('원스토어\nexact:AX TF\nprivate-marker','fixture');
   expect(scanText('원스토어 private-marker','demo',list,[])).toHaveLength(2);

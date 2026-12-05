@@ -27,11 +27,10 @@ export function approvedCareerFields(lang:Lang):Record<string,Field>{
  const fields:Record<string,Field>={summary:field(summaries[lang])};
  for(const [id,title] of Object.entries(titles)){
   fields['title:'+id]=field(title[lang]);
-  fields['related:'+id]=field(lang==='ko'?title.ko+' 관련 프로젝트':'Projects related to '+title.en);
  }
  return fields;
 }
-export const careerFieldScopes:Record<string,{selector:string;kind:'summary'|'title'|'related'}[]> = {
+export const careerFieldScopes:Record<string,{selector:string;kind:'summary'|'title'}[]> = {
  '/':[
   {selector:'.home-hero > div > p > span[data-public-career-field]',kind:'summary'},
   {selector:'[data-testid="career-summary"] li > b > span[data-public-career-field]',kind:'title'}
@@ -40,8 +39,7 @@ export const careerFieldScopes:Record<string,{selector:string;kind:'summary'|'ti
   {selector:'section[aria-labelledby="career-summary"] > p > span[data-public-career-field]',kind:'summary'},
   {selector:'[data-testid="career-timeline"] li > b > span[data-public-career-field]',kind:'title'},
   {selector:'section[aria-labelledby="career-business"] .career-block > h3 > span[data-public-career-field]',kind:'title'},
-  {selector:'section[aria-labelledby="career-ax"] .career-block > h3 > span[data-public-career-field]',kind:'title'},
-  {selector:'section[aria-labelledby="career-related"] .career-block > h3 > span[data-public-career-field]',kind:'related'}
+  {selector:'section[aria-labelledby="career-ax"] .career-block > h3 > span[data-public-career-field]',kind:'title'}
  ],
  '/about':[{selector:'section[aria-labelledby="about-summary"] > p > span[data-public-career-field]',kind:'summary'}]
 };

@@ -1,14 +1,10 @@
 // @vitest-environment jsdom
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { I18nProvider } from '@shared/i18n/I18nProvider';
 
-vi.mock('@app/registry', () => {
-  const ids = ['launch-calendar', 'agent-office', 'revenue-analytics', 'market-watch', 'partner-outreach', 'partner-landing', 'design-review-skill', 'candidate-grading-design'];
-  return { registry: { entries: ids.map((id) => ({ id, title: { ko: `제목 ${id}`, en: `Title ${id}` } })), stats: {} } };
-});
-const { Career } = await import('@app/pages/Career');
+import { Career } from '@app/pages/Career';
 
 const show = () =>
   render(
@@ -20,24 +16,30 @@ const show = () =>
   );
 
 describe('Career', () => {
-  it('6개 경력 중심 섹션 제목 순서', () => {
+  it('5개 경력 중심 섹션 제목 순서', () => {
     show();
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       'Career Summary', 'Career Timeline', 'Business Experience', 'AX Transformation Experience',
-      'Cross-functional Collaboration', 'Related Projects',
+      'Cross-functional Collaboration',
     ]);
   });
-  it('타임라인은 최근순 3구간, AX 는 현재', () => {
+  it('타임라인은 최근순 5구간, AX 는 현재', () => {
     show();
     const items = within(screen.getByTestId('career-timeline')).getAllByRole('listitem');
     expect(items).toHaveLength(5);
     expect(items[0].textContent).toContain('2026.07 ~ 현재');
     expect(items[2].textContent).toContain('2016.08 ~ 2022.12');
   });
-  it('재구현 안내와 관련 프로젝트 링크', () => {
-    show();
-    expect(screen.getByText('공개 프로젝트는 실제 업무 도구를 합성 데이터로 독립 재구현한 것입니다. 재구현 코드와 테스트는 AI 코딩 에이전트가 작성했고, 요구사항, 설계 결정, 결과 확인과 공개 승인은 본인이 했습니다.')).toBeTruthy();
-    expect(screen.getAllByRole('link', { name: '제목 revenue-analytics' })[0].getAttribute('href')).toBe('/projects/revenue-analytics');
+  it('관련 프로젝트 영역 및 안내는 제거하고 경력과 About 연결은 유지한다', () => {
+    const { container } = show();
+    expect(container.querySelector('#career-related')).toBeNull();
+    expect(container.querySelector('[aria-labelledby="career-related"]')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Related Projects' })).toBeNull();
+    expect(screen.queryByText(/공개 프로젝트는 실제 업무 도구를 합성 데이터로 독립 재구현/)).toBeNull();
+    expect(screen.queryByRole('heading', { name: /관련 프로젝트$/ })).toBeNull();
+    expect(screen.getAllByText('DMAC INTERNATIONAL', {exact:true}).length).toBeGreaterThan(0);
+    expect(screen.getAllByText('DNSC', {exact:true}).length).toBeGreaterThan(0);
+    expect(screen.getByRole('link', {name: /업무 철학 및 관심 직무 보기/}).getAttribute('href')).toBe('/about');
   });
   it('회사명 비공개 안내', () => {
     show();

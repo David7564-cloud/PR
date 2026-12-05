@@ -3,10 +3,9 @@ import type { Career as CareerItem } from '@shared/content/schema';
 import { careerSpan, formatYm } from '@shared/content/period';
 import { useI18n } from '@shared/i18n/I18nProvider';
 import { profile } from '../profile';
-import { registry } from '../registry';
 import './pages.css';
 
-type SectionKey = 'summary' | 'timeline' | 'business' | 'ax' | 'collaboration' | 'related';
+type SectionKey = 'summary' | 'timeline' | 'business' | 'ax' | 'collaboration';
 
 function SectionHeading({ k, t }: { k: SectionKey; t: (key: string) => string }) {
   return <h2 id={`career-${k}`}>{t(`career.sections.${k}`)}</h2>;
@@ -15,7 +14,6 @@ function SectionHeading({ k, t }: { k: SectionKey; t: (key: string) => string })
 export function Career() {
   const { t, loc } = useI18n();
   const span = careerSpan(profile.careers.map((c) => c.start), profile.updated);
-  const find = (id: string) => registry.entries.find((e) => e.id === id);
   const period = (c: CareerItem) => `${formatYm(c.start)} ~ ${c.end ? formatYm(c.end) : t('career.present')}`;
   const experience = (kind: CareerItem['kind']) =>
     profile.careers
@@ -76,28 +74,6 @@ export function Career() {
             <li key={i}>{loc(x)}</li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="career-related">
-        <SectionHeading k="related" t={t} />
-        <p className="panel">{t('career.rebuildNotice')}</p>
-        {profile.careers.map((c) => (
-          <div key={c.id} className="career-block">
-            <h3><span data-public-career-field={`related:${c.id}`}>{t('career.relatedFor', { career: loc(c.title) })}</span></h3>
-            <ul className="badges">
-              {c.relatedProjects.map((id) => {
-                const e = find(id);
-                return e ? (
-                  <li key={id}>
-                    <Link className="badge" to={`/projects/${id}`}>
-                      {loc(e.title)}
-                    </Link>
-                  </li>
-                ) : null;
-              })}
-            </ul>
-          </div>
-        ))}
       </section>
 
       <p className="spaced"><Link to="/about">{t('career.directionLink')} →</Link></p>

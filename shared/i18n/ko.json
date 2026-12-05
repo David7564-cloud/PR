@@ -85,8 +85,6 @@
   "career": {
     "title": "Career",
     "selfReported": "근무 기업명은 공개 요청에 따라 표기하며, 경력은 본인 제공 정보입니다. 실제 고객 정보와 내부 자료는 공개하지 않습니다.",
-    "rebuildNotice": "공개 프로젝트는 실제 업무 도구를 합성 데이터로 독립 재구현한 것입니다. 재구현 코드와 테스트는 AI 코딩 에이전트가 작성했고, 요구사항, 설계 결정, 결과 확인과 공개 승인은 본인이 했습니다.",
-    "relatedFor": "{career} 관련 프로젝트",
     "sections": {
       "summary": "Career Summary",
       "timeline": "Career Timeline",
@@ -94,7 +92,6 @@
       "ax": "AX Transformation Experience",
       "collaboration": "Cross-functional Collaboration",
       "responsibilities": "Core Responsibilities",
-      "related": "Related Projects",
       "direction": "Professional Direction"
     },
     "span": "총 {years}년 {months}개월 · {asOf} 기준",
