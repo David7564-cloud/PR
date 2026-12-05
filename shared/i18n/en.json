@@ -1,44 +1,232 @@
 {
-  "nav": { "home": "Home", "career": "Career", "impact": "Business Impact", "projects": "Projects", "aiTech": "AI & Technology", "caseStudies": "Case Studies", "about": "About", "brand": "DAVID / AI PORTFOLIO", "menu": "Menu", "theme": "Light theme", "switchLang": "KO", "switchLangLabel": "KO · View in Korean", "primary": "Primary" },
-  "aiTech": { "title": "AI & Technology", "subtitle": "How I use AI, the tech I work with, the system structure, and quality and security checks, each tied to project evidence.", "tabsLabel": "AI & Technology sections", "tabs": { "automation": "AI Automation", "skills": "Skills", "architecture": "Architecture", "quality": "Quality & Security" }, "quality": { "title": "Quality & Security", "intro": "Published projects must pass the checks below. A check that was not run is never shown as passed.", "checks": { "typecheck": "Type check (TypeScript)", "unit": "Unit tests (Vitest)", "e2e": "Browser E2E tests (Playwright, desktop and mobile)", "security": "Security scan: blocked terms, secrets, contact details, external URLs and git history", "standalone": "Standalone check that reinstalls, builds and tests an isolated copy" }, "tableCaption": "Automated test record per project", "colProject": "Project", "colUnit": "Unit", "colE2e": "E2E", "colUpdated": "Recorded", "note": "Test counts are values recorded in each manifest, not business results." } },
+  "nav": {
+    "home": "Home",
+    "career": "Career",
+    "impact": "Business Impact",
+    "projects": "Projects",
+    "aiTech": "AI & Technology",
+    "caseStudies": "Case Studies",
+    "about": "About",
+    "brand": "DAVID / AI PORTFOLIO",
+    "menu": "Menu",
+    "theme": "Light theme",
+    "switchLang": "KO",
+    "switchLangLabel": "KO · View in Korean",
+    "primary": "Primary"
+  },
+  "aiTech": {
+    "title": "AI & Technology",
+    "subtitle": "How I use AI, the tech I work with, the system structure, and quality and security checks, each tied to project evidence.",
+    "tabsLabel": "AI & Technology sections",
+    "tabs": {
+      "automation": "AI Automation",
+      "skills": "Skills",
+      "architecture": "Architecture",
+      "quality": "Quality & Security"
+    },
+    "quality": {
+      "title": "Quality & Security",
+      "intro": "Published projects must pass the checks below. A check that was not run is never shown as passed.",
+      "checks": {
+        "typecheck": "Type check (TypeScript)",
+        "unit": "Unit tests (Vitest)",
+        "e2e": "Browser E2E tests (Playwright, desktop and mobile)",
+        "security": "Security scan: blocked terms, secrets, contact details, external URLs and git history",
+        "standalone": "Standalone check that reinstalls, builds and tests an isolated copy"
+      },
+      "tableCaption": "Automated test record per project",
+      "colProject": "Project",
+      "colUnit": "Unit",
+      "colE2e": "E2E",
+      "colUpdated": "Recorded",
+      "note": "Test counts are values recorded in each manifest, not business results."
+    }
+  },
   "impact": {
     "title": "Business Impact",
-    "subtitle": "Evidence type per project, kept apart from assumption-based ROI calculations.",
+    "subtitle": "Workplace outcomes, demo verification and illustrative estimates are presented separately.",
     "summaryTitle": "Evidence summary",
-    "notMeasured": "Business results (time saved, revenue change and so on) have not been measured. The list below shows the kind of evidence per project, not results.",
+    "notMeasured": "Business results of the public rebuilds have not been measured. The figures above are self-reported workplace outcomes.",
     "evidenceTitle": "Evidence classification",
-    "tableCaption": "Implementation status and evidence per project"
+    "tableCaption": "Implementation and outcome evidence by project",
+    "qualityLink": "View technical verification and test records"
   },
-  "common": { "breadcrumb": "Breadcrumb", "viewDetail": "View details", "liveDemo": "Live Demo", "all": "All", "live": "Working", "simulated": "Simulated", "comingSoon": "Coming soon", "back": "Back", "disclaimer": "All demo data is synthetically generated and unrelated to any real company information or results.", "skipToContent": "Skip to content", "copyright": "© David · AI Portfolio", "aiSimulated": "AI simulation" },
-  "home": { "ctaProjects": "Featured projects", "ctaCareer": "View career", "careerSummary": "Career summary", "competencies": "Core competencies", "featured": "Featured projects", "allProjects": "See all projects", "impactTitle": "Evidence summary", "impactNote": "Business results have not been measured. Below is the kind of evidence per project.", "impactLink": "Go to Business Impact", "aiTitle": "How I use and verify AI", "aiLink": "Go to AI & Technology", "contactTitle": "Contact", "contactText": "You can find my public repositories on my GitHub profile.", "contactLink": "About & Contact" },
-  "career": { "title": "Career", "selfReported": "Career details are self-reported, and company names are not disclosed.", "rebuildNotice": "Public projects are independent rebuilds of real work tools on synthetic data. The rebuild code and tests were written by an AI coding agent; I set the requirements, made the design decisions, checked the results and approved publication.", "relatedFor": "Projects related to {career}", "sections": { "summary": "Career Summary", "timeline": "Career Timeline", "business": "Business Experience", "ax": "AX Transformation Experience", "collaboration": "Cross-functional Collaboration", "responsibilities": "Core Responsibilities", "related": "Related Projects", "direction": "Professional Direction" }, "span": "{years} yr {months} mo in total · as of {asOf}", "present": "Present" },
-  "projects": { "title": "Projects", "subtitle": "Browse demos and case studies by focus area, type or technology.", "searchPlaceholder": "Search projects or tech", "searchLabel": "Search", "resultCount": "{count} projects", "filterLabel": "Category filter", "typeLabel": "Type", "stackLabel": "Technology", "focusLabel": "Focus area filter" },
-  "focus": { "business": "Business", "automation": "Automation", "data-analytics": "Data Analytics", "ai-agent": "AI & Agent", "product-service": "Product & Service", "quality-assurance": "Quality Assurance" },
+  "common": {
+    "breadcrumb": "Breadcrumb",
+    "viewDetail": "View details",
+    "liveDemo": "Live Demo",
+    "all": "All",
+    "live": "Working",
+    "simulated": "Simulated",
+    "comingSoon": "Coming soon",
+    "back": "Back",
+    "disclaimer": "All demo data is synthetically generated and unrelated to any real company information or results.",
+    "skipToContent": "Skip to content",
+    "copyright": "© David · AI Portfolio",
+    "aiSimulated": "AI simulation",
+    "pdfDownload": "Download portfolio PDF"
+  },
+  "home": {
+    "ctaProjects": "Featured projects",
+    "ctaCareer": "View career",
+    "careerSummary": "Career summary",
+    "competencies": "Core competencies",
+    "featured": "Featured projects",
+    "allProjects": "See all projects",
+    "impactTitle": "Explore outcome evidence",
+    "impactNote": "Workplace outcomes and public demo verification are reported separately.",
+    "impactLink": "Go to Business Impact",
+    "aiTitle": "How I use and verify AI",
+    "aiLink": "Go to AI & Technology",
+    "contactTitle": "Contact",
+    "contactText": "You can find my public repositories on my GitHub profile.",
+    "contactLink": "About & Contact"
+  },
+  "career": {
+    "title": "Career",
+    "selfReported": "Self-reported career history. Employer names are included at the owner’s request; customer information and internal records are not disclosed.",
+    "rebuildNotice": "Public projects are independent rebuilds of real work tools on synthetic data. The rebuild code and tests were written by an AI coding agent; I set the requirements, made the design decisions, checked the results and approved publication.",
+    "relatedFor": "Projects related to {career}",
+    "sections": {
+      "summary": "Career Summary",
+      "timeline": "Career Timeline",
+      "business": "Business Experience",
+      "ax": "AX Transformation Experience",
+      "collaboration": "Cross-functional Collaboration",
+      "responsibilities": "Core Responsibilities",
+      "related": "Related Projects",
+      "direction": "Professional Direction"
+    },
+    "span": "{years} yr {months} mo in total · as of {asOf}",
+    "present": "Present",
+    "directionLink": "See work philosophy and career interests"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Browse runnable demos and work-improvement case studies in one place by type, focus area or technology.",
+    "searchPlaceholder": "Search projects or tech",
+    "searchLabel": "Search",
+    "resultCount": "{count} projects",
+    "filterLabel": "Category filter",
+    "typeLabel": "Type",
+    "stackLabel": "Technology",
+    "focusLabel": "Focus area filter",
+    "typeGroup": "Project type selection",
+    "allTypes": "All projects",
+    "caseTypes": "Case Studies"
+  },
+  "focus": {
+    "business": "Business",
+    "automation": "Automation",
+    "data-analytics": "Data Analytics",
+    "ai-agent": "AI & Agent",
+    "product-service": "Product & Service",
+    "quality-assurance": "Quality Assurance"
+  },
   "status": {
-    "impl": { "live-demo": "Live demo", "design-only": "Case study (no demo)", "in-development": "In development" },
-    "demo": { "synthetic-static": "Synthetic data · runs in the browser", "none": "No demo" },
-    "ai": { "mock-llm": "AI simulation (MockLLM)", "rule-based": "Rule-based", "none": "No runtime AI", "real-llm": "Real LLM" },
-    "usage": { "self-reported": "Original used in real work · self-reported (evidence private)", "sample-only": "Original verified on samples only", "not-used": "Original not used in operations", "unknown": "Original usage unconfirmed" },
-    "evidence": { "automated-tests": "Automated tests", "live-demo": "Live demo", "design-doc": "Design document", "self-reported": "Self-reported" },
-    "labels": { "impl": "Implementation", "demo": "Demo mode", "ai": "AI integration", "usage": "Original in operations", "evidence": "Evidence type", "reference": "Evidence location", "verified": "Last verified", "none": "No record" }
+    "impl": {
+      "live-demo": "Live demo",
+      "design-only": "Case study (no demo)",
+      "in-development": "In development"
+    },
+    "demo": {
+      "synthetic-static": "Synthetic data · runs in the browser",
+      "none": "No demo"
+    },
+    "ai": {
+      "mock-llm": "AI simulation (MockLLM)",
+      "rule-based": "Rule-based",
+      "none": "No AI calls at runtime",
+      "real-llm": "Real LLM"
+    },
+    "usage": {
+      "self-reported": "Original used in real work · self-reported (evidence private)",
+      "sample-only": "Original verified on samples only",
+      "not-used": "Original not used in operations",
+      "unknown": "Original usage unconfirmed"
+    },
+    "evidence": {
+      "automated-tests": "Automated tests",
+      "live-demo": "Live demo",
+      "design-doc": "Design document",
+      "self-reported": "Self-reported"
+    },
+    "labels": {
+      "impl": "Implementation",
+      "demo": "Demo mode",
+      "ai": "AI integration",
+      "usage": "Original in operations",
+      "evidence": "Evidence type",
+      "reference": "Evidence location",
+      "verified": "Last verified",
+      "none": "No record"
+    }
   },
-  "card": { "problem": "Problem", "features": "Key features", "role": "My role", "screenAlt": "{title} demo screen" },
-  "categories": { "ai-workflow": "AI Workflow Automation", "analytics": "Data Analytics & Dashboard", "monitoring": "Monitoring & Intelligence", "business-ops": "Business Operations", "ai-agents": "AI Agent & Orchestration", "web-apps": "Web Applications", "content-automation": "Content Automation", "dev-productivity": "Developer Productivity" },
-  "type": { "live-demo": "Live Demo", "case-study": "Case Study" },
+  "card": {
+    "problem": "Problem addressed",
+    "features": "Key features",
+    "role": "My role",
+    "screenAlt": "{title} demo screen"
+  },
+  "categories": {
+    "ai-workflow": "AI Workflow Automation",
+    "analytics": "Data Analytics & Dashboard",
+    "monitoring": "Monitoring & Intelligence",
+    "business-ops": "Business Operations",
+    "ai-agents": "AI Agent & Orchestration",
+    "web-apps": "Web Applications",
+    "content-automation": "Content Automation",
+    "dev-productivity": "Developer Productivity"
+  },
+  "type": {
+    "live-demo": "Live Demo",
+    "case-study": "Case Study"
+  },
   "detail": {
-    "sections": { "summary": "Executive Summary", "context": "Business Context", "problem": "Business Problem", "contribution": "My Contribution", "decisions": "Key Decisions", "solution": "Solution Design", "beforeAfter": "Before & After", "features": "Main Features", "demo": "Live Demo", "architecture": "Technical Architecture", "impact": "Business Impact", "quality": "Quality & Security", "limitations": "Limitations", "lessons": "Lessons Learned", "future": "Future Improvements" },
-    "contribution": { "problem": "Problem definition", "requirements": "Requirements", "design": "Design choices", "rules": "Business rules", "aiAssisted": "AI-assisted implementation", "verification": "My verification", "rebuild": "Independent public rebuild (written by an AI coding agent)", "unverified": "Not verified" },
+    "sections": {
+      "summary": "Executive Summary",
+      "context": "Business Context",
+      "problem": "Business Problem",
+      "contribution": "My Contribution",
+      "decisions": "Key Decisions",
+      "solution": "Solution Design",
+      "beforeAfter": "Before & After",
+      "features": "Main Features",
+      "demo": "Live Demo",
+      "architecture": "Technical Architecture",
+      "impact": "Business Impact",
+      "quality": "Quality & Security",
+      "limitations": "Limitations",
+      "lessons": "Lessons Learned",
+      "future": "Future Improvements"
+    },
+    "contribution": {
+      "problem": "Problem definition",
+      "requirements": "Requirements",
+      "design": "Design choices",
+      "rules": "Business rules",
+      "aiAssisted": "AI-assisted implementation",
+      "verification": "My verification",
+      "rebuild": "Independent public rebuild (written by an AI coding agent)",
+      "unverified": "Not verified"
+    },
     "rebuildNote": "Public projects are independent rebuilds of real work tools on synthetic data. The rebuild code and tests were written by an AI coding agent; I set the requirements, made the design decisions, checked the results and approved publication.",
     "toc": "Contents",
     "roleSummary": "My role in short:",
-    "decision": { "why": "Why", "alternatives": "Alternatives considered" },
+    "decision": {
+      "why": "Why",
+      "alternatives": "Alternatives considered"
+    },
     "before": "Before",
     "after": "After",
     "aiUsageTitle": "How AI is used",
-    "impactNotMeasured": "Business results: not measured. See Business Impact for the evidence classification.",
+    "impactNotMeasured": "Actual business impact of the public rebuild has not been measured. Workplace outcomes and demo verification are separate.",
     "impactLink": "Go to Business Impact",
     "qualityGate": "Only projects that pass the pre-publication security scan (blocked terms, secrets, contact details, external URLs) are published.",
-    "aiOrigin": { "original": "Original", "added": "Added in rebuild" },
+    "aiOrigin": {
+      "original": "Original",
+      "added": "Added in rebuild"
+    },
     "testsPending": "Test results are recorded once the demo is built.",
     "testsCase": "Case cards have no demo, so no test results are recorded.",
     "testsSummary": "{unit} unit tests · {e2e} E2E · updated {updated}",
@@ -48,17 +236,70 @@
     "architectureHint": "This diagram describes the portfolio demo system.",
     "noAi": "No runtime AI feature · AI was used during design and development."
   },
-  "workflow": { "title": "AI workflow", "input": "Input", "processing": "Processing", "agent": "AI Agent", "validation": "Validation", "output": "Output", "feedback": "Feedback" },
-  "demo": { "title": "Live Demo", "subtitle": "Demos run entirely in your browser. Nothing connects to external servers or real systems.", "notReady": "This demo is coming soon.", "empty": "No demos registered yet." },
-  "banner": { "synthetic": "All data is synthetic · seed {seed}" },
-  "demoKit": { "howItWorks": "How it works", "added": "Data added.", "addFailed": "Could not add data. Please try again.", "rebuildFailed": "Could not rebuild the data. Please try again.", "toastClose": "Dismiss notification", "chart": { "showData": "Show data table", "label": "Item", "value": "Value", "desc": "Values for {count} items" } },
-  "toolbar": { "label": "Demo data controls", "seed": "Seed", "scenario": "Scenario", "regenerate": "Regenerate", "reset": "Reset", "add": "Add data", "scenarios": { "normal": "Normal", "error": "Error", "empty": "Empty" } },
+  "workflow": {
+    "title": "AI workflow",
+    "input": "Input",
+    "processing": "Processing",
+    "agent": "AI Agent",
+    "validation": "Validation",
+    "output": "Output",
+    "feedback": "Feedback"
+  },
+  "demo": {
+    "title": "Live Demo",
+    "subtitle": "Demos run entirely in your browser. Nothing connects to external servers or real systems.",
+    "notReady": "This demo is coming soon.",
+    "empty": "No demos registered yet."
+  },
+  "banner": {
+    "synthetic": "All data is synthetic · seed {seed}"
+  },
+  "demoKit": {
+    "howItWorks": "How it works",
+    "added": "Data added.",
+    "addFailed": "Could not add data. Please try again.",
+    "rebuildFailed": "Could not rebuild the data. Please try again.",
+    "toastClose": "Dismiss notification",
+    "chart": {
+      "showData": "Show data table",
+      "label": "Item",
+      "value": "Value",
+      "desc": "Values for {count} items"
+    }
+  },
+  "toolbar": {
+    "label": "Demo data controls",
+    "seed": "Seed",
+    "scenario": "Scenario",
+    "regenerate": "Regenerate",
+    "reset": "Reset",
+    "add": "Add data",
+    "scenarios": {
+      "normal": "Normal",
+      "error": "Error",
+      "empty": "Empty"
+    }
+  },
   "roi": {
     "title": "ROI Simulator",
     "subtitle": "Change the inputs to estimate the effect of automation.",
     "disclaimer": "Hypothetical simulation. These are not real results.",
-    "inputs": { "beforeMinutes": "Time before automation (min/task)", "afterMinutes": "Time after automation (min/task)", "dailyCount": "Tasks per day", "workDays": "Work days per month", "hourlyCost": "Hourly labor cost (KRW)", "successRate": "Automation success rate (%)" },
-    "outputs": { "savingRate": "Time saved rate", "monthlyHours": "Hours saved per month", "yearlyHours": "Hours saved per year", "monthlyCost": "Monthly cost saved", "yearlyCost": "Yearly cost saved", "monthlyAutomated": "Tasks automated per month" },
+    "inputs": {
+      "beforeMinutes": "Time before automation (min/task)",
+      "afterMinutes": "Time after automation (min/task)",
+      "dailyCount": "Tasks per day",
+      "workDays": "Work days per month",
+      "hourlyCost": "Hourly labor cost (KRW)",
+      "successRate": "Automation success rate (%)"
+    },
+    "outputs": {
+      "savingRate": "Time saved rate",
+      "monthlyHours": "Hours saved per month",
+      "yearlyHours": "Hours saved per year",
+      "monthlyCost": "Monthly cost saved",
+      "yearlyCost": "Yearly cost saved",
+      "monthlyAutomated": "Tasks automated per month"
+    },
     "slower": "Time after automation is longer, so the savings are negative.",
     "hours": "{value} h",
     "won": "KRW {value}",
@@ -76,16 +317,49 @@
     "capability": "Capability",
     "evidence": "Implemented · {project} · {capability}: see evidence",
     "empty": "No projects registered yet.",
-    "capabilities": { "problem-definition": "Business problem definition", "requirements": "Requirements analysis", "prompt-design": "Prompt design", "agent-use": "AI agent use", "multi-agent": "Multi-agent orchestration", "process-automation": "Process automation", "data-processing": "Data processing", "api-design": "API integration design", "workflow-design": "Workflow design", "test-automation": "Test automation", "ops-design": "Service operations design", "security": "Security & data protection" }
+    "capabilities": {
+      "problem-definition": "Business problem definition",
+      "requirements": "Requirements analysis",
+      "prompt-design": "Prompt design",
+      "agent-use": "AI agent use",
+      "multi-agent": "Multi-agent orchestration",
+      "process-automation": "Process automation",
+      "data-processing": "Data processing",
+      "api-design": "API integration design",
+      "workflow-design": "Workflow design",
+      "test-automation": "Test automation",
+      "ops-design": "Service operations design",
+      "security": "Security & data protection"
+    },
+    "impactLink": "View workplace outcomes"
   },
-  "skills": { "title": "Skills", "subtitle": "See which projects use each technology.", "usedIn": "{count} projects", "empty": "No technologies registered yet." },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "See which projects use each technology.",
+    "usedIn": "{count} projects",
+    "empty": "No technologies registered yet."
+  },
   "architecture": {
     "title": "Architecture",
     "subtitle": "This portfolio runs entirely in the browser with no server.",
-    "layers": { "ui": "React UI · 7 menus · demo routes", "registry": "Project Registry · manifest-driven stats", "mockApi": "Mock API · latency & fault injection", "engine": "JobRunner · MockLLM", "data": "Synthetic Data Engine · seeded", "storage": "IndexedDB · local browser storage", "security": "Security Pipeline · denylist, secrets, network checks" },
+    "layers": {
+      "ui": "React UI · 7 menus · demo routes",
+      "registry": "Project Registry · manifest-driven stats",
+      "mockApi": "Mock API · latency & fault injection",
+      "engine": "JobRunner · MockLLM",
+      "data": "Synthetic Data Engine · seeded",
+      "storage": "IndexedDB · local browser storage",
+      "security": "Security Pipeline · denylist, secrets, network checks"
+    },
     "note": "External requests are blocked by CSP, and E2E tests verify zero external requests."
   },
-  "cases": { "title": "Case Studies", "subtitle": "Detailed stories for each demo, plus projects presented without a demo.", "empty": "No case studies registered yet.", "withDemo": "With live demo", "cardOnly": "Case cards" },
+  "cases": {
+    "title": "Case Studies",
+    "subtitle": "Detailed stories for each demo, plus projects presented without a demo.",
+    "empty": "No case studies registered yet.",
+    "withDemo": "With live demo",
+    "cardOnly": "Case cards"
+  },
   "about": {
     "title": "About & Contact",
     "approachTitle": "How I work",
@@ -97,11 +371,31 @@
   },
   "launchCalendar": {
     "tabsLabel": "Switch view",
-    "tabs": { "board": "Stage board", "calendar": "Month calendar", "inbox": "Inbox & sync" },
+    "tabs": {
+      "board": "Stage board",
+      "calendar": "Month calendar",
+      "inbox": "Inbox & sync"
+    },
     "newCard": "New card",
     "exportCsv": "Export CSV",
-    "stages": { "discovery": "Discovery", "contract": "Contract", "preregister": "Pre-registration", "launched": "Released", "live": "Live", "ended": "Ended" },
-    "contentTypes": { "Game": "Game", "Webtoon": "Webtoon", "Music": "Music", "Video": "Video", "E-book": "E-book", "App": "App", "Education": "Education", "Lifestyle": "Lifestyle" },
+    "stages": {
+      "discovery": "Discovery",
+      "contract": "Contract",
+      "preregister": "Pre-registration",
+      "launched": "Released",
+      "live": "Live",
+      "ended": "Ended"
+    },
+    "contentTypes": {
+      "Game": "Game",
+      "Webtoon": "Webtoon",
+      "Music": "Music",
+      "Video": "Video",
+      "E-book": "E-book",
+      "App": "App",
+      "Education": "Education",
+      "Lifestyle": "Lifestyle"
+    },
     "boardLabel": "Cards by stage (scrolls sideways)",
     "moveLabel": "Move stage: {title}",
     "move": "Move",
@@ -123,23 +417,72 @@
     "emptyBoardBody": "Create a card or approve an item from the inbox.",
     "stageChartTitle": "Cards per stage",
     "feedAdded": "Added one synthetic item to the feed. Pull it in from the inbox.",
-    "due": { "title": "Due soon & overdue", "empty": "Nothing needs attention in the next 14 days.", "in": "in {days} d", "today": "today", "overdue": "{days} d overdue" },
+    "due": {
+      "title": "Due soon & overdue",
+      "empty": "Nothing needs attention in the next 14 days.",
+      "in": "in {days} d",
+      "today": "today",
+      "overdue": "{days} d overdue"
+    },
     "calendar": {
       "prev": "Previous month",
       "next": "Next month",
       "caption": "Schedule for {month}",
       "count": "{count} this month",
-      "weekdays": { "0": "Sun", "1": "Mon", "2": "Tue", "3": "Wed", "4": "Thu", "5": "Fri", "6": "Sat" }
+      "weekdays": {
+        "0": "Sun",
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat"
+      }
     },
-    "form": { "createTitle": "New card", "editTitle": "Edit card", "title": "Title", "partner": "Partner", "contentType": "Content type", "stage": "Stage", "date": "Release date", "owner": "Owner", "note": "Note", "none": "Not set", "save": "Save", "cancel": "Cancel" },
-    "errors": { "required": "This field is required.", "too-long": "Too many characters.", "invalid-date": "Not a valid date.", "invalid-stage": "Unknown stage.", "invalid-mode": "Unknown action." },
-    "fields": { "title": "Title", "partner": "Partner", "contentType": "Type", "stage": "Stage", "date": "Date", "owner": "Owner", "note": "Note" },
+    "form": {
+      "createTitle": "New card",
+      "editTitle": "Edit card",
+      "title": "Title",
+      "partner": "Partner",
+      "contentType": "Content type",
+      "stage": "Stage",
+      "date": "Release date",
+      "owner": "Owner",
+      "note": "Note",
+      "none": "Not set",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "too-long": "Too many characters.",
+      "invalid-date": "Not a valid date.",
+      "invalid-stage": "Unknown stage.",
+      "invalid-mode": "Unknown action."
+    },
+    "fields": {
+      "title": "Title",
+      "partner": "Partner",
+      "contentType": "Type",
+      "stage": "Stage",
+      "date": "Date",
+      "owner": "Owner",
+      "note": "Note"
+    },
     "historyDialog": {
       "title": "History · {title}",
       "close": "Close",
       "empty": "No history yet.",
-      "actions": { "create": "Created", "update": "Updated", "stage": "Stage changed", "delete": "Deleted" },
-      "via": { "manual": "manual", "inbox": "inbox approval" }
+      "actions": {
+        "create": "Created",
+        "update": "Updated",
+        "stage": "Stage changed",
+        "delete": "Deleted"
+      },
+      "via": {
+        "manual": "manual",
+        "inbox": "inbox approval"
+      }
     },
     "inbox": {
       "listTitle": "Inbox items",
@@ -162,11 +505,35 @@
       "lowConfidence": "Low confidence · check the source",
       "duplicate": "Possible duplicate: {title} ({date})",
       "duplicateInbox": "Another inbox item has the same name: {title} ({date})",
-      "source": { "news": "News", "meeting": "Meeting notes" },
-      "status": { "new": "New", "extracted": "Extracted", "failed": "Extraction failed", "approved": "Approved", "rejected": "Rejected" },
-      "fail": { "no-title": "No content name found.", "no-date": "No date found.", "invalid-date": "The date is not valid.", "invalid-output": "The AI simulation returned an unexpected format. Enter the values yourself." }
+      "source": {
+        "news": "News",
+        "meeting": "Meeting notes"
+      },
+      "status": {
+        "new": "New",
+        "extracted": "Extracted",
+        "failed": "Extraction failed",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "fail": {
+        "no-title": "No content name found.",
+        "no-date": "No date found.",
+        "invalid-date": "The date is not valid.",
+        "invalid-output": "The AI simulation returned an unexpected format. Enter the values yourself."
+      }
     },
-    "review": { "title": "Review and apply", "hint": "AI simulation results are suggestions. Compare with the source, fix them if needed, then approve.", "mode": "Action", "create": "Create a new card", "update": "Update an existing card's date", "target": "Card to update", "confirmDuplicate": "Create a new card even though a possible duplicate exists", "submit": "Approve and apply", "cancel": "Cancel" },
+    "review": {
+      "title": "Review and apply",
+      "hint": "AI simulation results are suggestions. Compare with the source, fix them if needed, then approve.",
+      "mode": "Action",
+      "create": "Create a new card",
+      "update": "Update an existing card's date",
+      "target": "Card to update",
+      "confirmDuplicate": "Create a new card even though a possible duplicate exists",
+      "submit": "Approve and apply",
+      "cancel": "Cancel"
+    },
     "sync": {
       "title": "Feed sync",
       "run": "Pull new items",
@@ -183,9 +550,23 @@
       "action": "Action",
       "done": "Sync finished: {count} item(s) pulled",
       "failed": "Sync failed: please run it again",
-      "status": { "queued": "Queued", "running": "Running", "retrying": "Waiting to retry", "success": "Succeeded", "failed": "Failed" }
+      "status": {
+        "queued": "Queued",
+        "running": "Running",
+        "retrying": "Waiting to retry",
+        "success": "Succeeded",
+        "failed": "Failed"
+      }
     },
-    "errorCodes": { "SIMULATED_TIMEOUT": "Simulated timeout", "SIMULATED_FAILURE": "Simulated load failure", "VALIDATION": "Invalid input", "NOT_FOUND": "Not found", "INVALID_STATE": "Not allowed in this state", "DUPLICATE": "Possible duplicate needs confirmation", "other": "Unknown error" }
+    "errorCodes": {
+      "SIMULATED_TIMEOUT": "Simulated timeout",
+      "SIMULATED_FAILURE": "Simulated load failure",
+      "VALIDATION": "Invalid input",
+      "NOT_FOUND": "Not found",
+      "INVALID_STATE": "Not allowed in this state",
+      "DUPLICATE": "Possible duplicate needs confirmation",
+      "other": "Unknown error"
+    }
   },
   "agentOffice": {
     "intro": "Type an instruction: a router picks a target from this portfolio's project list and role agents draft a plan. Nothing runs until a person approves it.",
@@ -195,8 +576,18 @@
     "officeLabel": "Desks and status of the four agents",
     "graphTitle": "Orchestration flow",
     "agentName": "{role} {letter}",
-    "roles": { "analyst": "Analyst", "builder": "Builder", "qa": "QA", "reporter": "Reporter" },
-    "status": { "idle": "Idle", "working": "Working", "waiting": "Awaiting approval", "error": "Error" },
+    "roles": {
+      "analyst": "Analyst",
+      "builder": "Builder",
+      "qa": "QA",
+      "reporter": "Reporter"
+    },
+    "status": {
+      "idle": "Idle",
+      "working": "Working",
+      "waiting": "Awaiting approval",
+      "error": "Error"
+    },
     "graph": {
       "instruction": "Instruction",
       "router": "Router",
@@ -205,9 +596,20 @@
       "approval": "Human approval",
       "execution": "Execution",
       "result": "Result",
-      "state": { "pending": "Pending", "active": "In progress", "done": "Done", "failed": "Failed" }
+      "state": {
+        "pending": "Pending",
+        "active": "In progress",
+        "done": "Done",
+        "failed": "Failed"
+      }
     },
-    "sessions": { "title": "Sessions", "new": "New session", "empty": "No sessions yet.", "turns": "{count} instruction(s)", "open": "Open session: {title}" },
+    "sessions": {
+      "title": "Sessions",
+      "new": "New session",
+      "empty": "No sessions yet.",
+      "turns": "{count} instruction(s)",
+      "open": "Open session: {title}"
+    },
     "chat": {
       "label": "Conversation log",
       "newTitle": "New instruction",
@@ -259,14 +661,23 @@
       "pendingHint": "No tool runs before approval.",
       "skipped": "Skipped"
     },
-    "tasks": { "analyst": "Map the structure and features of {project}", "builder": "Draft changes for {project}", "qa": "Verify {project}", "reporter": "Write the result report for {project}" },
+    "tasks": {
+      "analyst": "Map the structure and features of {project}",
+      "builder": "Draft changes for {project}",
+      "qa": "Verify {project}",
+      "reporter": "Write the result report for {project}"
+    },
     "editor": {
       "title": "Edit plan",
       "project": "Target project",
       "steps": "Steps to run",
       "save": "Save changes",
       "cancel": "Cancel",
-      "errors": { "no-steps": "Keep at least one step.", "unknown-project": "That project is not among the candidates.", "unknown-step": "Unknown step." }
+      "errors": {
+        "no-steps": "Keep at least one step.",
+        "unknown-project": "That project is not among the candidates.",
+        "unknown-step": "Unknown step."
+      }
     },
     "run": {
       "start": "Run",
@@ -278,7 +689,16 @@
       "done": "Run finished.",
       "failed": "The run failed. You can run it again."
     },
-    "stepStatus": { "pending": "Pending", "queued": "Queued", "running": "Running", "retrying": "Waiting to retry", "success": "Succeeded", "failed": "Failed", "skipped": "Skipped", "cancelled": "Stopped" },
+    "stepStatus": {
+      "pending": "Pending",
+      "queued": "Queued",
+      "running": "Running",
+      "retrying": "Waiting to retry",
+      "success": "Succeeded",
+      "failed": "Failed",
+      "skipped": "Skipped",
+      "cancelled": "Stopped"
+    },
     "tools": {
       "read_manifest": "Checked {features} features and {automations} automations",
       "edit_files": "Simulated change: {files} files, {lines} lines",
@@ -286,9 +706,24 @@
       "review_checklist": "Checked {items} checklist items",
       "write_report": "Drafted a report with {sections} sections"
     },
-    "summary": { "title": "Result summary", "body": "{completed}/{total} steps done for {project}" },
-    "turnStatus": { "no-match": "No target", "planned": "Awaiting approval", "approved": "Approved", "rejected": "Rejected", "running": "Running", "done": "Done", "failed": "Failed" },
-    "errors": { "required": "Enter an instruction.", "too-short": "Use at least two characters.", "too-long": "Keep it within 300 characters." },
+    "summary": {
+      "title": "Result summary",
+      "body": "{completed}/{total} steps done for {project}"
+    },
+    "turnStatus": {
+      "no-match": "No target",
+      "planned": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "running": "Running",
+      "done": "Done",
+      "failed": "Failed"
+    },
+    "errors": {
+      "required": "Enter an instruction.",
+      "too-short": "Use at least two characters.",
+      "too-long": "Keep it within 300 characters."
+    },
     "errorCodes": {
       "SIMULATED_TIMEOUT": "Simulated timeout",
       "SIMULATED_FAILURE": "Simulated load failure",
@@ -303,7 +738,14 @@
   },
   "revenueAnalytics": {
     "tabsLabel": "Switch analysis view",
-    "tabs": { "overview": "Overview", "ranking": "Content ranking", "new-content": "New content", "campaigns": "Promotion effect", "pipeline": "Data pipeline", "report": "Weekly report" },
+    "tabs": {
+      "overview": "Overview",
+      "ranking": "Content ranking",
+      "new-content": "New content",
+      "campaigns": "Promotion effect",
+      "pipeline": "Data pipeline",
+      "report": "Weekly report"
+    },
     "emptyTitle": "No revenue data loaded",
     "emptyBody": "Upload a CSV in the Data pipeline tab or switch the scenario.",
     "asOf": "As of {date}",
@@ -315,8 +757,24 @@
     "nothingToIngest": "No more days to ingest (everything is loaded).",
     "actionFailed": "Request failed: {reason}",
     "refreshFailed": "Could not load the latest data, so the previous data is shown.",
-    "filters": { "label": "Analysis filters", "period": "Period", "days": "Last {days} days", "channel": "Channel", "type": "Content type", "all": "All" },
-    "contentTypes": { "Game": "Game", "Webtoon": "Webtoon", "Music": "Music", "Video": "Video", "E-book": "E-book", "App": "App", "Education": "Education", "Lifestyle": "Lifestyle" },
+    "filters": {
+      "label": "Analysis filters",
+      "period": "Period",
+      "days": "Last {days} days",
+      "channel": "Channel",
+      "type": "Content type",
+      "all": "All"
+    },
+    "contentTypes": {
+      "Game": "Game",
+      "Webtoon": "Webtoon",
+      "Music": "Music",
+      "Video": "Video",
+      "E-book": "E-book",
+      "App": "App",
+      "Education": "Education",
+      "Lifestyle": "Lifestyle"
+    },
     "kpi": {
       "total": "Total, last {days} days",
       "day": "As-of day · vs previous day",
@@ -327,7 +785,22 @@
     "trendTitle": "Daily total ({from} – {to}, virtual amount)",
     "shareTitle": "Share by channel",
     "shareDesc": "Channel share in each of {count} periods (each period sums to 100%)",
-    "ranking": { "search": "Search content or partner", "searchPlaceholder": "Part of a name", "export": "Export ranking CSV", "count": "{count} item(s) · {from} – {to}", "caption": "Content ranking ({from} – {to})", "rank": "Rank", "name": "Content", "partner": "Partner", "type": "Type", "amount": "Amount (virtual)", "units": "Units", "share": "Share", "change": "vs previous period", "empty": "No content matches the filters" },
+    "ranking": {
+      "search": "Search content or partner",
+      "searchPlaceholder": "Part of a name",
+      "export": "Export ranking CSV",
+      "count": "{count} item(s) · {from} – {to}",
+      "caption": "Content ranking ({from} – {to})",
+      "rank": "Rank",
+      "name": "Content",
+      "partner": "Partner",
+      "type": "Type",
+      "amount": "Amount (virtual)",
+      "units": "Units",
+      "share": "Share",
+      "change": "vs previous period",
+      "empty": "No content matches the filters"
+    },
     "newContent": {
       "window": "Cumulative window",
       "days": "First {days} days",
@@ -347,7 +820,12 @@
       "tier": "Band",
       "empty": "No content released within {window} days"
     },
-    "tiers": { "fast": "Fast start", "steady": "Steady start", "slow": "Slow start", "pending": "Not rated yet" },
+    "tiers": {
+      "fast": "Fast start",
+      "steady": "Steady start",
+      "slow": "Slow start",
+      "pending": "Not rated yet"
+    },
     "campaigns": {
       "methodTitle": "How the effect is measured",
       "method": "Uplift = daily average during the campaign ÷ daily average over the same number of days right before it − 1. The daily average for the same number of days after it ends is shown too (only once those days have passed).",
@@ -366,13 +844,31 @@
       "select": "Campaign to chart",
       "chartTitle": "{name} · daily averages before/during/after (virtual amount)",
       "empty": "No campaigns match the filters",
-      "kinds": { "coupon": "Discount coupon", "reward": "Reward points", "featured": "Featured placement" },
-      "statuses": { "ok": "Measured", "insufficient": "Not enough data before", "running": "Running" },
-      "phases": { "pre": "Before", "during": "During", "post": "After" }
+      "kinds": {
+        "coupon": "Discount coupon",
+        "reward": "Reward points",
+        "featured": "Featured placement"
+      },
+      "statuses": {
+        "ok": "Measured",
+        "insufficient": "Not enough data before",
+        "running": "Running"
+      },
+      "phases": {
+        "pre": "Before",
+        "during": "During",
+        "post": "After"
+      }
     },
     "pipeline": {
       "intro": "Download the sample CSV and upload it as is to try validate → load → dashboard update. Files are read only inside your browser and never sent anywhere.",
-      "steps": { "download": "Get the sample", "upload": "Upload a file", "validate": "Check the validation report", "load": "Load", "reflect": "Dashboard updates" },
+      "steps": {
+        "download": "Get the sample",
+        "upload": "Upload a file",
+        "validate": "Check the validation report",
+        "load": "Load",
+        "reflect": "Dashboard updates"
+      },
       "sample": "Download sample CSV",
       "sampleReady": "Sample CSV downloaded.",
       "file": "Choose a CSV file",
@@ -380,7 +876,13 @@
       "working": "Working…",
       "busyIgnored": "The previous step is still running, so {file} was not taken. Pick it again when it finishes.",
       "schemaTitle": "Required columns and rules",
-      "schema": { "date": "Date YYYY-MM-DD (must exist, within the data period)", "content_id": "Content id (e.g. ttl-001)", "channel_id": "Channel id (e.g. mkt-1)", "amount": "Amount, virtual · integer 0 or more", "units": "Units · integer 0 or more" },
+      "schema": {
+        "date": "Date YYYY-MM-DD (must exist, within the data period)",
+        "content_id": "Content id (e.g. ttl-001)",
+        "channel_id": "Channel id (e.g. mkt-1)",
+        "amount": "Amount, virtual · integer 0 or more",
+        "units": "Units · integer 0 or more"
+      },
       "reportTitle": "Validation report · {file}",
       "summary": "{valid} of {total} row(s) can be loaded · dates {from} – {to}",
       "clean": "No problems found.",
@@ -403,11 +905,34 @@
       "date": "Date",
       "content": "Content id",
       "channel": "Channel id",
-      "sources": { "initial": "Initial load", "upload": "CSV upload", "auto": "Auto ingest" },
-      "fileErrors": { "empty": "The file has no data rows.", "missing-columns": "Required columns are missing: {columns}", "too-large": "The file is too large (max 2 MB).", "too-many-rows": "Too many rows (max 20,000).", "unclosed-quote": "The file ends inside an unclosed quote." }
+      "sources": {
+        "initial": "Initial load",
+        "upload": "CSV upload",
+        "auto": "Auto ingest"
+      },
+      "fileErrors": {
+        "empty": "The file has no data rows.",
+        "missing-columns": "Required columns are missing: {columns}",
+        "too-large": "The file is too large (max 2 MB).",
+        "too-many-rows": "Too many rows (max 20,000).",
+        "unclosed-quote": "The file ends inside an unclosed quote."
+      }
     },
-    "issues": { "malformed": "Malformed", "duplicate": "Duplicate", "existing": "Already loaded", "missing-day": "Missing day" },
-    "reasons": { "column-count": "Wrong number of columns", "invalid-date": "Invalid date", "out-of-range": "Date outside the data period", "unknown-content": "Unknown content id", "unknown-channel": "Unknown channel id", "invalid-amount": "Invalid amount", "invalid-units": "Invalid units" },
+    "issues": {
+      "malformed": "Malformed",
+      "duplicate": "Duplicate",
+      "existing": "Already loaded",
+      "missing-day": "Missing day"
+    },
+    "reasons": {
+      "column-count": "Wrong number of columns",
+      "invalid-date": "Invalid date",
+      "out-of-range": "Date outside the data period",
+      "unknown-content": "Unknown content id",
+      "unknown-channel": "Unknown channel id",
+      "invalid-amount": "Invalid amount",
+      "invalid-units": "Invalid units"
+    },
     "report": {
       "title": "Weekly report · {from} – {to}",
       "print": "Print",
@@ -429,18 +954,41 @@
       "qualityLine": "Latest load ({source}, {at} UTC): {added} row(s) loaded · malformed {malformed} · duplicate {duplicate} · already loaded {existing} · missing days {missing}",
       "qualityNone": "No loads yet."
     },
-    "errorCodes": { "SIMULATED_TIMEOUT": "Simulated timeout", "SIMULATED_FAILURE": "Simulated load failure", "VALIDATION": "Invalid input", "NOT_FOUND": "Not found", "INVALID_STATE": "Not allowed in this state", "other": "Unknown error" }
+    "errorCodes": {
+      "SIMULATED_TIMEOUT": "Simulated timeout",
+      "SIMULATED_FAILURE": "Simulated load failure",
+      "VALIDATION": "Invalid input",
+      "NOT_FOUND": "Not found",
+      "INVALID_STATE": "Not allowed in this state",
+      "other": "Unknown error"
+    }
   },
   "marketWatch": {
     "tabsLabel": "Switch view",
-    "tabs": { "snapshot": "Rankings & changes", "watchlist": "Watchlist", "automation": "Collection & health" },
+    "tabs": {
+      "snapshot": "Rankings & changes",
+      "watchlist": "Watchlist",
+      "automation": "Collection & health"
+    },
     "channel": "Channel",
     "date": "Collected on",
     "exportCsv": "Export CSV",
     "tableCaption": "{channel} top 100 · {date}",
-    "cols": { "rank": "Rank", "name": "Content", "change": "vs. previous", "judgement": "On our channel", "watch": "Watch" },
-    "change": { "new": "New" },
-    "judgement": { "carried": "Carried", "review": "Needs review", "not-carried": "Not carried" },
+    "cols": {
+      "rank": "Rank",
+      "name": "Content",
+      "change": "vs. previous",
+      "judgement": "On our channel",
+      "watch": "Watch"
+    },
+    "change": {
+      "new": "New"
+    },
+    "judgement": {
+      "carried": "Carried",
+      "review": "Needs review",
+      "not-carried": "Not carried"
+    },
     "matchedTo": "· candidate: {name}",
     "legend": "Rule: name similarity {match} or higher = carried, {review} or higher = needs review, otherwise not carried",
     "judgeChart": "Items per judgement",
@@ -454,10 +1002,46 @@
     "emptyBody": "Run a collection from the Collection & health tab.",
     "refreshFailed": "Could not reload the latest data. Showing what was last received.",
     "actionFailed": "Request failed: {reason}",
-    "diff": { "title": "Changes since the previous collection", "newEntries": "New entries {count}", "risers": "Big risers (+{min} or more) {count}", "dropouts": "Drop-outs {count}", "none": "None", "up": "▲{n}", "down": "▼{n}", "prevRank": "(was #{rank})" },
-    "watch": { "caption": "Watchlist · as of {date}", "count": "{count}/{limit}", "outOfChart": "Not ranked", "actions": "Actions", "remove": "Remove", "removeLabel": "Remove from watchlist: {name}", "emptyTitle": "No watched items", "emptyBody": "Press Watch in the ranking table or use Add data in the toolbar.", "added": "Added to the watchlist: {name}", "removed": "Removed from the watchlist." },
-    "auto": { "clock": "Simulated time {now}", "clockHint": "Nothing actually waits. Job time and retry intervals (30 s → 60 s) are recorded on the simulated clock only.", "healthTitle": "Job health", "historyCaption": "Run history (including missed runs)", "liveRunning": "Running {job}…", "runNow": "Run now", "running": "Running…", "runLabel": "Run now: {job}", "runOk": "{job}: succeeded ({count} attempt(s))", "runFailedReason": "{job}: failed ({count} attempt(s)) · {reason} · run it again", "runNeedsCollect": "{job}: failed ({count} attempt(s)) · {reason} · run the external ranking collection first" },
-    "jobs": { "catalog-sync": "Our catalog sync", "rank-collect": "External ranking collection", "report-build": "Daily report build & send (simulated)" },
+    "diff": {
+      "title": "Changes since the previous collection",
+      "newEntries": "New entries {count}",
+      "risers": "Big risers (+{min} or more) {count}",
+      "dropouts": "Drop-outs {count}",
+      "none": "None",
+      "up": "▲{n}",
+      "down": "▼{n}",
+      "prevRank": "(was #{rank})"
+    },
+    "watch": {
+      "caption": "Watchlist · as of {date}",
+      "count": "{count}/{limit}",
+      "outOfChart": "Not ranked",
+      "actions": "Actions",
+      "remove": "Remove",
+      "removeLabel": "Remove from watchlist: {name}",
+      "emptyTitle": "No watched items",
+      "emptyBody": "Press Watch in the ranking table or use Add data in the toolbar.",
+      "added": "Added to the watchlist: {name}",
+      "removed": "Removed from the watchlist."
+    },
+    "auto": {
+      "clock": "Simulated time {now}",
+      "clockHint": "Nothing actually waits. Job time and retry intervals (30 s → 60 s) are recorded on the simulated clock only.",
+      "healthTitle": "Job health",
+      "historyCaption": "Run history (including missed runs)",
+      "liveRunning": "Running {job}…",
+      "runNow": "Run now",
+      "running": "Running…",
+      "runLabel": "Run now: {job}",
+      "runOk": "{job}: succeeded ({count} attempt(s))",
+      "runFailedReason": "{job}: failed ({count} attempt(s)) · {reason} · run it again",
+      "runNeedsCollect": "{job}: failed ({count} attempt(s)) · {reason} · run the external ranking collection first"
+    },
+    "jobs": {
+      "catalog-sync": "Our catalog sync",
+      "rank-collect": "External ranking collection",
+      "report-build": "Daily report build & send (simulated)"
+    },
     "health": {
       "schedule": "Daily at {time} (simulated)",
       "lastSuccess": "Last success {at}",
@@ -466,12 +1050,62 @@
       "failures": "{count} consecutive failure(s)",
       "staleWarn": "{hours} hours since the last success (limit {limit} hours).",
       "slots": "Recent runs",
-      "status": { "ok": "Healthy", "failing": "Failing", "stale": "Stale", "no-data": "No data" },
-      "slot": { "success": "Succeeded", "failed": "Failed", "missed": "Missed run", "pending": "Pending" }
+      "status": {
+        "ok": "Healthy",
+        "failing": "Failing",
+        "stale": "Stale",
+        "no-data": "No data"
+      },
+      "slot": {
+        "success": "Succeeded",
+        "failed": "Failed",
+        "missed": "Missed run",
+        "pending": "Pending"
+      }
     },
-    "history": { "at": "Time", "job": "Job", "slot": "Run date", "status": "Result", "attempts": "Attempts", "error": "Error", "ok": "ok", "fail": "failed", "empty": "No runs yet." },
-    "report": { "title": "Report preview (outbox)", "simulated": "Sending simulated · nothing is sent", "date": "Report date", "to": "To", "subject": "Subject", "subjectText": "[Daily report] External channel ranking changes · {date}", "builtAt": "Built", "counts": "New {new} · Risers {up} · Drop-outs {out}", "newEntries": "New entries", "risers": "Big risers", "dropouts": "Drop-outs", "opportunities": "New entries not carried on our channel", "opportunity": "{channel} #{rank} · {name} (similarity {score})", "watch": "Watched items", "watchLine": "{name} — {ranks}", "none": "None", "empty": "No report yet. Running a collection builds one." },
-    "errorCodes": { "SOURCE_TIMEOUT": "Source timed out (simulated)", "SOURCE_UNAVAILABLE": "Source not responding (simulated)", "NOT_COLLECTED": "Run date not collected", "MISSED_RUN": "Did not run at the scheduled time", "SIMULATED_TIMEOUT": "Simulated timeout", "VALIDATION": "Invalid input", "NOT_FOUND": "Not found", "LIMIT": "The watchlist is full", "NO_CANDIDATE": "No candidate to add", "INVALID_STATE": "Cannot be processed in this state (reload the page)", "other": "Unknown error" }
+    "history": {
+      "at": "Time",
+      "job": "Job",
+      "slot": "Run date",
+      "status": "Result",
+      "attempts": "Attempts",
+      "error": "Error",
+      "ok": "ok",
+      "fail": "failed",
+      "empty": "No runs yet."
+    },
+    "report": {
+      "title": "Report preview (outbox)",
+      "simulated": "Sending simulated · nothing is sent",
+      "date": "Report date",
+      "to": "To",
+      "subject": "Subject",
+      "subjectText": "[Daily report] External channel ranking changes · {date}",
+      "builtAt": "Built",
+      "counts": "New {new} · Risers {up} · Drop-outs {out}",
+      "newEntries": "New entries",
+      "risers": "Big risers",
+      "dropouts": "Drop-outs",
+      "opportunities": "New entries not carried on our channel",
+      "opportunity": "{channel} #{rank} · {name} (similarity {score})",
+      "watch": "Watched items",
+      "watchLine": "{name} — {ranks}",
+      "none": "None",
+      "empty": "No report yet. Running a collection builds one."
+    },
+    "errorCodes": {
+      "SOURCE_TIMEOUT": "Source timed out (simulated)",
+      "SOURCE_UNAVAILABLE": "Source not responding (simulated)",
+      "NOT_COLLECTED": "Run date not collected",
+      "MISSED_RUN": "Did not run at the scheduled time",
+      "SIMULATED_TIMEOUT": "Simulated timeout",
+      "VALIDATION": "Invalid input",
+      "NOT_FOUND": "Not found",
+      "LIMIT": "The watchlist is full",
+      "NO_CANDIDATE": "No candidate to add",
+      "INVALID_STATE": "Cannot be processed in this state (reload the page)",
+      "other": "Unknown error"
+    }
   },
   "partnerOutreach": {
     "chartTitle": "Candidates per stage",
@@ -819,5 +1453,15 @@
       "other": "Try again in a moment"
     }
   },
-  "states": { "loading": "Loading…", "emptyTitle": "No data", "emptyBody": "Change the filters or generate data.", "errorTitle": "Something went wrong", "errorBody": "Please try again in a moment.", "retry": "Retry", "notFoundTitle": "Page not found", "notFoundBody": "Check the address or go back home.", "goHome": "Go home" }
+  "states": {
+    "loading": "Loading…",
+    "emptyTitle": "No data",
+    "emptyBody": "Change the filters or generate data.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Please try again in a moment.",
+    "retry": "Retry",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "Check the address or go back home.",
+    "goHome": "Go home"
+  }
 }

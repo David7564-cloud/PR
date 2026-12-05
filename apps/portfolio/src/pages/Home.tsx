@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
+import { CompetencyCard } from '@shared/components/CompetencyCard';
 import { ProjectCard } from '@shared/components/ProjectCard';
 import { careerSpan, formatYm } from '@shared/content/period';
 import { useI18n } from '@shared/i18n/I18nProvider';
 import type { RegistryEntry } from '@shared/registry/aggregate';
-import { evidenceCounts } from '@shared/registry/status';
 import { profile } from '../profile';
 import { registry } from '../registry';
+import { OutcomeCards } from '@shared/components/OutcomeCards';
+import { PortfolioPdfLink } from '@shared/components/PortfolioPdfLink';
 import './pages.css';
 
 export function Home() {
@@ -24,7 +26,7 @@ export function Home() {
         <div>
           <div className="kicker">{loc(profile.identity.kicker)}</div>
           <h1>{loc(profile.identity.headline)}</h1>
-          <p>{loc(profile.identity.summary)}</p>
+          <p><span data-public-career-field="summary">{loc(profile.identity.summary)}</span></p>
           <div className="hero-actions">
             <button type="button" className="btn" onClick={scrollToFeatured}>
               {t('home.ctaProjects')}
@@ -32,6 +34,7 @@ export function Home() {
             <Link className="btn btn-ghost" to="/career">
               {t('home.ctaCareer')}
             </Link>
+            <PortfolioPdfLink />
           </div>
         </div>
         <aside className="panel career-summary" data-testid="career-summary" aria-labelledby="career-summary-h">
@@ -43,21 +46,19 @@ export function Home() {
                 <span className="period">
                   {formatYm(c.start)} ~ {c.end ? formatYm(c.end) : t('career.present')}
                 </span>
-                <b>{loc(c.title)}</b> <span className="muted">{loc(c.headline)}</span>
+                <b><span data-public-career-field={`title:${c.id}`}>{loc(c.title)}</span></b> <span className="muted">{loc(c.headline)}</span>
               </li>
             ))}
           </ol>
         </aside>
       </section>
 
+      <OutcomeCards compact />
       <section aria-labelledby="home-comp" className="spaced">
         <h2 id="home-comp">{t('home.competencies')}</h2>
         <ul className="competency-grid">
           {profile.competencies.map((c) => (
-            <li key={c.id} className="panel">
-              <h3>{loc(c.title)}</h3>
-              <p>{loc(c.desc)}</p>
-            </li>
+            <CompetencyCard key={c.id} entry={c} />
           ))}
         </ul>
       </section>
@@ -77,13 +78,6 @@ export function Home() {
       <section aria-labelledby="home-impact" className="spaced">
         <h2 id="home-impact">{t('home.impactTitle')}</h2>
         <p className="muted">{t('home.impactNote')}</p>
-        <ul className="evidence-counts">
-          {evidenceCounts(registry.entries).map((c) => (
-            <li key={c.type}>
-              {t(`status.evidence.${c.type}`)} <b>{c.count}</b>
-            </li>
-          ))}
-        </ul>
         <Link to="/impact">{t('home.impactLink')} →</Link>
       </section>
 

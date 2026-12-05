@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useI18n } from '@shared/i18n/I18nProvider';
 import { useTheme } from '../theme';
+import { PortfolioPdfLink } from '@shared/components/PortfolioPdfLink';
 import './layout.css';
 
 const NAV = [
@@ -10,7 +11,6 @@ const NAV = [
   ['/projects', 'nav.projects'],
   ['/impact', 'nav.impact'],
   ['/ai-technology', 'nav.aiTech'],
-  ['/case-studies', 'nav.caseStudies'],
   ['/about', 'nav.about'],
 ] as const;
 
@@ -60,6 +60,7 @@ export function Layout() {
             ))}
           </nav>
           <div className="header-tools">
+            <PortfolioPdfLink compact />
             <button className="chip" onClick={() => setLang(lang === 'ko' ? 'en' : 'ko')} aria-label={t('nav.switchLangLabel')}>
               {t('nav.switchLang')}
             </button>

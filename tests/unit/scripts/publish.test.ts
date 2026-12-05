@@ -89,11 +89,17 @@ describe('Pages 배포 워크플로', () => {
     expect(include).toEqual(['.github/workflows/pages.yml']);
     expect(exclude).toEqual(['.github/CODEOWNERS', '.github/workflows/other.yml']);
   });
-  it('워크플로는 빌드 결과(dist)만 올리고 비공개 금칙어 목록이나 비밀값을 쓰지 않는다', () => {
+  it('수동 배포도 동일한 보안 검증을 거치고 dist 만 배포한다', () => {
     const yml = readFileSync('.github/workflows/pages.yml', 'utf8');
-    expect(yml).toMatch(/npm run build/);
-    expect(yml).toMatch(/path: dist/);
-    expect(yml).not.toMatch(/secrets\.|denylist|security-check/i);
+    const release = readFileSync('.github/workflows/v6-release.yml', 'utf8');
+    expect(yml).toContain('uses: ./.github/workflows/v6-release.yml');
+    expect(yml).toContain('secrets: inherit');
+    expect(yml).not.toContain('actions/deploy-pages');
+    expect(release).toMatch(/npm run build/);
+    expect(release).toMatch(/path: dist/);
+    expect(release).toContain('Required private security tests (release gate)');
+    expect(release).toContain('needs: build');
+    expect(release).toContain('exit 1');
   });
 });
 

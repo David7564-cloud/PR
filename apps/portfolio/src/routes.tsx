@@ -50,7 +50,7 @@ const ROUTES: [string, ReactNode, string?][] = [
   ['/impact', <Impact />],
   ['/case-studies', <CaseStudies />],
   ['/about', <About />],
-  ['/demo', <Navigate to="/projects/demos" replace />],
+  ['/demo', <Navigate to="/projects?type=live-demo" replace />],
   ['*', <NotFound />],
 ];
 

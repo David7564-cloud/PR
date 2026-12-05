@@ -12,6 +12,7 @@ export function AutomationPanel() {
     <section aria-labelledby="ai-panel-h">
       <h2 id="ai-panel-h">{t('automation.title')}</h2>
       <p className="muted">{t('automation.subtitle')}</p>
+      <p><Link to="/impact">{t('automation.impactLink')} →</Link></p>
       {entries.length === 0 ? (
         <EmptyState title={t('automation.empty')} />
       ) : (

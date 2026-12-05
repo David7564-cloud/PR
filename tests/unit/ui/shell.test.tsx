@@ -71,6 +71,8 @@ describe('Layout', () => {
     expect(nav.textContent).toContain('Projects');
     expect(nav.textContent).not.toContain('Skills');
     expect(nav.textContent).not.toContain('Live Demo');
+    expect(nav.textContent).not.toContain('Case Studies');
+    expect(nav.querySelectorAll('a')).toHaveLength(6);
   });
   it('테마 버튼은 라이트 테마 여부를 aria-pressed 로 알린다', () => {
     renderLayout();

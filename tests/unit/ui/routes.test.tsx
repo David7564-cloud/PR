@@ -18,14 +18,15 @@ export const at = (path: string) =>
   );
 
 describe('라우트', () => {
-  it('옛 #/demo 는 Live Demo 모음, 브레드크럼은 Projects', async () => {
-    at('/demo');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Live Demo' })).toBeTruthy();
-    expect(screen.getByRole('navigation', { name: '현재 위치' }).textContent).toContain('Projects');
+  it.each(['/demo','/projects/demos'])('%s 는 Projects의 Live Demo 필터로 연결된다', async (path) => {
+    at(path);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Projects' })).toBeTruthy();
+    expect(screen.getByTestId('project-type-live-demo').getAttribute('aria-pressed')).toBe('true');
   });
-  it('#/projects/demos 는 상세가 아니라 데모 모음', async () => {
-    at('/projects/demos');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Live Demo' })).toBeTruthy();
+  it('옛 사례 주소는 Projects의 사례 필터로 연결된다', async () => {
+    at('/case-studies');
+    expect(await screen.findByRole('heading',{level:1,name:'Projects'})).toBeTruthy();
+    expect(screen.getByTestId('project-type-case-study').getAttribute('aria-pressed')).toBe('true');
   });
   it.each([
     ['/ai-automation', 'automation'],

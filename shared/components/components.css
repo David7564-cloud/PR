@@ -129,3 +129,24 @@
   .section-toc ol { display: block; }
   .section-toc { position: sticky; top: 5rem; align-self: start; }
 }
+
+/* V6: project summaries only; keep the original theme tokens and live-demo UI. */
+.card[data-testid="project-card"] .card-body {padding:20px;gap:12px;min-width:0;overflow-wrap:anywhere;}
+.card[data-testid="project-card"] h3 {font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.02em;margin:0;word-break:keep-all;overflow-wrap:anywhere;}
+.card[data-testid="project-card"] .project-summary {font-size:15px;line-height:1.7;font-weight:400;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+.card[data-testid="project-card"] .tag {font-size:12px;letter-spacing:.03em;}
+.card[data-testid="project-card"] .card-facts {gap:6px;margin:0;font-size:15px;line-height:1.7;min-width:0;}
+.card[data-testid="project-card"] .card-facts dt {font-size:13px;font-weight:600;color:var(--muted);}
+.card[data-testid="project-card"] .card-facts dd {margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere;font-weight:400;}
+.card[data-testid="project-card"] .card-facts dd:last-child {margin:0;}
+.card[data-testid="project-card"] .badge {font-size:12px;white-space:normal;line-height:1.5;}
+.card[data-testid="project-card"] .card-actions {padding-top:12px;border-top:1px solid var(--line);}
+.card[data-testid="project-card"] .card-actions a {font-size:14px;display:inline-flex;align-items:center;min-height:44px;}
+.project-kpi {display:grid;gap:4px;padding:14px 16px;border-radius:var(--radius-sm);background:var(--soft);min-width:0;}
+.project-kpi.baseline {background:var(--panel-2);}
+.project-kpi-label {font-size:13px;color:var(--muted);font-weight:600;}
+.project-kpi-value {font-size:34px;line-height:1.2;font-weight:800;color:var(--accent-text);font-variant-numeric:tabular-nums;}
+.project-kpi.baseline .project-kpi-value {color:var(--text);}
+.project-kpi-detail {font-size:14px;line-height:1.6;color:var(--text);}
+.project-kpi small {font-size:12px;color:var(--muted);line-height:1.5;}
+@media (max-width:650px){.card[data-testid="project-card"] .card-body{padding:18px;}.card[data-testid="project-card"] h3{font-size:19px;}.project-kpi-value{font-size:30px;}}

@@ -1,0 +1,93 @@
+name: Verify and deploy V6 readability
+# V6: keep private security checks mandatory for release; never commit private lists.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/v6-release.yml'
+      - 'apps/**'
+      - 'shared/**'
+      - 'security/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'projects/**'
+      - 'synthetic-data/**'
+      - 'screenshots/**'
+      - 'package*.json'
+      - 'vite.config.ts'
+      - 'playwright.config.ts'
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      PORTFOLIO_DENYLIST:
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'David7564-cloud/PR'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Confirm original design and demo files
+        run: git diff --exit-code 5af4a5587a51dcb613841a86398319779bfa65f8 HEAD -- shared/design-system projects screenshots
+      - run: npm run build
+      - run: npm test
+      - name: Check browser test discovery
+        run: npx playwright test --list
+      - run: npx playwright install --with-deps chromium
+      - name: Quick project navigation and filter regression
+        run: npm run test:e2e -- tests/e2e/registry.spec.ts tests/e2e/projects-filter.spec.ts tests/e2e/unified-projects.spec.ts
+      - name: Public browser regression tests
+        run: npm run test:e2e -- --grep-invert '금칙어'
+      - name: Install PDF validation utilities
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Required private security tests (release gate)
+        env:
+          PORTFOLIO_DENYLIST_SECRET: ${{ secrets.PORTFOLIO_DENYLIST }}
+          DAVID_PORTFOLIO_DENYLIST: ${{ runner.temp }}/portfolio-denylist.txt
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f "$DAVID_PORTFOLIO_DENYLIST"' EXIT
+          if [ -z "$PORTFOLIO_DENYLIST_SECRET" ]; then
+            echo "::error::Deployment blocked: PORTFOLIO_DENYLIST repository secret is missing. Public regression results do not constitute private security approval."
+            printf '%s\n' '### Release blocked: missing private denylist' 'Configure the repository Actions secret PORTFOLIO_DENYLIST with an approved non-empty UTF-8 list, then rerun this workflow.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          printf '%s\n' "$PORTFOLIO_DENYLIST_SECRET" > "$DAVID_PORTFOLIO_DENYLIST"
+          unset PORTFOLIO_DENYLIST_SECRET
+          npx tsx -e 'import { loadDenylist } from "./security/scanner/denylist"; if (!loadDenylist()) throw new Error("Private denylist not available");'
+          npm test
+          npm run test:e2e -- --grep '금칙어'
+          npm run build
+          npx tsx scripts/private-audit.ts
+          npx tsx scripts/generate-portfolio-pdf.ts
+      # PDFs are generated only after the production build and private checks.
+      # Do not rebuild here: it would remove the PDF files.
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

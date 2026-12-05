@@ -16,8 +16,8 @@ describe('About', () => {
     );
     expect(screen.getByRole('heading', { level: 1, name: 'About & Contact' })).toBeTruthy();
     expect(screen.getByRole('link', { name: /GitHub/ }).getAttribute('href')).toMatch(/^https:\/\/github\.com\//);
-    expect(screen.getByText(/포트폴리오 버전 2\.0\.0/)).toBeTruthy();
-    expect(screen.getByText(/마지막 갱신 2026-12-01/)).toBeTruthy();
+    expect(screen.getByText(/포트폴리오 버전 6\.1\.0/)).toBeTruthy();
+    expect(screen.getByText(/마지막 갱신 2026-12-03/)).toBeTruthy();
     expect(screen.queryByRole('link', { name: /이력서|Resume/ })).toBeNull();
     expect(container.innerHTML).not.toMatch(/mailto:/i);
   });

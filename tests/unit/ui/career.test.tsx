@@ -20,17 +20,17 @@ const show = () =>
   );
 
 describe('Career', () => {
-  it('8개 섹션 제목 순서', () => {
+  it('6개 경력 중심 섹션 제목 순서', () => {
     show();
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       'Career Summary', 'Career Timeline', 'Business Experience', 'AX Transformation Experience',
-      'Cross-functional Collaboration', 'Core Responsibilities', 'Related Projects', 'Professional Direction',
+      'Cross-functional Collaboration', 'Related Projects',
     ]);
   });
   it('타임라인은 최근순 3구간, AX 는 현재', () => {
     show();
     const items = within(screen.getByTestId('career-timeline')).getAllByRole('listitem');
-    expect(items).toHaveLength(3);
+    expect(items).toHaveLength(5);
     expect(items[0].textContent).toContain('2026.07 ~ 현재');
     expect(items[2].textContent).toContain('2016.08 ~ 2022.12');
   });
@@ -41,6 +41,6 @@ describe('Career', () => {
   });
   it('회사명 비공개 안내', () => {
     show();
-    expect(screen.getByText(/회사명은 공개하지 않습니다/)).toBeTruthy();
+    expect(screen.getByText(/근무 기업명은 공개 요청에 따라 표기/)).toBeTruthy();
   });
 });

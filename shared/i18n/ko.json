@@ -1,44 +1,232 @@
 {
-  "nav": { "home": "Home", "career": "Career", "impact": "Business Impact", "projects": "Projects", "aiTech": "AI & Technology", "caseStudies": "Case Studies", "about": "About", "brand": "DAVID / AI PORTFOLIO", "menu": "메뉴", "theme": "라이트 테마", "switchLang": "EN", "switchLangLabel": "EN · 영어로 보기", "primary": "주 메뉴" },
-  "aiTech": { "title": "AI & Technology", "subtitle": "AI 활용 방식, 기술, 시스템 구조, 품질·보안 검증을 프로젝트 근거와 함께 보여 줍니다.", "tabsLabel": "AI & Technology 하위 메뉴", "tabs": { "automation": "AI Automation", "skills": "Skills", "architecture": "Architecture", "quality": "Quality & Security" }, "quality": { "title": "Quality & Security", "intro": "공개하는 프로젝트는 아래 검사를 통과해야 합니다. 실행하지 않은 검사는 통과로 표시하지 않습니다.", "checks": { "typecheck": "타입 검사(TypeScript)", "unit": "단위 테스트(Vitest)", "e2e": "브라우저 E2E 테스트(Playwright, 데스크톱·모바일)", "security": "보안 검사: 금칙어·시크릿·연락처·외부 URL·git 이력", "standalone": "격리 복사본에서 설치·빌드·테스트를 다시 실행하는 독립 실행 검사" }, "tableCaption": "프로젝트별 자동 테스트 기록", "colProject": "프로젝트", "colUnit": "단위", "colE2e": "E2E", "colUpdated": "기록일", "note": "테스트 수는 manifest 에 기록한 값이며 사업 성과 지표가 아닙니다." } },
+  "nav": {
+    "home": "Home",
+    "career": "Career",
+    "impact": "Business Impact",
+    "projects": "Projects",
+    "aiTech": "AI & Technology",
+    "caseStudies": "Case Studies",
+    "about": "About",
+    "brand": "DAVID / AI PORTFOLIO",
+    "menu": "메뉴",
+    "theme": "라이트 테마",
+    "switchLang": "EN",
+    "switchLangLabel": "EN · 영어로 보기",
+    "primary": "주 메뉴"
+  },
+  "aiTech": {
+    "title": "AI & Technology",
+    "subtitle": "AI 활용 방식, 시스템 구조와 품질·보안 검증 결과를 프로젝트별로 소개합니다.",
+    "tabsLabel": "AI & Technology 하위 메뉴",
+    "tabs": {
+      "automation": "AI Automation",
+      "skills": "Skills",
+      "architecture": "Architecture",
+      "quality": "Quality & Security"
+    },
+    "quality": {
+      "title": "Quality & Security",
+      "intro": "공개하는 프로젝트는 아래 검사를 통과해야 합니다. 실행하지 않은 검사는 통과로 표시하지 않습니다.",
+      "checks": {
+        "typecheck": "타입 검사(TypeScript)",
+        "unit": "단위 테스트(Vitest)",
+        "e2e": "브라우저 E2E 테스트(Playwright, 데스크톱·모바일)",
+        "security": "보안 검사: 금칙어·시크릿·연락처·외부 URL·git 이력",
+        "standalone": "격리 복사본에서 설치·빌드·테스트를 다시 실행하는 독립 실행 검사"
+      },
+      "tableCaption": "프로젝트별 자동 테스트 기록",
+      "colProject": "프로젝트",
+      "colUnit": "단위",
+      "colE2e": "E2E",
+      "colUpdated": "기록일",
+      "note": "테스트 건수는 프로젝트 명세에 기록된 값이며 사업 성과 지표가 아닙니다."
+    }
+  },
   "impact": {
     "title": "Business Impact",
-    "subtitle": "프로젝트별 근거의 종류와 ROI 가정 계산을 구분해 보여 줍니다.",
+    "subtitle": "실제 업무 성과, 데모 검증 결과, 가정에 따른 예상 효과를 구분해 소개합니다.",
     "summaryTitle": "성과 근거 요약",
-    "notMeasured": "사업 성과 수치(시간 절감, 매출 변화 등)는 측정하지 않았습니다. 아래는 프로젝트별 근거의 종류이며 성과 수치가 아닙니다.",
+    "notMeasured": "공개 데모의 사업 효과는 별도로 측정하지 않았습니다. 위 업무 성과는 본인이 제공한 수치입니다.",
     "evidenceTitle": "근거 분류",
-    "tableCaption": "프로젝트별 구현 상태와 근거"
+    "tableCaption": "프로젝트별 구현 상태와 성과 근거",
+    "qualityLink": "기술 검증 및 테스트 기록 보기"
   },
-  "common": { "breadcrumb": "현재 위치", "viewDetail": "상세 보기", "liveDemo": "Live Demo", "all": "전체", "live": "실제 동작", "simulated": "시뮬레이션", "comingSoon": "준비 중", "back": "돌아가기", "disclaimer": "모든 데모 데이터는 가상으로 생성되었으며 실제 회사 정보·실적과 무관합니다.", "skipToContent": "본문으로 건너뛰기", "copyright": "© David · AI Portfolio", "aiSimulated": "AI 시뮬레이션" },
-  "home": { "ctaProjects": "대표 프로젝트", "ctaCareer": "경력 보기", "careerSummary": "경력 요약", "competencies": "핵심 역량", "featured": "대표 프로젝트", "allProjects": "전체 프로젝트 보기", "impactTitle": "성과 근거 요약", "impactNote": "사업 성과 수치는 측정하지 않았습니다. 아래는 프로젝트별 근거의 종류입니다.", "impactLink": "Business Impact 보기", "aiTitle": "AI 활용·검증 원칙", "aiLink": "AI & Technology 보기", "contactTitle": "연락", "contactText": "GitHub 프로필에서 공개 저장소를 볼 수 있습니다.", "contactLink": "About & Contact" },
-  "career": { "title": "Career", "selfReported": "경력 내용은 본인 진술이며 회사명은 공개하지 않습니다.", "rebuildNotice": "공개 프로젝트는 실제 업무 도구를 합성 데이터로 독립 재구현한 것입니다. 재구현 코드와 테스트는 AI 코딩 에이전트가 작성했고, 요구사항, 설계 결정, 결과 확인과 공개 승인은 본인이 했습니다.", "relatedFor": "{career} 관련 프로젝트", "sections": { "summary": "Career Summary", "timeline": "Career Timeline", "business": "Business Experience", "ax": "AX Transformation Experience", "collaboration": "Cross-functional Collaboration", "responsibilities": "Core Responsibilities", "related": "Related Projects", "direction": "Professional Direction" }, "span": "총 {years}년 {months}개월 · {asOf} 기준", "present": "현재" },
-  "projects": { "title": "Projects", "subtitle": "데모와 사례를 업무 영역·유형·기술로 찾아보세요.", "searchPlaceholder": "프로젝트·기술 검색", "searchLabel": "검색", "resultCount": "{count}개 프로젝트", "filterLabel": "카테고리 필터", "typeLabel": "유형", "stackLabel": "기술", "focusLabel": "업무 영역 필터" },
-  "focus": { "business": "사업", "automation": "자동화", "data-analytics": "데이터 분석", "ai-agent": "AI·에이전트", "product-service": "제품·서비스", "quality-assurance": "품질 보증" },
+  "common": {
+    "breadcrumb": "현재 위치",
+    "viewDetail": "상세 보기",
+    "liveDemo": "Live Demo",
+    "all": "전체",
+    "live": "실제 동작",
+    "simulated": "시뮬레이션",
+    "comingSoon": "준비 중",
+    "back": "돌아가기",
+    "disclaimer": "모든 데모 데이터는 가상으로 생성되었으며 실제 회사 정보·실적과 무관합니다.",
+    "skipToContent": "본문으로 건너뛰기",
+    "copyright": "© David · AI Portfolio",
+    "aiSimulated": "AI 시뮬레이션",
+    "pdfDownload": "포트폴리오 PDF 다운로드"
+  },
+  "home": {
+    "ctaProjects": "대표 프로젝트",
+    "ctaCareer": "경력 보기",
+    "careerSummary": "경력 요약",
+    "competencies": "핵심 역량",
+    "featured": "대표 프로젝트",
+    "allProjects": "전체 프로젝트 보기",
+    "impactTitle": "성과 근거 자세히 보기",
+    "impactNote": "실제 업무 성과와 공개 데모의 검증 결과를 구분해 소개합니다.",
+    "impactLink": "Business Impact 보기",
+    "aiTitle": "AI 활용·검증 원칙",
+    "aiLink": "AI & Technology 보기",
+    "contactTitle": "연락처",
+    "contactText": "GitHub에서 공개 프로젝트와 소스코드를 확인할 수 있습니다.",
+    "contactLink": "About & Contact"
+  },
+  "career": {
+    "title": "Career",
+    "selfReported": "근무 기업명은 공개 요청에 따라 표기하며, 경력은 본인 제공 정보입니다. 실제 고객 정보와 내부 자료는 공개하지 않습니다.",
+    "rebuildNotice": "공개 프로젝트는 실제 업무 도구를 합성 데이터로 독립 재구현한 것입니다. 재구현 코드와 테스트는 AI 코딩 에이전트가 작성했고, 요구사항, 설계 결정, 결과 확인과 공개 승인은 본인이 했습니다.",
+    "relatedFor": "{career} 관련 프로젝트",
+    "sections": {
+      "summary": "Career Summary",
+      "timeline": "Career Timeline",
+      "business": "Business Experience",
+      "ax": "AX Transformation Experience",
+      "collaboration": "Cross-functional Collaboration",
+      "responsibilities": "Core Responsibilities",
+      "related": "Related Projects",
+      "direction": "Professional Direction"
+    },
+    "span": "총 {years}년 {months}개월 · {asOf} 기준",
+    "present": "현재",
+    "directionLink": "업무 철학 및 관심 직무 보기"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "구현한 데모와 업무 개선 사례를 한곳에서 확인할 수 있습니다. 유형·업무 영역·기술별로 살펴보세요.",
+    "searchPlaceholder": "프로젝트·기술 검색",
+    "searchLabel": "검색",
+    "resultCount": "{count}개 프로젝트",
+    "filterLabel": "카테고리 필터",
+    "typeLabel": "유형",
+    "stackLabel": "기술",
+    "focusLabel": "업무 영역 필터",
+    "typeGroup": "프로젝트 유형 선택",
+    "allTypes": "전체 프로젝트",
+    "caseTypes": "Case Studies"
+  },
+  "focus": {
+    "business": "사업",
+    "automation": "자동화",
+    "data-analytics": "데이터 분석",
+    "ai-agent": "AI·에이전트",
+    "product-service": "제품·서비스",
+    "quality-assurance": "품질 보증"
+  },
   "status": {
-    "impl": { "live-demo": "라이브 데모", "design-only": "사례 소개(데모 없음)", "in-development": "개발 중" },
-    "demo": { "synthetic-static": "합성 데이터 · 브라우저 실행", "none": "데모 없음" },
-    "ai": { "mock-llm": "AI 시뮬레이션(MockLLM)", "rule-based": "규칙 기반", "none": "런타임 AI 없음", "real-llm": "실제 LLM" },
-    "usage": { "self-reported": "원본 실무 사용 · 본인 진술(근거 비공개)", "sample-only": "원본은 샘플 검증만", "not-used": "원본 운영 사용 없음", "unknown": "원본 운영 여부 미확인" },
-    "evidence": { "automated-tests": "자동 테스트", "live-demo": "라이브 데모", "design-doc": "설계 문서", "self-reported": "본인 진술" },
-    "labels": { "impl": "구현 상태", "demo": "데모 방식", "ai": "AI 연동", "usage": "원본 운영", "evidence": "근거 유형", "reference": "근거 위치", "verified": "마지막 검증", "none": "기록 없음" }
+    "impl": {
+      "live-demo": "라이브 데모",
+      "design-only": "사례 소개(데모 없음)",
+      "in-development": "개발 중"
+    },
+    "demo": {
+      "synthetic-static": "합성 데이터 · 브라우저 실행",
+      "none": "데모 없음"
+    },
+    "ai": {
+      "mock-llm": "AI 시뮬레이션(MockLLM)",
+      "rule-based": "규칙 기반",
+      "none": "실행 중 AI 호출 없음",
+      "real-llm": "실제 LLM"
+    },
+    "usage": {
+      "self-reported": "실제 업무 적용 · 본인 제공 정보(근거 비공개)",
+      "sample-only": "샘플 검증 · 운영 미적용",
+      "not-used": "원본 운영 사용 없음",
+      "unknown": "원본 운영 여부 미확인"
+    },
+    "evidence": {
+      "automated-tests": "자동 테스트",
+      "live-demo": "라이브 데모",
+      "design-doc": "설계 문서",
+      "self-reported": "본인 진술"
+    },
+    "labels": {
+      "impl": "구현 상태",
+      "demo": "데모 방식",
+      "ai": "AI 연동",
+      "usage": "원본 운영",
+      "evidence": "근거 유형",
+      "reference": "근거 위치",
+      "verified": "마지막 검증",
+      "none": "기록 없음"
+    }
   },
-  "card": { "problem": "문제", "features": "핵심 기능", "role": "내 역할", "screenAlt": "{title} 데모 화면" },
-  "categories": { "ai-workflow": "AI 워크플로 자동화", "analytics": "데이터 분석·대시보드", "monitoring": "모니터링·인텔리전스", "business-ops": "비즈니스 운영", "ai-agents": "AI 에이전트·오케스트레이션", "web-apps": "웹 애플리케이션", "content-automation": "콘텐츠 자동화", "dev-productivity": "개발 생산성" },
-  "type": { "live-demo": "Live Demo", "case-study": "Case Study" },
+  "card": {
+    "problem": "해결한 문제",
+    "features": "핵심 기능",
+    "role": "내 역할",
+    "screenAlt": "{title} 데모 화면"
+  },
+  "categories": {
+    "ai-workflow": "AI 워크플로 자동화",
+    "analytics": "데이터 분석·대시보드",
+    "monitoring": "모니터링·인텔리전스",
+    "business-ops": "비즈니스 운영",
+    "ai-agents": "AI 에이전트·오케스트레이션",
+    "web-apps": "웹 애플리케이션",
+    "content-automation": "콘텐츠 자동화",
+    "dev-productivity": "개발 생산성"
+  },
+  "type": {
+    "live-demo": "Live Demo",
+    "case-study": "Case Study"
+  },
   "detail": {
-    "sections": { "summary": "Executive Summary", "context": "Business Context", "problem": "Business Problem", "contribution": "My Contribution", "decisions": "Key Decisions", "solution": "Solution Design", "beforeAfter": "Before & After", "features": "Main Features", "demo": "Live Demo", "architecture": "Technical Architecture", "impact": "Business Impact", "quality": "Quality & Security", "limitations": "Limitations", "lessons": "Lessons Learned", "future": "Future Improvements" },
-    "contribution": { "problem": "문제 정의", "requirements": "요구사항", "design": "설계 선택", "rules": "업무 규칙", "aiAssisted": "AI 지원 구현", "verification": "본인 검증", "rebuild": "공개용 독립 재구현(AI 코딩 에이전트 작성)", "unverified": "확인되지 않은 부분" },
+    "sections": {
+      "summary": "Executive Summary",
+      "context": "Business Context",
+      "problem": "Business Problem",
+      "contribution": "My Contribution",
+      "decisions": "Key Decisions",
+      "solution": "Solution Design",
+      "beforeAfter": "Before & After",
+      "features": "Main Features",
+      "demo": "Live Demo",
+      "architecture": "Technical Architecture",
+      "impact": "Business Impact",
+      "quality": "Quality & Security",
+      "limitations": "Limitations",
+      "lessons": "Lessons Learned",
+      "future": "Future Improvements"
+    },
+    "contribution": {
+      "problem": "문제 정의",
+      "requirements": "요구사항",
+      "design": "설계 선택",
+      "rules": "업무 규칙",
+      "aiAssisted": "AI 지원 구현",
+      "verification": "본인 검증",
+      "rebuild": "공개용 독립 재구현(AI 코딩 에이전트 작성)",
+      "unverified": "확인되지 않은 부분"
+    },
     "rebuildNote": "공개 프로젝트는 실제 업무 도구를 합성 데이터로 독립 재구현한 것입니다. 재구현 코드와 테스트는 AI 코딩 에이전트가 작성했고, 요구사항, 설계 결정, 결과 확인과 공개 승인은 본인이 했습니다.",
     "toc": "목차",
     "roleSummary": "내 역할 요약:",
-    "decision": { "why": "근거", "alternatives": "검토한 대안" },
+    "decision": {
+      "why": "근거",
+      "alternatives": "검토한 대안"
+    },
     "before": "이전",
     "after": "이후",
     "aiUsageTitle": "AI 활용 구분",
-    "impactNotMeasured": "사업 성과 수치: 미측정. 근거 분류는 Business Impact 에서 확인할 수 있습니다.",
+    "impactNotMeasured": "공개 데모의 사업 효과는 미측정 상태입니다. 실제 업무 성과와 데모 검증 결과는 별개입니다.",
     "impactLink": "Business Impact 보기",
     "qualityGate": "공개 전 보안 검사(금칙어·시크릿·연락처·외부 URL)를 통과한 항목만 공개합니다.",
-    "aiOrigin": { "original": "원본 활용", "added": "재구현 추가" },
+    "aiOrigin": {
+      "original": "원본 활용",
+      "added": "재구현 추가"
+    },
     "testsPending": "테스트 결과는 데모 구현 후 기록됩니다.",
     "testsCase": "사례 카드는 데모가 없어 테스트 결과를 기록하지 않습니다.",
     "testsSummary": "단위 테스트 {unit}건 · E2E {e2e}건 · 갱신 {updated}",
@@ -48,18 +236,71 @@
     "architectureHint": "이 구조도는 포트폴리오 데모 시스템 기준입니다.",
     "noAi": "런타임 AI 기능 없음 · 설계·개발 단계에서 AI를 활용했습니다."
   },
-  "workflow": { "title": "AI 워크플로", "input": "Input", "processing": "Processing", "agent": "AI Agent", "validation": "Validation", "output": "Output", "feedback": "Feedback" },
-  "demo": { "title": "Live Demo", "subtitle": "브라우저 안에서 동작하는 데모입니다. 외부 서버나 실제 시스템에 연결하지 않습니다.", "notReady": "이 데모는 준비 중입니다.", "empty": "등록된 데모가 없습니다." },
-  "banner": { "synthetic": "모든 데이터는 가상으로 생성됨 · seed {seed}" },
-  "demoKit": { "howItWorks": "동작 방식 (How it works)", "added": "데이터를 추가했습니다.", "addFailed": "데이터를 추가하지 못했습니다. 다시 시도하세요.", "rebuildFailed": "데이터를 다시 만들지 못했습니다. 다시 시도하세요.", "toastClose": "알림 닫기", "chart": { "showData": "데이터 표 보기", "label": "항목", "value": "값", "desc": "{count}개 항목의 값" } },
-  "toolbar": { "label": "데모 데이터 제어", "seed": "시드", "scenario": "시나리오", "regenerate": "재생성", "reset": "초기화", "add": "데이터 추가", "scenarios": { "normal": "정상", "error": "오류", "empty": "빈 데이터" } },
+  "workflow": {
+    "title": "AI 워크플로",
+    "input": "Input",
+    "processing": "Processing",
+    "agent": "AI Agent",
+    "validation": "Validation",
+    "output": "Output",
+    "feedback": "Feedback"
+  },
+  "demo": {
+    "title": "Live Demo",
+    "subtitle": "브라우저 안에서 동작하는 데모입니다. 외부 서버나 실제 시스템에 연결하지 않습니다.",
+    "notReady": "이 데모는 준비 중입니다.",
+    "empty": "등록된 데모가 없습니다."
+  },
+  "banner": {
+    "synthetic": "모든 데이터는 가상으로 생성됨 · seed {seed}"
+  },
+  "demoKit": {
+    "howItWorks": "동작 방식 (How it works)",
+    "added": "데이터를 추가했습니다.",
+    "addFailed": "데이터를 추가하지 못했습니다. 다시 시도하세요.",
+    "rebuildFailed": "데이터를 다시 만들지 못했습니다. 다시 시도하세요.",
+    "toastClose": "알림 닫기",
+    "chart": {
+      "showData": "데이터 표 보기",
+      "label": "항목",
+      "value": "값",
+      "desc": "{count}개 항목의 값"
+    }
+  },
+  "toolbar": {
+    "label": "데모 데이터 제어",
+    "seed": "시드",
+    "scenario": "시나리오",
+    "regenerate": "재생성",
+    "reset": "초기화",
+    "add": "데이터 추가",
+    "scenarios": {
+      "normal": "정상",
+      "error": "오류",
+      "empty": "빈 데이터"
+    }
+  },
   "roi": {
     "title": "ROI Simulator",
     "subtitle": "입력값을 바꿔 자동화 효과를 계산해 보세요.",
     "disclaimer": "가상 시뮬레이션 결과이며 실제 성과가 아닙니다.",
-    "inputs": { "beforeMinutes": "자동화 전 처리 시간 (분/건)", "afterMinutes": "자동화 후 처리 시간 (분/건)", "dailyCount": "일일 발생 건수", "workDays": "월 근무일", "hourlyCost": "시간당 인건비 (원)", "successRate": "자동화 성공률 (%)" },
-    "outputs": { "savingRate": "업무 시간 절감률", "monthlyHours": "월간 절감 시간", "yearlyHours": "연간 절감 시간", "monthlyCost": "월 예상 비용 절감액", "yearlyCost": "연 예상 비용 절감액", "monthlyAutomated": "월 자동화 처리 건수" },
-    "slower": "자동화 후 처리 시간이 더 길어 절감 수치가 음수입니다.",
+    "inputs": {
+      "beforeMinutes": "자동화 전 처리 시간 (분/건)",
+      "afterMinutes": "자동화 후 처리 시간 (분/건)",
+      "dailyCount": "일일 발생 건수",
+      "workDays": "월 근무일",
+      "hourlyCost": "시간당 인건비 (원)",
+      "successRate": "자동화 성공률 (%)"
+    },
+    "outputs": {
+      "savingRate": "업무 시간 절감률",
+      "monthlyHours": "월간 절감 시간",
+      "yearlyHours": "연간 절감 시간",
+      "monthlyCost": "월 예상 비용 절감액",
+      "yearlyCost": "연 예상 비용 절감액",
+      "monthlyAutomated": "월 자동화 처리 건수"
+    },
+    "slower": "자동화 후 처리 시간이 더 길어 예상 절감 효과가 음수로 표시됩니다.",
     "hours": "{value}시간",
     "won": "{value}원",
     "count": "{value}건",
@@ -71,21 +312,54 @@
   },
   "automation": {
     "title": "AI Automation",
-    "subtitle": "각 역량이 어느 프로젝트에서 실제로 구현되었는지 보여줍니다. 구현되지 않은 칸은 비워 둡니다.",
+    "subtitle": "프로젝트별 구현 역량을 확인할 수 있습니다. 구현하지 않은 항목은 비워 두었습니다.",
     "matrixCaption": "역량 × 프로젝트 매트릭스",
     "capability": "역량",
     "evidence": "구현됨 · {project} · {capability} 근거 보기",
     "empty": "등록된 프로젝트가 없습니다.",
-    "capabilities": { "problem-definition": "비즈니스 문제 정의", "requirements": "요구사항 분석", "prompt-design": "프롬프트 설계", "agent-use": "AI 에이전트 활용", "multi-agent": "멀티 에이전트 오케스트레이션", "process-automation": "업무 프로세스 자동화", "data-processing": "데이터 처리", "api-design": "API 연동 설계", "workflow-design": "워크플로 설계", "test-automation": "테스트 자동화", "ops-design": "서비스 운영 설계", "security": "정보보안·데이터 보호" }
+    "capabilities": {
+      "problem-definition": "비즈니스 문제 정의",
+      "requirements": "요구사항 분석",
+      "prompt-design": "프롬프트 설계",
+      "agent-use": "AI 에이전트 활용",
+      "multi-agent": "멀티 에이전트 오케스트레이션",
+      "process-automation": "업무 프로세스 자동화",
+      "data-processing": "데이터 처리",
+      "api-design": "API 연동 설계",
+      "workflow-design": "워크플로 설계",
+      "test-automation": "테스트 자동화",
+      "ops-design": "서비스 운영 설계",
+      "security": "정보보안·데이터 보호"
+    },
+    "impactLink": "실제 업무 개선 성과 보기"
   },
-  "skills": { "title": "Skills", "subtitle": "기술별로 사용한 프로젝트를 확인하세요.", "usedIn": "{count}개 프로젝트", "empty": "등록된 기술이 없습니다." },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "기술별로 사용한 프로젝트를 확인하세요.",
+    "usedIn": "{count}개 프로젝트",
+    "empty": "등록된 기술이 없습니다."
+  },
   "architecture": {
     "title": "Architecture",
     "subtitle": "이 포트폴리오는 서버 없이 브라우저 안에서 동작합니다.",
-    "layers": { "ui": "React UI · 7개 메뉴 · 데모 라우트", "registry": "Project Registry · manifest 자동 집계", "mockApi": "Mock API · 지연·오류 주입", "engine": "JobRunner · MockLLM", "data": "Synthetic Data Engine · 시드 기반", "storage": "IndexedDB · 브라우저 로컬 저장", "security": "Security Pipeline · 금칙어·시크릿·네트워크 검사" },
+    "layers": {
+      "ui": "React UI · 7개 메뉴 · 데모 라우트",
+      "registry": "Project Registry · manifest 자동 집계",
+      "mockApi": "Mock API · 지연·오류 주입",
+      "engine": "JobRunner · MockLLM",
+      "data": "Synthetic Data Engine · 시드 기반",
+      "storage": "IndexedDB · 브라우저 로컬 저장",
+      "security": "Security Pipeline · 금칙어·시크릿·네트워크 검사"
+    },
     "note": "외부 네트워크 요청은 CSP 로 차단되며, E2E 테스트에서 외부 요청 0건을 검증합니다."
   },
-  "cases": { "title": "Case Studies", "subtitle": "데모별 상세 사례와 데모 없이 소개하는 사례입니다.", "empty": "등록된 사례가 없습니다.", "withDemo": "데모 포함 사례", "cardOnly": "사례 카드" },
+  "cases": {
+    "title": "Case Studies",
+    "subtitle": "실행 가능한 데모와 별도로 설계 및 업무 개선 사례를 소개합니다.",
+    "empty": "등록된 사례가 없습니다.",
+    "withDemo": "데모 포함 사례",
+    "cardOnly": "사례 카드"
+  },
   "about": {
     "title": "About & Contact",
     "approachTitle": "일하는 방식",
@@ -97,11 +371,31 @@
   },
   "launchCalendar": {
     "tabsLabel": "보기 전환",
-    "tabs": { "board": "단계 보드", "calendar": "월 캘린더", "inbox": "수신함·동기화" },
+    "tabs": {
+      "board": "단계 보드",
+      "calendar": "월 캘린더",
+      "inbox": "수신함·동기화"
+    },
     "newCard": "새 카드",
     "exportCsv": "CSV 내보내기",
-    "stages": { "discovery": "발굴", "contract": "계약", "preregister": "사전 등록", "launched": "공개", "live": "운영", "ended": "종료" },
-    "contentTypes": { "Game": "게임", "Webtoon": "웹툰", "Music": "음악", "Video": "영상", "E-book": "전자책", "App": "앱", "Education": "교육", "Lifestyle": "라이프스타일" },
+    "stages": {
+      "discovery": "발굴",
+      "contract": "계약",
+      "preregister": "사전 등록",
+      "launched": "공개",
+      "live": "운영",
+      "ended": "종료"
+    },
+    "contentTypes": {
+      "Game": "게임",
+      "Webtoon": "웹툰",
+      "Music": "음악",
+      "Video": "영상",
+      "E-book": "전자책",
+      "App": "앱",
+      "Education": "교육",
+      "Lifestyle": "라이프스타일"
+    },
     "boardLabel": "단계별 카드 보드 (가로로 스크롤)",
     "moveLabel": "단계 변경: {title}",
     "move": "이동",
@@ -123,23 +417,72 @@
     "emptyBoardBody": "새 카드를 만들거나 수신함에서 소식을 승인해 보세요.",
     "stageChartTitle": "단계별 카드 수",
     "feedAdded": "가상 소식 1건을 피드에 추가했습니다. 수신함에서 가져오세요.",
-    "due": { "title": "마감 임박·지연", "empty": "14일 안에 챙길 카드가 없습니다.", "in": "D-{days}", "today": "D-day", "overdue": "{days}일 지연" },
+    "due": {
+      "title": "마감 임박·지연",
+      "empty": "14일 안에 챙길 카드가 없습니다.",
+      "in": "D-{days}",
+      "today": "D-day",
+      "overdue": "{days}일 지연"
+    },
     "calendar": {
       "prev": "이전 달",
       "next": "다음 달",
       "caption": "{month} 공개 일정",
       "count": "이번 달 {count}건",
-      "weekdays": { "0": "일", "1": "월", "2": "화", "3": "수", "4": "목", "5": "금", "6": "토" }
+      "weekdays": {
+        "0": "일",
+        "1": "월",
+        "2": "화",
+        "3": "수",
+        "4": "목",
+        "5": "금",
+        "6": "토"
+      }
     },
-    "form": { "createTitle": "새 카드", "editTitle": "카드 수정", "title": "제목", "partner": "파트너", "contentType": "콘텐츠 유형", "stage": "단계", "date": "공개(예정)일", "owner": "담당자", "note": "메모", "none": "선택 안 함", "save": "저장", "cancel": "취소" },
-    "errors": { "required": "필수 항목입니다.", "too-long": "글자 수가 너무 많습니다.", "invalid-date": "올바른 날짜가 아닙니다.", "invalid-stage": "알 수 없는 단계입니다.", "invalid-mode": "알 수 없는 처리 방식입니다." },
-    "fields": { "title": "제목", "partner": "파트너", "contentType": "유형", "stage": "단계", "date": "일정", "owner": "담당", "note": "메모" },
+    "form": {
+      "createTitle": "새 카드",
+      "editTitle": "카드 수정",
+      "title": "제목",
+      "partner": "파트너",
+      "contentType": "콘텐츠 유형",
+      "stage": "단계",
+      "date": "공개(예정)일",
+      "owner": "담당자",
+      "note": "메모",
+      "none": "선택 안 함",
+      "save": "저장",
+      "cancel": "취소"
+    },
+    "errors": {
+      "required": "필수 항목입니다.",
+      "too-long": "글자 수가 너무 많습니다.",
+      "invalid-date": "올바른 날짜가 아닙니다.",
+      "invalid-stage": "알 수 없는 단계입니다.",
+      "invalid-mode": "알 수 없는 처리 방식입니다."
+    },
+    "fields": {
+      "title": "제목",
+      "partner": "파트너",
+      "contentType": "유형",
+      "stage": "단계",
+      "date": "일정",
+      "owner": "담당",
+      "note": "메모"
+    },
     "historyDialog": {
       "title": "변경 이력 · {title}",
       "close": "닫기",
       "empty": "이력이 없습니다.",
-      "actions": { "create": "생성", "update": "수정", "stage": "단계 변경", "delete": "삭제" },
-      "via": { "manual": "직접 입력", "inbox": "수신함 승인" }
+      "actions": {
+        "create": "생성",
+        "update": "수정",
+        "stage": "단계 변경",
+        "delete": "삭제"
+      },
+      "via": {
+        "manual": "직접 입력",
+        "inbox": "수신함 승인"
+      }
     },
     "inbox": {
       "listTitle": "수신함 항목",
@@ -162,11 +505,35 @@
       "lowConfidence": "신뢰도 낮음 · 원문을 확인하세요",
       "duplicate": "중복 후보: {title} ({date})",
       "duplicateInbox": "수신함에 같은 이름의 소식이 있습니다: {title} ({date})",
-      "source": { "news": "뉴스", "meeting": "회의록" },
-      "status": { "new": "새 항목", "extracted": "추출됨", "failed": "추출 실패", "approved": "승인됨", "rejected": "반려됨" },
-      "fail": { "no-title": "콘텐츠 이름을 찾지 못했습니다.", "no-date": "날짜를 찾지 못했습니다.", "invalid-date": "날짜 형식이 올바르지 않습니다.", "invalid-output": "AI 시뮬레이션 응답 형식이 올바르지 않습니다. 직접 입력하세요." }
+      "source": {
+        "news": "뉴스",
+        "meeting": "회의록"
+      },
+      "status": {
+        "new": "새 항목",
+        "extracted": "추출됨",
+        "failed": "추출 실패",
+        "approved": "승인됨",
+        "rejected": "반려됨"
+      },
+      "fail": {
+        "no-title": "콘텐츠 이름을 찾지 못했습니다.",
+        "no-date": "날짜를 찾지 못했습니다.",
+        "invalid-date": "날짜 형식이 올바르지 않습니다.",
+        "invalid-output": "AI 시뮬레이션 응답 형식이 올바르지 않습니다. 직접 입력하세요."
+      }
     },
-    "review": { "title": "검토 후 반영", "hint": "AI 시뮬레이션 결과는 제안입니다. 원문과 비교해 고친 뒤 승인하세요.", "mode": "처리 방식", "create": "새 카드로 등록", "update": "기존 카드 일정 갱신", "target": "갱신할 카드", "confirmDuplicate": "중복 후보가 있지만 새 카드로 등록합니다", "submit": "승인하고 반영", "cancel": "취소" },
+    "review": {
+      "title": "검토 후 반영",
+      "hint": "AI 시뮬레이션 결과는 제안입니다. 원문과 비교해 고친 뒤 승인하세요.",
+      "mode": "처리 방식",
+      "create": "새 카드로 등록",
+      "update": "기존 카드 일정 갱신",
+      "target": "갱신할 카드",
+      "confirmDuplicate": "중복 후보가 있지만 새 카드로 등록합니다",
+      "submit": "승인하고 반영",
+      "cancel": "취소"
+    },
     "sync": {
       "title": "피드 동기화",
       "run": "새 소식 가져오기",
@@ -183,9 +550,23 @@
       "action": "조치",
       "done": "동기화 완료: {count}건 가져옴",
       "failed": "동기화 실패: 다시 실행하세요",
-      "status": { "queued": "대기", "running": "실행 중", "retrying": "재시도 대기", "success": "성공", "failed": "실패" }
+      "status": {
+        "queued": "대기",
+        "running": "실행 중",
+        "retrying": "재시도 대기",
+        "success": "성공",
+        "failed": "실패"
+      }
     },
-    "errorCodes": { "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃", "SIMULATED_FAILURE": "시뮬레이션 조회 실패", "VALIDATION": "입력값 오류", "NOT_FOUND": "대상을 찾을 수 없음", "INVALID_STATE": "처리할 수 없는 상태", "DUPLICATE": "중복 후보가 있어 확인이 필요함", "other": "알 수 없는 오류" }
+    "errorCodes": {
+      "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃",
+      "SIMULATED_FAILURE": "시뮬레이션 조회 실패",
+      "VALIDATION": "입력값 오류",
+      "NOT_FOUND": "대상을 찾을 수 없음",
+      "INVALID_STATE": "처리할 수 없는 상태",
+      "DUPLICATE": "중복 후보가 있어 확인이 필요함",
+      "other": "알 수 없는 오류"
+    }
   },
   "agentOffice": {
     "intro": "지시를 입력하면 라우터가 이 포트폴리오의 프로젝트 목록에서 대상을 고르고 역할 에이전트가 계획을 세웁니다. 사람이 승인하기 전에는 아무것도 실행되지 않습니다.",
@@ -195,8 +576,18 @@
     "officeLabel": "에이전트 4명의 자리와 상태",
     "graphTitle": "오케스트레이션 흐름",
     "agentName": "{role} {letter}",
-    "roles": { "analyst": "분석", "builder": "구현", "qa": "QA", "reporter": "보고" },
-    "status": { "idle": "대기", "working": "작업 중", "waiting": "승인 대기", "error": "오류" },
+    "roles": {
+      "analyst": "분석",
+      "builder": "구현",
+      "qa": "QA",
+      "reporter": "보고"
+    },
+    "status": {
+      "idle": "대기",
+      "working": "작업 중",
+      "waiting": "승인 대기",
+      "error": "오류"
+    },
     "graph": {
       "instruction": "지시",
       "router": "라우터",
@@ -205,9 +596,20 @@
       "approval": "사람 승인",
       "execution": "실행",
       "result": "결과",
-      "state": { "pending": "대기", "active": "진행 중", "done": "완료", "failed": "실패" }
+      "state": {
+        "pending": "대기",
+        "active": "진행 중",
+        "done": "완료",
+        "failed": "실패"
+      }
     },
-    "sessions": { "title": "세션", "new": "새 세션", "empty": "아직 세션이 없습니다.", "turns": "지시 {count}건", "open": "세션 열기: {title}" },
+    "sessions": {
+      "title": "세션",
+      "new": "새 세션",
+      "empty": "아직 세션이 없습니다.",
+      "turns": "지시 {count}건",
+      "open": "세션 열기: {title}"
+    },
     "chat": {
       "label": "대화 기록",
       "newTitle": "새 지시",
@@ -259,14 +661,23 @@
       "pendingHint": "승인 전에는 어떤 도구도 실행되지 않습니다.",
       "skipped": "제외됨"
     },
-    "tasks": { "analyst": "{project} 구조와 기능 목록 파악", "builder": "{project} 변경안 작성", "qa": "{project} 검증", "reporter": "{project} 결과 보고서 작성" },
+    "tasks": {
+      "analyst": "{project} 구조와 기능 목록 파악",
+      "builder": "{project} 변경안 작성",
+      "qa": "{project} 검증",
+      "reporter": "{project} 결과 보고서 작성"
+    },
     "editor": {
       "title": "계획 수정",
       "project": "대상 프로젝트",
       "steps": "실행할 단계",
       "save": "수정 저장",
       "cancel": "취소",
-      "errors": { "no-steps": "단계를 하나 이상 남겨야 합니다.", "unknown-project": "후보에 없는 프로젝트입니다.", "unknown-step": "알 수 없는 단계입니다." }
+      "errors": {
+        "no-steps": "단계를 하나 이상 남겨야 합니다.",
+        "unknown-project": "후보에 없는 프로젝트입니다.",
+        "unknown-step": "알 수 없는 단계입니다."
+      }
     },
     "run": {
       "start": "실행",
@@ -278,7 +689,16 @@
       "done": "실행을 마쳤습니다.",
       "failed": "실행이 실패했습니다. 다시 실행할 수 있습니다."
     },
-    "stepStatus": { "pending": "대기", "queued": "대기열", "running": "실행 중", "retrying": "재시도 대기", "success": "성공", "failed": "실패", "skipped": "제외", "cancelled": "중단" },
+    "stepStatus": {
+      "pending": "대기",
+      "queued": "대기열",
+      "running": "실행 중",
+      "retrying": "재시도 대기",
+      "success": "성공",
+      "failed": "실패",
+      "skipped": "제외",
+      "cancelled": "중단"
+    },
     "tools": {
       "read_manifest": "기능 {features}개 · 자동화 {automations}개 확인",
       "edit_files": "가상 변경: 파일 {files}개 · {lines}줄",
@@ -286,9 +706,24 @@
       "review_checklist": "점검 항목 {items}개 확인",
       "write_report": "보고서 초안 {sections}개 절 작성"
     },
-    "summary": { "title": "결과 요약", "body": "{project} 대상 {completed}/{total}단계 완료" },
-    "turnStatus": { "no-match": "대상 없음", "planned": "승인 대기", "approved": "승인됨", "rejected": "반려됨", "running": "실행 중", "done": "완료", "failed": "실패" },
-    "errors": { "required": "지시를 입력하세요.", "too-short": "두 글자 이상 입력하세요.", "too-long": "300자 이내로 입력하세요." },
+    "summary": {
+      "title": "결과 요약",
+      "body": "{project} 대상 {completed}/{total}단계 완료"
+    },
+    "turnStatus": {
+      "no-match": "대상 없음",
+      "planned": "승인 대기",
+      "approved": "승인됨",
+      "rejected": "반려됨",
+      "running": "실행 중",
+      "done": "완료",
+      "failed": "실패"
+    },
+    "errors": {
+      "required": "지시를 입력하세요.",
+      "too-short": "두 글자 이상 입력하세요.",
+      "too-long": "300자 이내로 입력하세요."
+    },
     "errorCodes": {
       "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃",
       "SIMULATED_FAILURE": "시뮬레이션 조회 실패",
@@ -303,7 +738,14 @@
   },
   "revenueAnalytics": {
     "tabsLabel": "분석 보기 전환",
-    "tabs": { "overview": "개요", "ranking": "콘텐츠 랭킹", "new-content": "신규 콘텐츠", "campaigns": "프로모션 효과", "pipeline": "데이터 파이프라인", "report": "주간 리포트" },
+    "tabs": {
+      "overview": "개요",
+      "ranking": "콘텐츠 랭킹",
+      "new-content": "신규 콘텐츠",
+      "campaigns": "프로모션 효과",
+      "pipeline": "데이터 파이프라인",
+      "report": "주간 리포트"
+    },
     "emptyTitle": "적재된 매출 데이터가 없습니다",
     "emptyBody": "데이터 파이프라인 탭에서 CSV 를 올리거나 시나리오를 바꿔 보세요.",
     "asOf": "기준일 {date}",
@@ -315,8 +757,24 @@
     "nothingToIngest": "더 가져올 날짜가 없습니다(모두 적재됨).",
     "actionFailed": "요청이 실패했습니다: {reason}",
     "refreshFailed": "최신 내용을 불러오지 못해 이전 내용을 보여 줍니다.",
-    "filters": { "label": "분석 조건", "period": "기간", "days": "최근 {days}일", "channel": "유통 채널", "type": "콘텐츠 유형", "all": "전체" },
-    "contentTypes": { "Game": "게임", "Webtoon": "웹툰", "Music": "음악", "Video": "영상", "E-book": "전자책", "App": "앱", "Education": "교육", "Lifestyle": "라이프스타일" },
+    "filters": {
+      "label": "분석 조건",
+      "period": "기간",
+      "days": "최근 {days}일",
+      "channel": "유통 채널",
+      "type": "콘텐츠 유형",
+      "all": "전체"
+    },
+    "contentTypes": {
+      "Game": "게임",
+      "Webtoon": "웹툰",
+      "Music": "음악",
+      "Video": "영상",
+      "E-book": "전자책",
+      "App": "앱",
+      "Education": "교육",
+      "Lifestyle": "라이프스타일"
+    },
     "kpi": {
       "total": "최근 {days}일 합계",
       "day": "기준일 · 전일 대비",
@@ -327,7 +785,22 @@
     "trendTitle": "일별 합계 추이 ({from} ~ {to}, 가상 금액)",
     "shareTitle": "유통 채널별 점유율",
     "shareDesc": "{count}개 구간마다 유통 채널별 비중(구간 합계 = 100%)",
-    "ranking": { "search": "콘텐츠·파트너 검색", "searchPlaceholder": "이름 일부", "export": "랭킹 CSV 내보내기", "count": "{count}개 콘텐츠 · {from} ~ {to}", "caption": "콘텐츠 랭킹 ({from} ~ {to})", "rank": "순위", "name": "콘텐츠", "partner": "파트너", "type": "유형", "amount": "금액(가상)", "units": "수량", "share": "점유율", "change": "직전 기간 대비", "empty": "조건에 맞는 콘텐츠가 없습니다" },
+    "ranking": {
+      "search": "콘텐츠·파트너 검색",
+      "searchPlaceholder": "이름 일부",
+      "export": "랭킹 CSV 내보내기",
+      "count": "{count}개 콘텐츠 · {from} ~ {to}",
+      "caption": "콘텐츠 랭킹 ({from} ~ {to})",
+      "rank": "순위",
+      "name": "콘텐츠",
+      "partner": "파트너",
+      "type": "유형",
+      "amount": "금액(가상)",
+      "units": "수량",
+      "share": "점유율",
+      "change": "직전 기간 대비",
+      "empty": "조건에 맞는 콘텐츠가 없습니다"
+    },
     "newContent": {
       "window": "누적 기간",
       "days": "공개 후 {days}일",
@@ -347,7 +820,12 @@
       "tier": "구간",
       "empty": "공개 {window}일 이내 콘텐츠가 없습니다"
     },
-    "tiers": { "fast": "빠른 출발", "steady": "보통 출발", "slow": "느린 출발", "pending": "판정 전" },
+    "tiers": {
+      "fast": "빠른 출발",
+      "steady": "보통 출발",
+      "slow": "느린 출발",
+      "pending": "판정 전"
+    },
     "campaigns": {
       "methodTitle": "효과 측정 방법",
       "method": "상승률 = 캠페인 기간 일평균 ÷ 시작 직전 같은 길이 기간 일평균 − 1. 종료 뒤 같은 길이 기간 일평균도 함께 봅니다(기준일까지 다 지났을 때만).",
@@ -366,13 +844,31 @@
       "select": "차트로 볼 캠페인",
       "chartTitle": "{name} · 전후 일평균 (가상 금액)",
       "empty": "조건에 맞는 캠페인이 없습니다",
-      "kinds": { "coupon": "할인 쿠폰", "reward": "적립 보상", "featured": "추천 노출" },
-      "statuses": { "ok": "측정 완료", "insufficient": "직전 데이터 부족", "running": "진행 중" },
-      "phases": { "pre": "직전", "during": "기간", "post": "종료 후" }
+      "kinds": {
+        "coupon": "할인 쿠폰",
+        "reward": "적립 보상",
+        "featured": "추천 노출"
+      },
+      "statuses": {
+        "ok": "측정 완료",
+        "insufficient": "직전 데이터 부족",
+        "running": "진행 중"
+      },
+      "phases": {
+        "pre": "직전",
+        "during": "기간",
+        "post": "종료 후"
+      }
     },
     "pipeline": {
       "intro": "샘플 CSV 를 내려받아 그대로 올리면 검증 → 적재 → 대시보드 반영을 체험할 수 있습니다. 파일은 브라우저 안에서만 읽고 외부로 보내지 않습니다.",
-      "steps": { "download": "샘플 받기", "upload": "파일 올리기", "validate": "검증 보고서 확인", "load": "적재", "reflect": "대시보드 반영" },
+      "steps": {
+        "download": "샘플 받기",
+        "upload": "파일 올리기",
+        "validate": "검증 보고서 확인",
+        "load": "적재",
+        "reflect": "대시보드 반영"
+      },
       "sample": "샘플 CSV 다운로드",
       "sampleReady": "샘플 CSV 를 내려받았습니다.",
       "file": "CSV 파일 선택",
@@ -380,7 +876,13 @@
       "working": "처리 중…",
       "busyIgnored": "앞선 처리가 끝나지 않아 {file} 를 받지 않았습니다. 끝난 뒤 다시 선택하세요.",
       "schemaTitle": "필요한 열과 규칙",
-      "schema": { "date": "날짜 YYYY-MM-DD (실제로 있는 날짜, 데이터 기간 안)", "content_id": "콘텐츠 id (예: ttl-001)", "channel_id": "유통 채널 id (예: mkt-1)", "amount": "금액, 가상 금액 · 0 이상 정수", "units": "수량 · 0 이상 정수" },
+      "schema": {
+        "date": "날짜 YYYY-MM-DD (실제로 있는 날짜, 데이터 기간 안)",
+        "content_id": "콘텐츠 id (예: ttl-001)",
+        "channel_id": "유통 채널 id (예: mkt-1)",
+        "amount": "금액, 가상 금액 · 0 이상 정수",
+        "units": "수량 · 0 이상 정수"
+      },
       "reportTitle": "검증 보고서 · {file}",
       "summary": "전체 {total}행 중 적재 가능 {valid}행 · 날짜 {from} ~ {to}",
       "clean": "문제가 없습니다.",
@@ -403,11 +905,34 @@
       "date": "날짜",
       "content": "콘텐츠 id",
       "channel": "채널 id",
-      "sources": { "initial": "초기 적재", "upload": "CSV 업로드", "auto": "자동 수집" },
-      "fileErrors": { "empty": "파일에 데이터 행이 없습니다.", "missing-columns": "필요한 열이 없습니다: {columns}", "too-large": "파일이 너무 큽니다(최대 2MB).", "too-many-rows": "행이 너무 많습니다(최대 20,000행).", "unclosed-quote": "따옴표가 닫히지 않은 채 파일이 끝났습니다." }
+      "sources": {
+        "initial": "초기 적재",
+        "upload": "CSV 업로드",
+        "auto": "자동 수집"
+      },
+      "fileErrors": {
+        "empty": "파일에 데이터 행이 없습니다.",
+        "missing-columns": "필요한 열이 없습니다: {columns}",
+        "too-large": "파일이 너무 큽니다(최대 2MB).",
+        "too-many-rows": "행이 너무 많습니다(최대 20,000행).",
+        "unclosed-quote": "따옴표가 닫히지 않은 채 파일이 끝났습니다."
+      }
     },
-    "issues": { "malformed": "형식 오류", "duplicate": "중복 행", "existing": "이미 적재됨", "missing-day": "누락일" },
-    "reasons": { "column-count": "열 개수 불일치", "invalid-date": "잘못된 날짜", "out-of-range": "데이터 기간 밖의 날짜", "unknown-content": "모르는 콘텐츠 id", "unknown-channel": "모르는 채널 id", "invalid-amount": "금액 형식 오류", "invalid-units": "수량 형식 오류" },
+    "issues": {
+      "malformed": "형식 오류",
+      "duplicate": "중복 행",
+      "existing": "이미 적재됨",
+      "missing-day": "누락일"
+    },
+    "reasons": {
+      "column-count": "열 개수 불일치",
+      "invalid-date": "잘못된 날짜",
+      "out-of-range": "데이터 기간 밖의 날짜",
+      "unknown-content": "모르는 콘텐츠 id",
+      "unknown-channel": "모르는 채널 id",
+      "invalid-amount": "금액 형식 오류",
+      "invalid-units": "수량 형식 오류"
+    },
     "report": {
       "title": "주간 리포트 · {from} ~ {to}",
       "print": "인쇄",
@@ -429,18 +954,41 @@
       "qualityLine": "최근 적재({source}, {at} UTC): {added}행 적재 · 형식 오류 {malformed} · 중복 {duplicate} · 이미 적재 {existing} · 누락일 {missing}",
       "qualityNone": "적재 이력이 없습니다."
     },
-    "errorCodes": { "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃", "SIMULATED_FAILURE": "시뮬레이션 조회 실패", "VALIDATION": "입력값 오류", "NOT_FOUND": "대상을 찾을 수 없음", "INVALID_STATE": "처리할 수 없는 상태", "other": "알 수 없는 오류" }
+    "errorCodes": {
+      "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃",
+      "SIMULATED_FAILURE": "시뮬레이션 조회 실패",
+      "VALIDATION": "입력값 오류",
+      "NOT_FOUND": "대상을 찾을 수 없음",
+      "INVALID_STATE": "처리할 수 없는 상태",
+      "other": "알 수 없는 오류"
+    }
   },
   "marketWatch": {
     "tabsLabel": "보기 전환",
-    "tabs": { "snapshot": "랭킹·변동", "watchlist": "관심 목록", "automation": "수집·상태" },
+    "tabs": {
+      "snapshot": "랭킹·변동",
+      "watchlist": "관심 목록",
+      "automation": "수집·상태"
+    },
     "channel": "채널",
     "date": "수집일",
     "exportCsv": "CSV 내보내기",
     "tableCaption": "{channel} 상위 100 · {date}",
-    "cols": { "rank": "순위", "name": "콘텐츠", "change": "전일 대비", "judgement": "우리 채널 취급", "watch": "관심" },
-    "change": { "new": "신규" },
-    "judgement": { "carried": "취급", "review": "확인 필요", "not-carried": "미취급" },
+    "cols": {
+      "rank": "순위",
+      "name": "콘텐츠",
+      "change": "전일 대비",
+      "judgement": "우리 채널 취급",
+      "watch": "관심"
+    },
+    "change": {
+      "new": "신규"
+    },
+    "judgement": {
+      "carried": "취급",
+      "review": "확인 필요",
+      "not-carried": "미취급"
+    },
     "matchedTo": "· 후보: {name}",
     "legend": "판정 기준: 이름 유사도 {match} 이상 = 취급, {review} 이상 = 확인 필요, 그 밖 = 미취급",
     "judgeChart": "판정별 콘텐츠 수",
@@ -454,10 +1002,46 @@
     "emptyBody": "수집·상태 탭에서 수집을 실행하세요.",
     "refreshFailed": "최신 데이터를 다시 읽지 못했습니다. 마지막으로 받은 내용을 보여 줍니다.",
     "actionFailed": "요청이 실패했습니다: {reason}",
-    "diff": { "title": "전일 대비 변동", "newEntries": "신규 진입 {count}", "risers": "급상승(+{min}계단 이상) {count}", "dropouts": "이탈 {count}", "none": "없음", "up": "▲{n}", "down": "▼{n}", "prevRank": "(전 {rank}위)" },
-    "watch": { "caption": "관심 목록 · 기준 {date}", "count": "{count}/{limit}개", "outOfChart": "순위 밖", "actions": "관리", "remove": "삭제", "removeLabel": "관심 목록에서 삭제: {name}", "emptyTitle": "관심 콘텐츠가 없습니다", "emptyBody": "랭킹 표에서 관심 추가를 누르거나 툴바의 데이터 추가를 쓰세요.", "added": "관심 목록에 추가했습니다: {name}", "removed": "관심 목록에서 뺐습니다." },
-    "auto": { "clock": "가상 시각 {now}", "clockHint": "실제로 기다리지 않습니다. 작업 시간과 재시도 간격(30초 → 60초)은 가상 시각에만 기록됩니다.", "healthTitle": "작업 상태", "historyCaption": "실행 이력 (회차 누락 포함)", "liveRunning": "{job} 실행 중…", "runNow": "지금 실행", "running": "실행 중…", "runLabel": "지금 실행: {job}", "runOk": "{job}: 성공 (시도 {count}회)", "runFailedReason": "{job}: 실패 (시도 {count}회) · {reason} · 다시 실행하세요", "runNeedsCollect": "{job}: 실패 (시도 {count}회) · {reason} · 먼저 외부 채널 랭킹 수집을 실행하세요" },
-    "jobs": { "catalog-sync": "우리 채널 카탈로그 동기화", "rank-collect": "외부 채널 랭킹 수집", "report-build": "일일 리포트 생성·발송(시뮬레이션)" },
+    "diff": {
+      "title": "전일 대비 변동",
+      "newEntries": "신규 진입 {count}",
+      "risers": "급상승(+{min}계단 이상) {count}",
+      "dropouts": "이탈 {count}",
+      "none": "없음",
+      "up": "▲{n}",
+      "down": "▼{n}",
+      "prevRank": "(전 {rank}위)"
+    },
+    "watch": {
+      "caption": "관심 목록 · 기준 {date}",
+      "count": "{count}/{limit}개",
+      "outOfChart": "순위 밖",
+      "actions": "관리",
+      "remove": "삭제",
+      "removeLabel": "관심 목록에서 삭제: {name}",
+      "emptyTitle": "관심 콘텐츠가 없습니다",
+      "emptyBody": "랭킹 표에서 관심 추가를 누르거나 툴바의 데이터 추가를 쓰세요.",
+      "added": "관심 목록에 추가했습니다: {name}",
+      "removed": "관심 목록에서 뺐습니다."
+    },
+    "auto": {
+      "clock": "가상 시각 {now}",
+      "clockHint": "실제로 기다리지 않습니다. 작업 시간과 재시도 간격(30초 → 60초)은 가상 시각에만 기록됩니다.",
+      "healthTitle": "작업 상태",
+      "historyCaption": "실행 이력 (회차 누락 포함)",
+      "liveRunning": "{job} 실행 중…",
+      "runNow": "지금 실행",
+      "running": "실행 중…",
+      "runLabel": "지금 실행: {job}",
+      "runOk": "{job}: 성공 (시도 {count}회)",
+      "runFailedReason": "{job}: 실패 (시도 {count}회) · {reason} · 다시 실행하세요",
+      "runNeedsCollect": "{job}: 실패 (시도 {count}회) · {reason} · 먼저 외부 채널 랭킹 수집을 실행하세요"
+    },
+    "jobs": {
+      "catalog-sync": "우리 채널 카탈로그 동기화",
+      "rank-collect": "외부 채널 랭킹 수집",
+      "report-build": "일일 리포트 생성·발송(시뮬레이션)"
+    },
     "health": {
       "schedule": "매일 {time} (가상 시각)",
       "lastSuccess": "마지막 성공 {at}",
@@ -466,12 +1050,62 @@
       "failures": "연속 실패 {count}회",
       "staleWarn": "마지막 성공 뒤 {hours}시간이 지났습니다(기준 {limit}시간).",
       "slots": "최근 회차",
-      "status": { "ok": "정상", "failing": "실패 중", "stale": "지연 경고", "no-data": "기록 없음" },
-      "slot": { "success": "성공", "failed": "실패", "missed": "회차 누락", "pending": "대기" }
+      "status": {
+        "ok": "정상",
+        "failing": "실패 중",
+        "stale": "지연 경고",
+        "no-data": "기록 없음"
+      },
+      "slot": {
+        "success": "성공",
+        "failed": "실패",
+        "missed": "회차 누락",
+        "pending": "대기"
+      }
     },
-    "history": { "at": "시각", "job": "작업", "slot": "회차", "status": "결과", "attempts": "시도", "error": "오류", "ok": "성공", "fail": "실패", "empty": "실행 기록이 없습니다." },
-    "report": { "title": "리포트 미리보기 (보낼편지함)", "simulated": "발송 시뮬레이션 · 실제로 보내지 않습니다", "date": "리포트 날짜", "to": "받는 사람", "subject": "제목", "subjectText": "[일일 리포트] 외부 채널 랭킹 변동 · {date}", "builtAt": "작성", "counts": "신규 {new} · 급상승 {up} · 이탈 {out}", "newEntries": "신규 진입", "risers": "급상승", "dropouts": "이탈", "opportunities": "우리 채널 미취급 신규 진입", "opportunity": "{channel} {rank}위 · {name} (유사도 {score})", "watch": "관심 콘텐츠", "watchLine": "{name} — {ranks}", "none": "없음", "empty": "아직 만든 리포트가 없습니다. 수집을 실행하면 리포트가 만들어집니다." },
-    "errorCodes": { "SOURCE_TIMEOUT": "수집 대상 응답 시간 초과(시뮬레이션)", "SOURCE_UNAVAILABLE": "수집 대상 응답 없음(시뮬레이션)", "NOT_COLLECTED": "수집되지 않은 회차", "MISSED_RUN": "정해진 시각에 실행되지 않음", "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃", "VALIDATION": "입력값 오류", "NOT_FOUND": "대상을 찾을 수 없음", "LIMIT": "관심 목록이 가득 찼습니다", "NO_CANDIDATE": "추가할 후보가 없습니다", "INVALID_STATE": "처리할 수 없는 상태입니다(새로고침하세요)", "other": "알 수 없는 오류" }
+    "history": {
+      "at": "시각",
+      "job": "작업",
+      "slot": "회차",
+      "status": "결과",
+      "attempts": "시도",
+      "error": "오류",
+      "ok": "성공",
+      "fail": "실패",
+      "empty": "실행 기록이 없습니다."
+    },
+    "report": {
+      "title": "리포트 미리보기 (보낼편지함)",
+      "simulated": "발송 시뮬레이션 · 실제로 보내지 않습니다",
+      "date": "리포트 날짜",
+      "to": "받는 사람",
+      "subject": "제목",
+      "subjectText": "[일일 리포트] 외부 채널 랭킹 변동 · {date}",
+      "builtAt": "작성",
+      "counts": "신규 {new} · 급상승 {up} · 이탈 {out}",
+      "newEntries": "신규 진입",
+      "risers": "급상승",
+      "dropouts": "이탈",
+      "opportunities": "우리 채널 미취급 신규 진입",
+      "opportunity": "{channel} {rank}위 · {name} (유사도 {score})",
+      "watch": "관심 콘텐츠",
+      "watchLine": "{name} — {ranks}",
+      "none": "없음",
+      "empty": "아직 만든 리포트가 없습니다. 수집을 실행하면 리포트가 만들어집니다."
+    },
+    "errorCodes": {
+      "SOURCE_TIMEOUT": "수집 대상 응답 시간 초과(시뮬레이션)",
+      "SOURCE_UNAVAILABLE": "수집 대상 응답 없음(시뮬레이션)",
+      "NOT_COLLECTED": "수집되지 않은 회차",
+      "MISSED_RUN": "정해진 시각에 실행되지 않음",
+      "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃",
+      "VALIDATION": "입력값 오류",
+      "NOT_FOUND": "대상을 찾을 수 없음",
+      "LIMIT": "관심 목록이 가득 찼습니다",
+      "NO_CANDIDATE": "추가할 후보가 없습니다",
+      "INVALID_STATE": "처리할 수 없는 상태입니다(새로고침하세요)",
+      "other": "알 수 없는 오류"
+    }
   },
   "partnerOutreach": {
     "chartTitle": "단계별 후보 수",
@@ -819,5 +1453,15 @@
       "other": "잠시 후 다시 시도하세요"
     }
   },
-  "states": { "loading": "불러오는 중…", "emptyTitle": "데이터가 없습니다", "emptyBody": "조건을 바꾸거나 데이터를 생성해 보세요.", "errorTitle": "문제가 발생했습니다", "errorBody": "잠시 후 다시 시도하세요.", "retry": "다시 시도", "notFoundTitle": "페이지를 찾을 수 없습니다", "notFoundBody": "주소를 확인하거나 홈으로 이동하세요.", "goHome": "홈으로" }
+  "states": {
+    "loading": "불러오는 중…",
+    "emptyTitle": "데이터가 없습니다",
+    "emptyBody": "조건을 바꾸거나 데이터를 생성해 보세요.",
+    "errorTitle": "문제가 발생했습니다",
+    "errorBody": "잠시 후 다시 시도하세요.",
+    "retry": "다시 시도",
+    "notFoundTitle": "페이지를 찾을 수 없습니다",
+    "notFoundBody": "주소를 확인하거나 홈으로 이동하세요.",
+    "goHome": "홈으로"
+  }
 }

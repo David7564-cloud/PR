@@ -4,6 +4,7 @@ import type { Denylist } from '@security/scanner/denylist';
 import { readUrlAllowlist } from '@security/scanner/allowlist';
 import { createRules, type Rule } from '@security/scanner/rules';
 import { scanText } from '@security/scanner/scan';
+import { approvedCareerFields, careerFieldScopes, emptyTerms } from '@security/scanner/public-career';
 import type { RegistryFile } from '@shared/registry/aggregate';
 
 export const ROUTES = [
@@ -40,7 +41,7 @@ export function readRegistry(): RegistryFile {
  * 결과 형식: `${label} [rule] masked`.
  */
 export async function scanPage(page: Page, label: string, denylist: Denylist, rules: Rule[]): Promise<string[]> {
-  const dump = await page.evaluate(async () => {
+  const dumps = await page.evaluate(async ({ko,en,scopes}) => {
     const ls = Object.keys(localStorage)
       .map((k) => `${k}=${localStorage.getItem(k)}`)
       .join('\n');
@@ -65,15 +66,45 @@ export async function scanPage(page: Page, label: string, denylist: Denylist, ru
     }
     // innerText 는 화면에 보이는 대로(CSS 대문자 변환 포함)지만 닫힌 details·숨김 영역을 빼고,
     // 인접한 SVG 라벨 등을 이어 붙여 없는 패턴을 만들 수 있다. 텍스트 노드를 줄바꿈으로 나눠 함께 검사한다.
-    const nodes: string[] = [];
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentElement?.closest('script, style, noscript') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
-    });
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      const text = n.textContent?.trim();
-      if (text) nodes.push(text);
+    const capture=()=>{
+      const nodes: string[] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) => (n.parentElement?.closest('script, style, noscript') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      });
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const value = n.textContent?.trim();
+        if (value) nodes.push(value);
+      }
+      return [document.body.innerText,nodes.join('\n'),document.documentElement.outerHTML,ls,parts.join('\n')].join('\n');
+    };
+    const original=capture();
+    const route=(window.location.hash.slice(1).split('?')[0] || '/');
+    const lang=document.documentElement.lang;
+    const approved=lang==='ko'?ko:lang==='en'?en:null;
+    const saved:{node:Text;value:string}[]=[];
+    try{
+      if(approved) for(const scope of scopes[route]??[]){
+        for(const element of document.querySelectorAll(scope.selector)){
+          const key=element.getAttribute('data-public-career-field')??'';
+          if(scope.kind==='summary'?key!=='summary':!key.startsWith(scope.kind+':')) continue;
+          const allowed=approved[key];
+          const child=element.firstChild;
+          // Only the exact, reviewed text node is eligible; attributes and extra children fail closed.
+          if(!allowed || element.attributes.length!==1 || element.childNodes.length!==1 || !child || child.nodeType!==Node.TEXT_NODE || child.textContent!==allowed.value) continue;
+          const node=child as Text;
+          if(allowed.value===allowed.redacted) continue;
+          saved.push({node,value:node.data});
+          node.data=allowed.redacted;
+        }
+      }
+      return {original,scoped:capture()};
+    } finally {
+      for(const item of saved) item.node.data=item.value;
     }
-    return [document.body.innerText, nodes.join('\n'), document.documentElement.outerHTML, ls, parts.join('\n')].join('\n');
-  });
-  return scanText(dump, label, denylist, rules).map((f) => `${label} [${f.ruleId}] ${f.masked}`);
+  },{ko:approvedCareerFields('ko'),en:approvedCareerFields('en'),scopes:careerFieldScopes});
+  // Generic secret, contact, URL, internal host and color checks always use the original DOM.
+  // Only term/exact checks use scoped career text. Storage is never altered.
+  const original=scanText(dumps.original,label,{...emptyTerms(denylist.source),colors:denylist.colors},rules);
+  const scoped=scanText(dumps.scoped,label,{...denylist,colors:[]},[]);
+  return [...original,...scoped].map(f=>`${label} [${f.ruleId}] ${f.masked}`);
 }

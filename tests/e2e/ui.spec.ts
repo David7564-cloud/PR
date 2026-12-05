@@ -63,8 +63,10 @@ test('모바일 메뉴', async ({ page }, info) => {
   await expect(nav).toBeHidden();
   await page.getByRole('button', { name: '메뉴' }).click();
   await expect(nav).toBeVisible();
-  await nav.getByRole('link', { name: 'Case Studies' }).click();
-  await expect(page.locator('h1')).toHaveText('Case Studies');
+  await expect(nav.getByRole('link')).toHaveCount(6);
+  await expect(nav.getByRole('link', { name: 'Case Studies', exact: true })).toHaveCount(0);
+  await nav.getByRole('link', { name: 'Projects', exact: true }).click();
+  await expect(page.locator('h1')).toHaveText('Projects');
 });
 
 test('가로 스크롤 없음 (모든 라우트)', async ({ page }) => {

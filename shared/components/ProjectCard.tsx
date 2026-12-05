@@ -5,13 +5,18 @@ import type { RegistryEntry } from '@shared/registry/aggregate';
 import { CategoryTag, WipBadge } from './Badge';
 import { screenFor } from './screens';
 import { StatusBadges } from './StatusBadges';
+import { outcomes } from '@shared/content/outcomes';
+import { projectCopy } from '@shared/content/project-copy';
 
 export function ProjectCard({ entry }: { entry: RegistryEntry }) {
   const { t, loc, lang } = useI18n();
   const [broken, setBroken] = useState(false);
   const isCase = entry.type === 'case-study';
   const shot = isCase ? undefined : screenFor(entry.id, lang);
-  const role = entry.contribution.problem[0] ?? entry.contribution.design[0];
+  const copy = projectCopy[entry.id];
+  const role = copy?.role ?? entry.contribution.problem[0] ?? entry.contribution.design[0];
+  const outcome = outcomes.find(x=>x.id===entry.id);
+  const baseline = entry.id==='partner-outreach';
   return (
     <article className="card" data-testid="project-card" data-id={entry.id}>
       {shot && !broken && (
@@ -22,18 +27,16 @@ export function ProjectCard({ entry }: { entry: RegistryEntry }) {
       <div className="card-body">
         <CategoryTag category={entry.category} />
         <h3>{loc(entry.title)}</h3>
-        <p>{loc(entry.summary)}</p>
+        <p className="project-summary">{loc(copy?.summary ?? entry.summary)}</p>
+        {outcome && <div className={baseline?'project-kpi baseline':'project-kpi'} data-testid="project-kpi">
+          <span className="project-kpi-label">{baseline?(lang==='ko'?'개선 전 업무 기준':'Before improvement'):loc(outcome.title)}</span>
+          <strong className="project-kpi-value">{outcome.value}{baseline?(lang==='ko'?'분':' min'):''}</strong>
+          <span className="project-kpi-detail">{loc(outcome.detail)}</span>
+          <small>{lang==='ko'?'본인 제공 수치 · 독립 검증 전':'Self-reported · not independently verified'}</small>
+        </div>}
         <dl className="card-facts">
           <dt>{t('card.problem')}</dt>
-          <dd>{loc(entry.problem)}</dd>
-          <dt>{t('card.features')}</dt>
-          <dd>
-            <ul>
-              {entry.features.slice(0, 3).map((f) => (
-                <li key={f.id}>{loc(f.label)}</li>
-              ))}
-            </ul>
-          </dd>
+          <dd>{loc(copy?.problem ?? entry.problem)}</dd>
           {role && (
             <>
               <dt>{t('card.role')}</dt>

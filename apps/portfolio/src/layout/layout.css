@@ -21,3 +21,8 @@ main { outline: none; min-height: 70vh; word-break: keep-all; overflow-wrap: bre
   .header-row { gap: var(--space-2); }
   .brand { font-size: 12px; letter-spacing: 0.06em; }
 }
+
+.portfolio-pdf-link {display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;white-space:nowrap;}
+.header-tools .portfolio-pdf-link {color:var(--accent-text);font-weight:600;}
+.header-tools {align-items:center;}
+@media(max-width:560px){.header-row {flex-wrap:wrap;gap:6px;min-height:64px;padding-top:8px;padding-bottom:8px;}.header-tools{gap:4px;}.header-tools .chip{padding:6px 8px;}.header-tools .portfolio-pdf-link svg{display:none;}}

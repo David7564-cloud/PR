@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom';
 import { RoiSimulator } from '@shared/components/RoiSimulator';
 import { ROI_PRESETS } from '@shared/engine/roi-presets';
 import { useI18n } from '@shared/i18n/I18nProvider';
-import { evidenceCounts, lastVerifiedAt } from '@shared/registry/status';
+import { evidenceCounts } from '@shared/registry/status';
 import { registry } from '../registry';
+import { OutcomeCards } from '@shared/components/OutcomeCards';
 import './pages.css';
 
 export function Impact() {
@@ -16,6 +17,7 @@ export function Impact() {
         <h1>{t('impact.title')}</h1>
         <p className="muted">{t('impact.subtitle')}</p>
       </header>
+      <OutcomeCards />
       <section aria-labelledby="impact-summary">
         <h2 id="impact-summary">{t('impact.summaryTitle')}</h2>
         <p className="panel">{t('impact.notMeasured')}</p>
@@ -36,10 +38,8 @@ export function Impact() {
               <tr>
                 <th scope="col">{t('aiTech.quality.colProject')}</th>
                 <th scope="col">{t('status.labels.impl')}</th>
-                <th scope="col">{t('status.labels.ai')}</th>
                 <th scope="col">{t('status.labels.usage')}</th>
                 <th scope="col">{t('status.labels.evidence')}</th>
-                <th scope="col">{t('status.labels.verified')}</th>
               </tr>
             </thead>
             <tbody>
@@ -49,15 +49,14 @@ export function Impact() {
                     <Link to={`/projects/${e.id}?section=impact`}>{loc(e.title)}</Link>
                   </th>
                   <td>{t(`status.impl.${e.status!.implementationStatus}`)}</td>
-                  <td>{t(`status.ai.${e.status!.aiIntegrationMode}`)}</td>
                   <td>{t(`status.usage.${e.status!.productionUsageStatus}`)}</td>
                   <td>{t(`status.evidence.${e.status!.evidenceType}`)}</td>
-                  <td>{lastVerifiedAt(e) ?? t('status.labels.none')}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p><Link to="/ai-technology/quality">{t('impact.qualityLink')} →</Link></p>
       </section>
       <div className="spaced">
         <RoiSimulator presets={entries.filter((e) => e.type === 'live-demo' && ROI_PRESETS[e.id]).map((e) => ({ id: e.id, label: loc(e.title) }))} />

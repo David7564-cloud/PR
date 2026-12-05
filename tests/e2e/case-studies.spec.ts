@@ -7,6 +7,9 @@ const CASES = ['design-review-skill', 'candidate-grading-design'];
 test('Case Studies: 사례 카드는 Case Study 배지만 있고 데모 링크·기능 배지가 없다', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto(hashUrl('/case-studies'));
+  await expect(page).toHaveURL(/#\/projects\?type=case-study$/);
+  await expect(page.getByTestId('project-type-case-study')).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Projects');
   for (const id of CASES) {
     const card = page.locator(`[data-testid=project-card][data-id=${id}]`);
     await expect(card, id).toHaveCount(1);

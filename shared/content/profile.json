@@ -1,87 +1,350 @@
 {
-  "version": "2.0.0",
-  "updated": "2026-12-01",
+  "version": "6.1.0",
+  "updated": "2026-12-03",
   "identity": {
     "nameEn": "David",
-    "kicker": { "ko": "Business AX & AI Transformation", "en": "Business AX & AI Transformation" },
-    "headline": { "ko": "사업 현장의 문제를 발견하고 AI와 기술로 해결합니다.", "en": "I find problems in day-to-day business and solve them with AI and technology." },
+    "kicker": {
+      "ko": "Senior Business Operations & AX",
+      "en": "Senior Business Operations & AX"
+    },
+    "headline": {
+      "ko": "사업을 이해하고,\nAI로 업무를 개선합니다.",
+      "en": "I understand business and improve how work gets done with AI."
+    },
     "summary": {
-      "ko": "게임사업, 파트너십, 데이터 분석 및 사업 운영 경험을 기반으로 업무 프로세스를 재설계하고 AI를 활용한 자동화 시스템을 기획·구현합니다.",
-      "en": "Building on experience in game business, partnerships, data analysis and business operations, I redesign work processes and plan and build AI-assisted automation systems."
+      "ko": "19년 이상 영업·유통·커머스·게임 플랫폼 사업을 경험했습니다. 현재 원스토어에서 현업의 비효율을 분석하고 AI 기반 업무 도구를 기획·구현·검증합니다.",
+      "en": "With over 19 years in sales, distribution, commerce and game platforms, I define business problems and plan, build and validate AI-assisted work improvements."
     }
   },
   "careers": [
     {
-      "id": "ax", "kind": "ax", "start": "2026-07", "end": null,
-      "title": { "ko": "AX 전담 조직", "en": "AX team" },
-      "headline": { "ko": "업무 자동화 기획·구현", "en": "Planning and building work automation" },
+      "id": "ax",
+      "kind": "ax",
+      "start": "2026-07",
+      "end": null,
+      "title": {
+        "ko": "원스토어 · AX TF",
+        "en": "ONE store · AX team"
+      },
+      "headline": {
+        "ko": "업무 자동화 기획·구현",
+        "en": "Planning and building work automation"
+      },
       "items": [
-        { "ko": "소싱 업무를 목록으로 정리하고 자동화 과제를 발굴", "en": "Mapped sourcing work into a task list and identified automation candidates" },
-        { "ko": "자동화 과제의 요구사항 정의", "en": "Defined requirements for automation tasks" },
-        { "ko": "AI 코딩 에이전트로 대시보드·자동화 도구를 구현하고 테스트로 검증", "en": "Built dashboards and automation tools with AI coding agents and verified them with tests" },
-        { "ko": "팀 내 AI 활용 사례 공유와 확산", "en": "Shared and spread AI use cases within the team" }
+        {
+          "ko": "소싱 업무 분석 및 자동화 과제 발굴",
+          "en": "Mapped sourcing work into a task list and identified automation candidates"
+        },
+        {
+          "ko": "자동화 과제의 요구사항 정의",
+          "en": "Defined requirements for automation tasks"
+        },
+        {
+          "ko": "AI 코딩 에이전트를 활용한 대시보드·자동화 도구 구현 및 검증",
+          "en": "Built dashboards and automation tools with AI coding agents and verified them with tests"
+        },
+        {
+          "ko": "팀 내 AI 활용 사례 공유",
+          "en": "Shared and spread AI use cases within the team"
+        },
+        {
+          "ko": "업무 개선 도구 8개, 실제 활용 인원 20명 (본인 제공 수치)",
+          "en": "8 work improvement tools, 20 actual users (self-reported)"
+        },
+        {
+          "ko": "매출 분석·출시 일정·시장 모니터링 도구의 업무 적용 및 운영",
+          "en": "Applied and operated revenue analysis, release scheduling and market monitoring tools"
+        }
       ],
-      "relatedProjects": ["agent-office", "launch-calendar", "design-review-skill", "candidate-grading-design"]
+      "relatedProjects": [
+        "agent-office",
+        "launch-calendar",
+        "design-review-skill",
+        "candidate-grading-design"
+      ]
     },
     {
-      "id": "game", "kind": "business", "start": "2023-01", "end": "2026-06",
-      "title": { "ko": "게임사업", "en": "Game business" },
-      "headline": { "ko": "게임 소싱·파트너·출시 지원", "en": "Game sourcing, partners and launch support" },
+      "id": "game",
+      "kind": "business",
+      "start": "2023-01",
+      "end": "2026-06",
+      "title": {
+        "ko": "원스토어 · 게임사업",
+        "en": "ONE store · Game business"
+      },
+      "headline": {
+        "ko": "게임 소싱·파트너십·출시 지원",
+        "en": "Game sourcing, partners and launch support"
+      },
       "items": [
-        { "ko": "모바일 게임 소싱(퍼블리셔 미팅, 게임 소개서 검토)", "en": "Mobile game sourcing (publisher meetings, game pitch review)" },
-        { "ko": "출시·사전예약 지원", "en": "Launch and pre-registration support" },
-        { "ko": "베타 테스트 프로그램 운영", "en": "Ran a beta test program" },
-        { "ko": "파트너 시상 프로그램 운영", "en": "Ran a partner award program" },
-        { "ko": "해외 마켓 리서치와 점유율 관리", "en": "Overseas market research and market-share tracking" },
-        { "ko": "매출 데이터 관리", "en": "Revenue data management" }
+        {
+          "ko": "모바일 게임 소싱(퍼블리셔 미팅, 게임 소개서 검토)",
+          "en": "Mobile game sourcing (publisher meetings, game pitch review)"
+        },
+        {
+          "ko": "출시·사전예약 지원",
+          "en": "Launch and pre-registration support"
+        },
+        {
+          "ko": "베타 테스트 프로그램 운영",
+          "en": "Ran a beta test program"
+        },
+        {
+          "ko": "파트너 시상 프로그램 운영",
+          "en": "Ran a partner award program"
+        },
+        {
+          "ko": "해외 시장 조사 및 점유율 관리",
+          "en": "Overseas market research and market-share tracking"
+        },
+        {
+          "ko": "매출 데이터 관리",
+          "en": "Revenue data management"
+        }
       ],
-      "relatedProjects": ["partner-outreach", "launch-calendar", "market-watch", "partner-landing", "revenue-analytics"]
+      "relatedProjects": [
+        "partner-outreach",
+        "launch-calendar",
+        "market-watch",
+        "partner-landing",
+        "revenue-analytics"
+      ]
     },
     {
-      "id": "commerce", "kind": "business", "start": "2016-08", "end": "2022-12",
-      "title": { "ko": "커머스사업", "en": "Commerce business" },
-      "headline": { "ko": "상품 소싱·정산 데이터", "en": "Product sourcing and settlement data" },
+      "id": "commerce",
+      "kind": "business",
+      "start": "2016-08",
+      "end": "2022-12",
+      "title": {
+        "ko": "원스토어 · 커머스사업",
+        "en": "ONE store · Commerce business"
+      },
+      "headline": {
+        "ko": "상품 소싱·정산 데이터",
+        "en": "Product sourcing and settlement data"
+      },
       "items": [
-        { "ko": "직매입 상품 소싱과 재고 관리", "en": "Direct-purchase product sourcing and inventory management" },
-        { "ko": "결제수단·상품유형별 거래액 정산 데이터 관리", "en": "Settlement data on transaction value by payment method and product type" },
-        { "ko": "VOC·AS 처리", "en": "Customer feedback (VOC) and after-sales handling" },
-        { "ko": "BI 도구로 매출 통계 작성", "en": "Revenue reporting with a BI tool" }
+        {
+          "ko": "직매입 상품 소싱과 재고 관리",
+          "en": "Direct-purchase product sourcing and inventory management"
+        },
+        {
+          "ko": "결제수단·상품 유형별 거래액 및 정산 데이터 관리",
+          "en": "Settlement data on transaction value by payment method and product type"
+        },
+        {
+          "ko": "고객 의견(VOC) 및 사후 서비스(AS) 처리",
+          "en": "Customer feedback (VOC) and after-sales handling"
+        },
+        {
+          "ko": "BI 도구로 매출 통계 작성",
+          "en": "Revenue reporting with a BI tool"
+        }
       ],
-      "relatedProjects": ["revenue-analytics"]
+      "relatedProjects": [
+        "revenue-analytics"
+      ]
+    },
+    {
+      "id": "dmac",
+      "kind": "business",
+      "start": "2013-02",
+      "end": "2016-07",
+      "title": {
+        "ko": "DMAC INTERNATIONAL",
+        "en": "DMAC INTERNATIONAL"
+      },
+      "headline": {
+        "ko": "온라인 영업 팀장 · 오프라인 영업 · 물류 팀장",
+        "en": "Online sales team lead · offline sales · logistics team lead"
+      },
+      "items": [
+        {
+          "ko": "모바일 액세서리 및 웨어러블 온라인 공식 인증점 영업",
+          "en": "Authorized online retail sales of mobile accessories and wearables"
+        },
+        {
+          "ko": "해외 브랜드 온라인 총판 영업, 매출 분석 및 프로모션 관리",
+          "en": "Online distribution of international brands, revenue analysis and promotions"
+        },
+        {
+          "ko": "오프라인 유통 영업 및 대형마트 채널 관리",
+          "en": "Offline distribution sales and major retail channels"
+        },
+        {
+          "ko": "재고 관리 및 입·출고 프로세스 구축·개선",
+          "en": "Inventory management and inbound/outbound process design and improvement"
+        }
+      ],
+      "relatedProjects": []
+    },
+    {
+      "id": "dnsc",
+      "kind": "business",
+      "start": "2007-04",
+      "end": "2013-01",
+      "title": {
+        "ko": "DNSC",
+        "en": "DNSC"
+      },
+      "headline": {
+        "ko": "온라인 영업 팀장 · 물류 팀장",
+        "en": "Online sales team lead · logistics team lead"
+      },
+      "items": [
+        {
+          "ko": "모바일 단말 공식 인증점 온라인 영업 및 스마트폰 판매",
+          "en": "Authorized online retail sales of mobile devices and smartphones"
+        },
+        {
+          "ko": "기업·금융·의료·교육기관 대상 법인 영업",
+          "en": "B2B sales to corporate, financial, healthcare and educational institutions"
+        },
+        {
+          "ko": "재고 관리 및 RMA 업무",
+          "en": "Inventory management and RMA"
+        }
+      ],
+      "relatedProjects": []
     }
   ],
   "competencies": [
-    { "id": "problem-definition", "title": { "ko": "사업 문제 정의", "en": "Business problem definition" }, "desc": { "ko": "현장 업무에서 반복·누락·지연이 생기는 지점을 찾아 해결할 문제로 정의합니다.", "en": "I find where work repeats, slips or stalls and frame it as a problem to solve." }, "projects": ["partner-outreach", "launch-calendar"] },
-    { "id": "process-redesign", "title": { "ko": "업무 흐름 재설계", "en": "Process redesign" }, "desc": { "ko": "수작업 단계를 수집, 검증, 승인, 기록 흐름으로 다시 설계합니다.", "en": "I rebuild manual steps into a collect, validate, approve and record flow." }, "projects": ["launch-calendar", "partner-outreach", "market-watch"] },
-    { "id": "data-analysis", "title": { "ko": "데이터 분석", "en": "Data analysis" }, "desc": { "ko": "거래액·랭킹 데이터의 지표와 비교 기준을 먼저 고정하고 분석합니다.", "en": "I fix metrics and comparison baselines for revenue and ranking data before analyzing." }, "projects": ["revenue-analytics", "market-watch"] },
-    { "id": "ai-verification", "title": { "ko": "AI 에이전트 활용과 검증", "en": "Using and verifying AI agents" }, "desc": { "ko": "AI 에 맡길 단계와 사람이 승인할 단계를 나누고 결과를 테스트로 확인합니다.", "en": "I split steps between AI and human approval and check results with tests." }, "projects": ["agent-office", "design-review-skill"] }
+    {
+      "id": "problem-definition",
+      "title": {
+        "ko": "사업 문제 정의",
+        "en": "Business problem definition"
+      },
+      "desc": {
+        "ko": "반복 업무와 정보 누락의 원인을 파악하고 개선 과제를 도출합니다.",
+        "en": "Identify the causes of repetitive work and missing information, then define improvement opportunities."
+      },
+      "projects": [
+        "partner-outreach",
+        "launch-calendar"
+      ]
+    },
+    {
+      "id": "process-redesign",
+      "title": {
+        "ko": "업무 흐름 재설계",
+        "en": "Process redesign"
+      },
+      "desc": {
+        "ko": "수작업을 수집·검증·승인·기록의 흐름으로 재구성합니다.",
+        "en": "Reorganize manual work into collection, validation, approval and recording."
+      },
+      "projects": [
+        "launch-calendar",
+        "partner-outreach",
+        "market-watch"
+      ]
+    },
+    {
+      "id": "data-analysis",
+      "title": {
+        "ko": "데이터 분석",
+        "en": "Data analysis"
+      },
+      "desc": {
+        "ko": "매출과 시장 데이터의 지표와 비교 기준을 정해 사업 판단을 지원합니다.",
+        "en": "Define metrics and comparison criteria for revenue and market data to support business decisions."
+      },
+      "projects": [
+        "revenue-analytics",
+        "market-watch"
+      ]
+    },
+    {
+      "id": "ai-verification",
+      "title": {
+        "ko": "AI 활용 및 검증",
+        "en": "AI use and verification"
+      },
+      "desc": {
+        "ko": "AI와 사람의 역할을 구분하고 테스트로 구현 결과를 확인합니다.",
+        "en": "Separate AI and human responsibilities and verify implementation results through testing."
+      },
+      "projects": [
+        "agent-office",
+        "design-review-skill"
+      ]
+    }
   ],
-  "featured": ["agent-office", "partner-outreach", "revenue-analytics"],
+  "featured": [
+    "launch-calendar",
+    "partner-outreach",
+    "revenue-analytics"
+  ],
   "aiPrinciples": [
-    { "ko": "공개 데모와 재구현에서는 AI 결과를 사람이 승인한 뒤에 반영하도록 설계했습니다.", "en": "In the public demos and rebuilds, AI output is designed to be applied only after a person approves it." },
-    { "ko": "공개 데모의 AI 단계는 규칙 기반 시뮬레이션이며 화면에 표시합니다.", "en": "AI steps in the public demos are rule-based simulations and are labelled on screen." },
-    { "ko": "실행해서 확인한 결과만 완료로 봅니다.", "en": "Only results I have run and checked count as done." }
+    {
+      "ko": "공개 데모와 재구현에서는 AI 결과를 사람이 승인한 뒤에 반영하도록 설계했습니다.",
+      "en": "In the public demos and rebuilds, AI output is designed to be applied only after a person approves it."
+    },
+    {
+      "ko": "공개 데모의 AI 단계는 규칙 기반 시뮬레이션이며 화면에 표시합니다.",
+      "en": "AI steps in the public demos are rule-based simulations and are labelled on screen."
+    },
+    {
+      "ko": "직접 실행해 결과를 확인한 후 작업을 완료합니다.",
+      "en": "Only results I have run and checked count as done."
+    }
   ],
   "workPrinciples": [
-    { "ko": "문제를 먼저 정의하고 요구사항, 스펙, 계획, 구현 순서로 진행합니다.", "en": "I define the problem first, then move through requirements, spec, plan and build." },
-    { "ko": "근거 없는 수치는 쓰지 않고, 확인되지 않은 값은 확인되지 않았다고 적습니다.", "en": "I do not use numbers without evidence, and I mark unverified values as unverified." },
-    { "ko": "실행해서 증명한 것만 완료로 봅니다.", "en": "I treat only what I have proven by running it as done." }
+    {
+      "ko": "문제를 정의한 뒤 요구사항과 실행 계획을 정하고 구현합니다.",
+      "en": "I define the problem first, then move through requirements, spec, plan and build."
+    },
+    {
+      "ko": "확인 가능한 근거를 제시하고 미확인 수치는 구분합니다.",
+      "en": "I do not use numbers without evidence, and I mark unverified values as unverified."
+    },
+    {
+      "ko": "기능이 정상적으로 동작하는지 확인한 후 작업을 완료합니다.",
+      "en": "I treat only what I have proven by running it as done."
+    }
   ],
   "interests": [
-    { "ko": "AX 기획 및 추진", "en": "AX planning and delivery" },
-    { "ko": "AI Transformation", "en": "AI transformation" },
-    { "ko": "AI 기반 업무 자동화", "en": "AI-driven work automation" },
-    { "ko": "Business Operations", "en": "Business operations" },
-    { "ko": "AI 서비스·제품 기획", "en": "AI service and product planning" }
+    {
+      "ko": "AX 기획 및 추진",
+      "en": "AX planning and delivery"
+    },
+    {
+      "ko": "AI Transformation",
+      "en": "AI transformation"
+    },
+    {
+      "ko": "AI 기반 업무 자동화",
+      "en": "AI-driven work automation"
+    },
+    {
+      "ko": "Business Operations",
+      "en": "Business operations"
+    },
+    {
+      "ko": "AI 서비스·제품 기획",
+      "en": "AI service and product planning"
+    }
   ],
   "collaboration": [
-    { "ko": "마케팅·운영 부서와 출시·프로모션 일정을 조율했습니다.", "en": "Coordinated launch and promotion schedules with marketing and operations." },
-    { "ko": "사업전략·개발자 지원 부서와 파트너 지원 범위를 협의했습니다.", "en": "Agreed partner support scope with business strategy and developer support." },
-    { "ko": "정산·법무 부서와 정산 데이터와 계약 업무를 처리했습니다.", "en": "Handled settlement data and contracts with settlement and legal." }
+    {
+      "ko": "마케팅·운영 부서와 출시·프로모션 일정을 조율했습니다.",
+      "en": "Coordinated launch and promotion schedules with marketing and operations."
+    },
+    {
+      "ko": "사업전략·개발자 지원 부서와 파트너 지원 범위를 협의했습니다.",
+      "en": "Agreed partner support scope with business strategy and developer support."
+    },
+    {
+      "ko": "정산·법무 부서와 정산 데이터와 계약 업무를 처리했습니다.",
+      "en": "Handled settlement data and contracts with settlement and legal."
+    }
   ],
   "direction": {
-    "ko": "사업 운영 경험과 AI 활용 역량을 함께 써서, 현업이 직접 쓰고 검증할 수 있는 업무 시스템을 만드는 역할을 지향합니다.",
+    "ko": "사업 운영 경험과 AI 활용 역량을 바탕으로 현업이 직접 활용할 수 있는 업무 시스템을 만들고 개선하는 역할을 지향합니다.",
     "en": "I aim to combine business operations experience with AI skills to build work systems that business teams can use and verify themselves."
   },
-  "contact": { "github": "https://github.com/David7564-cloud" }
+  "contact": {
+    "github": "https://github.com/David7564-cloud"
+  }
 }

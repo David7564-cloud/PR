@@ -12,6 +12,7 @@ import { CONTRIBUTION_KEYS } from '@shared/registry/constants';
 import type { Localized } from '@shared/registry/schema';
 import { lastVerifiedAt } from '@shared/registry/status';
 import { findEntry } from '../registry';
+import { ProjectOutcome } from '@shared/components/OutcomeCards';
 import './pages.css';
 
 const SECTIONS = [
@@ -220,6 +221,7 @@ export function ProjectDetail() {
             </ul>
           </Section>
           <Section id="impact" title={s('impact')}>
+            <ProjectOutcome id={entry.id} />
             <p>{t('detail.impactNotMeasured')}</p>
             <Link to="/impact">{t('detail.impactLink')} →</Link>
           </Section>

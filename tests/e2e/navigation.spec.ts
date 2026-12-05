@@ -2,30 +2,29 @@ import { expect, test } from '@playwright/test';
 import { hashUrl, trackErrors } from './helpers';
 
 const MENU: [string, string][] = [
-  ['Home', '사업 현장의 문제를 발견하고 AI와 기술로 해결합니다.'],
+  ['Home', '사업을 이해하고, AI로 업무를 개선합니다.'],
   ['Career', 'Career'],
   ['Projects', 'Projects'],
   ['Business Impact', 'Business Impact'],
   ['AI & Technology', 'AI & Technology'],
-  ['Case Studies', 'Case Studies'],
   ['About', 'About & Contact'],
 ];
 
-test('주 메뉴 7개로 각 페이지에 간다', async ({ page }, info) => {
+test('주 메뉴 6개로 각 페이지에 간다', async ({ page }, info) => {
   test.skip(info.project.name === 'mobile', '데스크톱 메뉴');
   const errors = trackErrors(page);
   await page.goto(hashUrl('/'));
   const nav = page.getByRole('navigation', { name: '주 메뉴' });
-  await expect(nav.getByRole('link')).toHaveCount(7);
+  await expect(nav.getByRole('link')).toHaveCount(6);
   for (const [link, h1] of MENU) {
     await nav.getByRole('link', { name: link, exact: true }).click();
     await expect(page.locator('h1')).toHaveText(h1);
+    if (link === 'Home') await expect(page.locator('h1')).toHaveJSProperty('textContent', '사업을 이해하고,\nAI로 업무를 개선합니다.');
   }
   expect(errors).toEqual([]);
 });
 
 for (const [from, to] of [
-  ['/demo', '/projects/demos'],
   ['/ai-automation', '/ai-technology/automation'],
   ['/skills', '/ai-technology/skills'],
   ['/architecture', '/ai-technology/architecture'],
@@ -64,7 +63,7 @@ test('상세 목차로 섹션 이동, 브레드크럼으로 Projects 복귀', as
 
 test('Career 타임라인 3구간', async ({ page }) => {
   await page.goto(hashUrl('/career'));
-  await expect(page.getByTestId('career-timeline').getByRole('listitem')).toHaveCount(3);
+  await expect(page.getByTestId('career-timeline').getByRole('listitem')).toHaveCount(5);
 });
 
 test('대표 화면은 실제 캡처 파일만 쓴다', async ({ page }) => {

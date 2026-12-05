@@ -12,7 +12,7 @@ export function About() {
       </header>
       <section className="panel" aria-labelledby="about-summary">
         <h2 id="about-summary">{profile.identity.nameEn}</h2>
-        <p>{loc(profile.identity.summary)}</p>
+        <p>{loc(profile.direction)}</p>
       </section>
       <section className="spaced" aria-labelledby="about-approach">
         <h2 id="about-approach">{t('about.approachTitle')}</h2>

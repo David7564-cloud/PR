@@ -6,7 +6,7 @@ import { profile } from '../profile';
 import { registry } from '../registry';
 import './pages.css';
 
-type SectionKey = 'summary' | 'timeline' | 'business' | 'ax' | 'collaboration' | 'responsibilities' | 'related' | 'direction';
+type SectionKey = 'summary' | 'timeline' | 'business' | 'ax' | 'collaboration' | 'related';
 
 function SectionHeading({ k, t }: { k: SectionKey; t: (key: string) => string }) {
   return <h2 id={`career-${k}`}>{t(`career.sections.${k}`)}</h2>;
@@ -23,7 +23,7 @@ export function Career() {
       .map((c) => (
         <div key={c.id} className="career-block">
           <h3>
-            {loc(c.title)} <span className="muted">{period(c)}</span>
+            <span data-public-career-field={`title:${c.id}`}>{loc(c.title)}</span> <span className="muted">{period(c)}</span>
           </h3>
           <ul>
             {c.items.map((x, i) => (
@@ -42,7 +42,7 @@ export function Career() {
 
       <section aria-labelledby="career-summary">
         <SectionHeading k="summary" t={t} />
-        <p>{loc(profile.identity.summary)}</p>
+        <p><span data-public-career-field="summary">{loc(profile.identity.summary)}</span></p>
         <p className="muted">{t('career.span', { years: span.years, months: span.months, asOf: formatYm(profile.updated.slice(0, 7)) })}</p>
       </section>
 
@@ -52,7 +52,7 @@ export function Career() {
           {profile.careers.map((c) => (
             <li key={c.id}>
               <span className="period">{period(c)}</span>
-              <b>{loc(c.title)}</b>
+              <b><span data-public-career-field={`title:${c.id}`}>{loc(c.title)}</span></b>
               <span className="muted">{loc(c.headline)}</span>
             </li>
           ))}
@@ -78,24 +78,12 @@ export function Career() {
         </ul>
       </section>
 
-      <section aria-labelledby="career-responsibilities">
-        <SectionHeading k="responsibilities" t={t} />
-        <ul className="competency-grid">
-          {profile.competencies.map((c) => (
-            <li key={c.id} className="panel">
-              <h3>{loc(c.title)}</h3>
-              <p>{loc(c.desc)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section aria-labelledby="career-related">
         <SectionHeading k="related" t={t} />
         <p className="panel">{t('career.rebuildNotice')}</p>
         {profile.careers.map((c) => (
           <div key={c.id} className="career-block">
-            <h3>{t('career.relatedFor', { career: loc(c.title) })}</h3>
+            <h3><span data-public-career-field={`related:${c.id}`}>{t('career.relatedFor', { career: loc(c.title) })}</span></h3>
             <ul className="badges">
               {c.relatedProjects.map((id) => {
                 const e = find(id);
@@ -112,10 +100,7 @@ export function Career() {
         ))}
       </section>
 
-      <section aria-labelledby="career-direction">
-        <SectionHeading k="direction" t={t} />
-        <p>{loc(profile.direction)}</p>
-      </section>
+      <p className="spaced"><Link to="/about">{t('career.directionLink')} →</Link></p>
     </div>
   );
 }

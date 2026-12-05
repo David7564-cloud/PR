@@ -1,0 +1,52 @@
+name: Import original portfolio and apply V5
+on:
+  push:
+    paths:
+      - '.github/workflows/import-v5.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: import-v5
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'David7564-cloud/mypr'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/checkout@v4
+        with:
+          repository: David7564-cloud/PR
+          ref: 5af4a5587a51dcb613841a86398319779bfa65f8
+          path: original-readonly
+          persist-credentials: false
+      - name: Copy source without source repository history or workflows
+        run: |
+          rsync -a --exclude='.git' --exclude='.github' original-readonly/ ./
+          node integration/apply-v5.mjs .
+          diff -qr original-readonly/shared/design-system shared/design-system
+          diff -qr original-readonly/projects projects
+          diff -qr original-readonly/screenshots screenshots
+          rm -rf original-readonly
+          git diff --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Commit only to mypr
+        run: |
+          test "$GITHUB_REPOSITORY" = "David7564-cloud/mypr"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          # Imported upstream files already contain trailing blank lines; preserve them byte-for-byte.
+          git -c core.whitespace=-blank-at-eof diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m "Import original portfolio with V5 career and outcomes"
+            git push origin HEAD:main
+          fi

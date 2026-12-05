@@ -19,10 +19,10 @@ const show = (e: RegistryEntry) =>
   );
 
 describe('ProjectCard', () => {
-  it('문제·핵심 기능·내 역할·상태 배지·상세·Live Demo', () => {
+  it('문제·내 역할·상태·상세·Live Demo (기능 목록은 상세 페이지)', () => {
     show(entry());
     expect(screen.getByText('Problem (ko)')).toBeTruthy();
-    expect(screen.getByText('Live feature (ko)')).toBeTruthy();
+    expect(screen.queryByText('Live feature (ko)')).toBeNull();
     expect(screen.getByText('problem (ko)')).toBeTruthy();
     expect(screen.getByTestId('status-badges').textContent).toContain('라이브 데모');
     expect(screen.getByRole('link', { name: '상세 보기' }).getAttribute('href')).toBe('/projects/sample-demo');
