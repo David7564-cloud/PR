@@ -28,7 +28,7 @@
       "kind": "live",
       "label": {
         "ko": "KPI 6칸: 총액(직전 같은 기간 대비)·일평균·최고 거래일·분석일수·구매자 수·ARPPU",
-        "en": "Six KPIs: total (vs the previous period of the same length), daily average, peak day, days analysed, buyers, ARPPU"
+        "en": "Six KPIs: total vs the prior period, daily average, peak day, days, buyers, ARPPU"
       }
     },
     {
@@ -36,7 +36,7 @@
       "kind": "live",
       "label": {
         "ko": "필터 바: 기간 프리셋·직접 지정, 검색되는 다중 선택 6종, 집계 단위(일·월·분기·연)",
-        "en": "Filter bar: period presets or custom dates, six searchable multi-selects, grouping unit (day, month, quarter, year)"
+        "en": "Filter bar: period presets or dates, six searchable multi-selects, day to year units"
       }
     },
     {
@@ -44,7 +44,7 @@
       "kind": "live",
       "label": {
         "ko": "탭·기간·조건·단위를 주소에 저장해 새로고침·공유 시 같은 화면",
-        "en": "Tab, period, filters and unit kept in the address, so a reload or a shared link shows the same view"
+        "en": "Tab, period, filters and unit kept in the address for reloads and shared links"
       }
     },
     {
