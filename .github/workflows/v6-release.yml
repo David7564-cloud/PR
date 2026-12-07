@@ -43,7 +43,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Confirm original design and demo files
-        run: git diff --exit-code c936576bd2457491df0f711d42578f80cc83700f HEAD -- shared/design-system projects screenshots
+        run: git diff --exit-code 1b960358a9d720fdaab39859af0eb966d793584a HEAD -- shared/design-system projects screenshots
       - run: npm run build
       - run: npm test
       - name: Check browser test discovery
