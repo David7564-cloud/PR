@@ -30,7 +30,7 @@
       "kind": "live",
       "label": {
         "ko": "접이식 사이드바: 종류(신규 출시·업데이트), 빠른 조건 칩과 칩별 건수, 페이지 링크",
-        "en": "Collapsible sidebar: kind (new release, update), quick filter chips with counts, page links"
+        "en": "Collapsible sidebar: kind filter, quick filter chips with counts, page links"
       }
     },
     {
@@ -38,7 +38,7 @@
       "kind": "live",
       "label": {
         "ko": "리스트 보기: 열 표시·순서·폭(브라우저 저장), 열 머리 정렬·값 체크 필터, 통합 검색·기간 빠른 선택·조건 칩",
-        "en": "List view: column visibility, order and width saved in the browser, header sort and value filters, search, quick period picks and filter chips"
+        "en": "List view: saved column layout, header sort and value filters, search, period picks"
       }
     },
     {
