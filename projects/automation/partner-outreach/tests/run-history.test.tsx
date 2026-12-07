@@ -27,6 +27,7 @@ const RUNS: JobRun[] = [
 function handle(history: Partial<RunsHandle['history']> = {}, live: JobRun | null = RUNS[0]): RunsHandle {
   return { run: vi.fn(), running: false, live, history: { status: 'success', data: RUNS, error: undefined, retry: vi.fn(), ...history } };
 }
+const EM_DASH = String.fromCharCode(0x2014);
 const renderHistory = (runs: RunsHandle) =>
   render(
     <I18nProvider>
@@ -44,6 +45,12 @@ describe('RunHistory', () => {
     expect(within(table).getAllByText('시뮬레이션 타임아웃')).toHaveLength(2);
     expect(within(table).getByText('실패')).toBeTruthy();
     expect(within(table).getAllByText('발송 큐')).toHaveLength(2);
+  });
+  it('요약·오류가 없는 칸은 em dash 대신 하이픈으로 표시한다', () => {
+    renderHistory(handle());
+    const table = screen.getByRole('table', { name: '작업 실행 이력' });
+    expect(table.textContent).not.toContain(EM_DASH);
+    expect(within(table).getAllByText('-').length).toBeGreaterThan(0);
   });
   it('이력 조회 실패는 다시 시도', () => {
     const retry = vi.fn();

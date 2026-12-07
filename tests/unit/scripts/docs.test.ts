@@ -69,6 +69,22 @@ describe('career 문서', () => {
     expect(md).toContain('- One line: Summary (en)');
     expect(md).toContain('- AI: No runtime AI (AI coding agents used for design and development)');
   });
+  it('AI 활용 문구가 이미 원본:/Original: 로 시작하면 머리말을 두 번 쓰지 않는다', () => {
+    const e = entry({
+      id: 'demo-o',
+      route: '/demo/demo-o',
+      aiUsage: [
+        { origin: 'original', text: { ko: '원본: 추출 에이전트', en: 'Original: an extraction agent' } },
+        { origin: 'original', text: { ko: '점수 계산', en: 'a score' } },
+        { origin: 'added', text: { ko: '데모: 규칙 기반 시뮬레이션', en: 'Demo: rule-based simulation' } },
+      ],
+    });
+    const md = renderResumeSnippets(fileOf([e]));
+    expect(md).toContain('- AI: 원래 업무: 추출 에이전트; 점수 계산 / 재구현 때 추가: 데모: 규칙 기반 시뮬레이션');
+    expect(md).toContain('- AI: Original: an extraction agent; a score / Added in rebuild: Demo: rule-based simulation');
+    expect(md).not.toContain('원본:');
+    expect(md).not.toContain('Original: Original:');
+  });
   it('면접 자료는 라이브 데모·운영 사례·설계 사례의 예상 질문을 다르게 쓴다', () => {
     const md = renderInterviewGuide(fileOf([demo, kase, designOnly]));
     expect(md).toContain('- 테스트는 얼마나 있나요? → 단위 3건, E2E 1건');

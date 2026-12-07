@@ -75,6 +75,23 @@ describe('Dialog', () => {
     fireEvent.keyDown(screen.getByText('끝'), { key: 'Tab' });
     expect(document.activeElement).toBe(screen.getByText('처음'));
   });
+  it('tabindex 가 음수인 요소는 처음 포커스와 Tab 순환에서 뺀다', () => {
+    render(
+      <Dialog title="탭" onClose={() => {}}>
+        <button tabIndex={-1}>고르지 않은 탭</button>
+        <button>고른 탭</button>
+        <span tabIndex={-1}>음수 칸</span>
+        <button>끝</button>
+      </Dialog>,
+    );
+    const chosen = screen.getByText('고른 탭');
+    expect(document.activeElement).toBe(chosen);
+    const prevented = !fireEvent.keyDown(chosen, { key: 'Tab', shiftKey: true });
+    expect(prevented).toBe(true);
+    expect(document.activeElement).toBe(screen.getByText('끝'));
+    fireEvent.keyDown(screen.getByText('끝'), { key: 'Tab' });
+    expect(document.activeElement).toBe(chosen);
+  });
   it('겹친 대화상자는 Escape 한 번에 맨 위만 닫힌다', () => {
     function Nested() {
       const [outer, setOuter] = useState(true);

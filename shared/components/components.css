@@ -149,3 +149,62 @@
 .field-error { display: block; color: var(--danger, var(--accent-text)); font-size: 0.875rem; }
 .roi-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-3) 0; }
 .roi-table td { white-space: nowrap; }
+/* 검색되는 다중 선택: 목록은 입력칸 아래에 겹쳐 뜨고(z-index 10), 체크 표시는 글자 대신 상자 색으로 그린다. */
+.ms { position: relative; display: grid; gap: 4px; min-width: 0; font-size: 12px; color: var(--muted); }
+.ms-box { display: flex; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.ms-box input { flex: 1 1 auto; min-width: 0; background: transparent; border: 0; padding: 6px 8px; color: var(--text); font: inherit; font-size: 13px; }
+.ms-box input::placeholder { color: var(--text); opacity: 0.85; }
+.ms-clear { min-width: 24px; min-height: 24px; background: none; border: 0; color: var(--muted); cursor: pointer; }
+.ms-list { position: absolute; z-index: 10; top: 100%; left: 0; right: 0; max-height: 240px; overflow-y: auto; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.ms-opt { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: var(--radius-sm); color: var(--text); font-size: 13px; cursor: pointer; }
+.ms-opt.ms-active { background: var(--panel-2); outline: 1px solid var(--accent-edge); }
+.ms-check { flex: 0 0 auto; width: 14px; height: 14px; border: 1px solid var(--line); border-radius: 3px; }
+.ms-opt[aria-selected='true'] .ms-check { background: var(--accent); border-color: var(--accent-edge); }
+.ms-empty { padding: 6px 8px; color: var(--muted); }
+.date-range { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: flex-end; margin: 0; padding: 0; border: 0; min-width: 0; }
+.date-range legend { padding: 0; margin-bottom: 4px; font-size: 12px; color: var(--muted); }
+.date-range-field { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.date-range-field input { min-width: 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 5px 8px; color: var(--text); }
+/* 달력 아이콘 칸은 따로 Tab 정지점이 되므로 기본 포커스 링(:focus-visible)과 같은 모양을 그린다. */
+.date-range-field input::-webkit-calendar-picker-indicator:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; border-radius: 2px; }
+.date-range-presets { display: flex; flex-wrap: wrap; gap: 4px; }
+/* 차트 키트: 툴팁은 포인터를 막지 않고(pointer-events: none), 숨긴 계열은 범례에서 줄을 긋는다. */
+.chart-kit { margin: 0; min-width: 0; }
+/* 차트 키트 그림(.chart-fluid)은 놓인 칸의 폭을 재어 그 폭을 viewBox 폭으로 다시 그린다(svg 1 단위 = 1px).
+   그래서 옛 차트(고정 viewBox 를 늘이고 줄임)용 720px 상한과 좁은 화면 16px 축 글자를 쓰지 않고, 축 글자는 어디서나 11px 이다. */
+.chart-fluid { max-width: none; }
+.chart-fluid .chart-axis { font-size: 11px; }
+.chart-plot { position: relative; }
+.chart-plot:focus { outline: none; }
+.chart-plot:focus-visible { outline: 2px solid var(--accent-edge); outline-offset: 2px; border-radius: var(--radius-sm); }
+.chart-plot svg { display: block; width: 100%; height: auto; }
+.chart-sbar { fill: var(--series); }
+.chart-sline { fill: none; stroke: var(--series); stroke-width: 2; }
+.chart-dashed .chart-sline, .chart-sline.chart-dashed { stroke-dasharray: 5 3; }
+.chart-sdot { fill: var(--series); stroke: var(--panel); stroke-width: 1; }
+.chart-sarea { fill: var(--series); fill-opacity: 0.75; stroke: var(--panel); stroke-width: 1; }
+.chart-sarc { fill: var(--series); stroke: var(--panel); stroke-width: 1; }
+.chart-active { stroke: var(--text); stroke-width: 2; }
+.chart-cursor { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-label { fill: var(--text); font: 11px var(--font); }
+.chart-tip { position: absolute; z-index: 5; transform: translate(12px, -50%); max-width: min(280px, 70vw); padding: 8px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow); font-size: 12px; color: var(--text); pointer-events: none; }
+.chart-tip-left { transform: translate(calc(-100% - 12px), -50%); }
+.chart-tip ol, .chart-tip ul { margin: 4px 0 0; padding-left: 1.2em; }
+.chart-legend-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; background: none; border: 0; padding: 0 2px; color: var(--text); font-size: 12px; cursor: pointer; }
+.chart-legend-btn[aria-pressed='false'] { color: var(--muted); text-decoration: line-through; }
+.chart-legend-btn[aria-pressed='false'] .chart-swatch { background: transparent; }
+.chart-legend-btn[aria-disabled='true'] { cursor: not-allowed; }
+.chart-data-wrap { position: relative; overflow-x: auto; }
+.chart-hbar-scroll { overflow-y: auto; }
+.chart-heat-0 { fill: var(--panel-2); }
+.chart-heat-1 { fill: color-mix(in srgb, var(--accent-text) 15%, var(--panel)); }
+.chart-heat-2 { fill: color-mix(in srgb, var(--accent-text) 32%, var(--panel)); }
+.chart-heat-3 { fill: color-mix(in srgb, var(--accent-text) 50%, var(--panel)); }
+.chart-heat-4 { fill: color-mix(in srgb, var(--accent-text) 70%, var(--panel)); }
+.chart-heat-5 { fill: color-mix(in srgb, var(--accent-text) 90%, var(--panel)); }
+.chart-heat-label { fill: var(--text); font: 11px var(--font); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; }
+.chart-heat-wrap { overflow-x: auto; }
+.chart-heat-scale { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--muted); }
+.chart-donut-wrap { max-width: 280px; }
+.chart-donut-total { fill: var(--text); font: 600 15px var(--font); }
+.chart-donut-label { fill: var(--muted); font: 11px var(--font); }

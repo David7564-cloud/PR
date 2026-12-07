@@ -7,9 +7,9 @@ export const fmtTime = (iso: string): string => iso.slice(0, 16).replace('T', ' 
 /** ISO 시각 → `HH:mm:ss` */
 export const fmtClock = (iso: string): string => iso.slice(11, 19);
 
-/** 순위 변동(양수 = 상승). 없거나 0 이면 "—". */
+/** 순위 변동(양수 = 상승). 없거나 0 이면 "-". */
 export function deltaText(t: Translate, delta: number | null): string {
-  if (delta === null || delta === 0) return '—';
+  if (delta === null || delta === 0) return '-';
   return delta > 0 ? t('marketWatch.diff.up', { n: delta }) : t('marketWatch.diff.down', { n: -delta });
 }
 

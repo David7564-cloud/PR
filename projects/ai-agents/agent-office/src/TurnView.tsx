@@ -36,7 +36,7 @@ function RouteCard({ turn }: { turn: Turn }) {
       key: 'matched',
       header: t('agentOffice.route.matched'),
       render: (r) => {
-        if (r.matched.length === 0) return '—';
+        if (r.matched.length === 0) return '-';
         const words = r.matched.join(', ');
         return <span lang={textLang(words)}>{words}</span>;
       },

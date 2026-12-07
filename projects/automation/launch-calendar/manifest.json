@@ -13,108 +13,158 @@
     "en": "Release Schedule Board"
   },
   "summary": {
-    "ko": "파트너 콘텐츠의 공개 일정을 단계 보드와 월 캘린더로 관리하고, 가상 뉴스·회의록에서 AI 시뮬레이션으로 일정을 뽑아 사람이 승인하면 카드로 반영합니다.",
-    "en": "Track partner content release schedules on a stage board and a month calendar. An AI simulation pulls dates out of synthetic news and meeting notes, and a person approves them before they become cards."
+    "ko": "파트너 콘텐츠의 공개 일정을 리스트·월 캘린더·통계 보기와 구간별 카드 패널로 관리합니다. 마감 임박·지남·날짜 미정 카드는 빠른 조건과 할 일 레인으로 모이고, 가상 원천 3종의 소식에서 AI 시뮬레이션이 일정을 뽑으면 사람이 승인한 뒤에만 기존 카드에 합치거나 새 카드로 반영합니다.",
+    "en": "Manage partner content release schedules with list, month calendar and stats views next to a card panel grouped by segment. Quick filters and to-do lanes gather cards that are due soon, overdue or undated, and when an AI simulation pulls dates from three synthetic sources, a person approves each item before it merges into an existing card or becomes a new one."
   },
   "problem": {
     "ko": "공개 일정이 뉴스·회의록·메신저에 흩어져 있어 사람이 옮겨 적고, 누락·중복·지연을 늦게 발견합니다.",
     "en": "Release dates are scattered across news, meeting notes and chat, so people copy them by hand and notice gaps, duplicates and delays too late."
   },
   "solution": {
-    "ko": "피드 동기화 작업이 새 소식을 수신함으로 모으고(실패하면 자동 재시도), AI 시뮬레이션이 제목·날짜·신뢰도를 추출합니다. 기존 카드와 중복을 검사한 뒤 사람이 승인하면 단계 보드에 반영되고, 모든 변경은 카드 이력으로 남습니다.",
-    "en": "A feed sync job collects new items into an inbox with automatic retries, and an AI simulation extracts title, date and confidence. After a duplicate check against existing cards, a person approves the result, the stage board updates, and every change is kept in the card history."
+    "ko": "카드 상태를 출처(어디서 왔나)·협업 상태(판단)·지원 항목(요청) 세 축으로 나누고, 구간·묶음·할 일 레인은 규칙으로 계산합니다. 원천 잡이 소식을 수신함으로 모으면(연속 실패·멈춤 배지, 재시도) AI 시뮬레이션이 일정을 추출하고, 링크 → 상품 ID → 이름·별칭 순 병합 규칙이 기존 카드의 빈칸만 채웁니다. 리스트에서 칸을 바로 고치고 여러 줄을 한 번에 바꾸며 실행 취소할 수 있고, 모든 변경은 카드 이력으로 남습니다.",
+    "en": "Card status is split into three axes: source (where it came from), collaboration status (a judgement) and support items (requests). Segments, groups and to-do lanes are computed by rules. Source jobs collect feed items into an inbox with failure and stall badges and retries, an AI simulation extracts the schedule, and a merge rule (link, then product ID, then name or alias) fills only the empty fields of an existing card. In the list you can edit cells in place, change several rows at once and undo, and every change stays in the card history."
   },
   "features": [
     {
-      "id": "stage-board",
+      "id": "sidebar-filters",
       "kind": "live",
       "label": {
-        "ko": "단계 칸반 보드(드래그 또는 키보드 선택으로 단계 변경)",
-        "en": "Stage kanban board (move by drag or keyboard select)"
+        "ko": "접이식 사이드바: 종류(신규 출시·업데이트), 빠른 조건 칩과 칩별 건수, 페이지 링크",
+        "en": "Collapsible sidebar: kind (new release, update), quick filter chips with counts, page links"
       }
     },
     {
-      "id": "month-calendar",
+      "id": "list-view",
       "kind": "live",
       "label": {
-        "ko": "월 캘린더 보기",
-        "en": "Month calendar view"
+        "ko": "리스트 보기: 열 표시·순서·폭(브라우저 저장), 열 머리 정렬·값 체크 필터, 통합 검색·기간 빠른 선택·조건 칩",
+        "en": "List view: column visibility, order and width saved in the browser, header sort and value filters, search, quick period picks and filter chips"
       }
     },
     {
-      "id": "card-crud",
+      "id": "inline-edit",
       "kind": "live",
       "label": {
-        "ko": "카드 등록·수정·삭제와 입력 검증",
-        "en": "Create, edit and delete cards with validation"
+        "ko": "칸 바로 고치기와 배지 드롭다운",
+        "en": "In-place cell editing and badge dropdowns"
       }
     },
     {
-      "id": "change-history",
+      "id": "bulk-undo",
       "kind": "live",
       "label": {
-        "ko": "카드별 변경 이력",
-        "en": "Per-card change history"
-      }
-    },
-    {
-      "id": "due-soon",
-      "kind": "live",
-      "label": {
-        "ko": "마감 임박·지연 카드 목록",
-        "en": "Due-soon and overdue list"
-      }
-    },
-    {
-      "id": "feed-sync",
-      "kind": "simulated",
-      "label": {
-        "ko": "가상 뉴스·회의록 피드 동기화(실패 시 자동 재시도·실행 이력)",
-        "en": "Synthetic news and meeting-note feed sync (auto retry, run history)"
-      }
-    },
-    {
-      "id": "ai-extraction",
-      "kind": "simulated",
-      "label": {
-        "ko": "AI 일정 추출(제목·날짜·신뢰도)",
-        "en": "AI schedule extraction (title, date, confidence)"
-      }
-    },
-    {
-      "id": "duplicate-check",
-      "kind": "live",
-      "label": {
-        "ko": "기존 카드 중복 검사",
-        "en": "Duplicate check against existing cards"
-      }
-    },
-    {
-      "id": "human-approval",
-      "kind": "live",
-      "label": {
-        "ko": "사람 검토·승인 후 반영",
-        "en": "Human review and approval before applying"
+        "ko": "여러 줄 선택 후 담당 일괄 변경·삭제, 실행 취소·다시 실행",
+        "en": "Multi-row owner change and delete with undo and redo"
       }
     },
     {
       "id": "csv-export",
       "kind": "live",
       "label": {
-        "ko": "카드 CSV 내보내기",
-        "en": "Export cards as CSV"
+        "ko": "카드 CSV 내보내기(화면 전체·선택 행, 수식으로 읽히는 값 막기)",
+        "en": "Card CSV export (all visible rows or selected rows, guarded against formula values)"
+      }
+    },
+    {
+      "id": "card-panel",
+      "kind": "live",
+      "label": {
+        "ko": "카드 패널: 구간 3개(큐레이션·자동수집·협업 안 함) × 접는 묶음 4개, 미판단 N·D-day·지난 정도 띠, 카드 표시 맞춤",
+        "en": "Card panel: three segments (curated, auto-collected, not pursuing) with four collapsible groups, an N mark for undecided cards, D-day, an overdue band and customizable card fields"
+      }
+    },
+    {
+      "id": "month-calendar",
+      "kind": "live",
+      "label": {
+        "ko": "월 캘린더: 날짜 칸의 등급순 카드와 미리보기",
+        "en": "Month calendar: cards in grade order in each day cell, with a preview"
+      }
+    },
+    {
+      "id": "stats-view",
+      "kind": "live",
+      "label": {
+        "ko": "통계: 국가·등급 도넛, 장르·담당 막대, 협업 상태 파이프라인",
+        "en": "Stats: country and grade donuts, genre and owner bars, collaboration pipeline"
+      }
+    },
+    {
+      "id": "todo-lanes",
+      "kind": "live",
+      "label": {
+        "ko": "할 일: 규칙 레인 7개(지원 요청 필요·지남·마감 임박·판단 대기·등록 대기·정체·날짜 미정)와 담당자별 건수",
+        "en": "To-do: seven rule-based lanes (support request needed, overdue, due soon, awaiting decision, awaiting entry, stale, undated) and counts per owner"
+      }
+    },
+    {
+      "id": "feed-sync",
+      "kind": "simulated",
+      "label": {
+        "ko": "가상 원천 3종(스토어 목록·뉴스·회의록) 동기화 잡: 주기·다음 실행·연속 실패·멈춤 배지·수동 실행·재시도",
+        "en": "Sync jobs for three synthetic sources (catalog listing, news, meeting notes): interval, next run, failure and stall badges, manual run and retries"
+      }
+    },
+    {
+      "id": "ai-extraction",
+      "kind": "simulated",
+      "label": {
+        "ko": "AI 일정 추출(제목·날짜·상품 ID·링크·신뢰도)",
+        "en": "AI schedule extraction (title, date, product ID, link, confidence)"
+      }
+    },
+    {
+      "id": "merge",
+      "kind": "live",
+      "label": {
+        "ko": "중복 병합: 링크 → 상품 ID → 이름·별칭 순으로 기존 카드를 찾아 빈칸만 채움",
+        "en": "Duplicate merge: find an existing card by link, then product ID, then name or alias, and fill only empty fields"
+      }
+    },
+    {
+      "id": "human-approval",
+      "kind": "live",
+      "label": {
+        "ko": "사람 검토·승인·반려 후 반영(병합 미리보기)",
+        "en": "Human review, approval or rejection before applying, with a merge preview"
+      }
+    },
+    {
+      "id": "ai-score",
+      "kind": "simulated",
+      "label": {
+        "ko": "AI 우선순위 점수: 항목별 점수·신뢰도·추정 등급, 사람이 누를 때만 등급 적용",
+        "en": "AI priority score: item scores, confidence and an estimated grade, applied only when a person presses the button"
+      }
+    },
+    {
+      "id": "change-history",
+      "kind": "live",
+      "label": {
+        "ko": "모든 필드의 카드 변경 이력(바꾼 사람·되돌림 포함)",
+        "en": "Card change history for every field, including who changed it and restores"
+      }
+    },
+    {
+      "id": "field-schema",
+      "kind": "live",
+      "label": {
+        "ko": "사용자 정의 필드 편집(글자·숫자·날짜·선택, 숨김·삭제)",
+        "en": "Custom field editor (text, number, date, select; hide and delete)"
       }
     }
   ],
   "automations": [
     "feed-sync",
     "ai-extraction",
-    "duplicate-check"
+    "merge",
+    "ai-score"
   ],
   "stack": [
     "React",
     "TypeScript",
     "IndexedDB",
+    "SVG",
     "Vitest",
     "Playwright"
   ],
@@ -127,17 +177,24 @@
       }
     },
     {
-      "origin": "added",
+      "origin": "original",
       "text": {
-        "ko": "데모: 같은 추출 단계를 규칙 기반 MockLLM 으로 결정적으로 시뮬레이션(실제 AI 호출 없음, 화면에 'AI 시뮬레이션' 표시)",
-        "en": "Demo: the same extraction step is simulated deterministically by a rule-based MockLLM (no real AI calls, labelled 'AI simulation')"
+        "ko": "원본: 카드 정보로 AI 우선순위 점수(항목별 점수·신뢰도·추정 등급)를 내고, 사람이 등급 적용을 눌러야 내부 등급에 반영",
+        "en": "Original: an AI priority score (item scores, confidence, estimated grade) was produced from card data, and the internal grade changed only when a person applied it"
       }
     },
     {
       "origin": "added",
       "text": {
-        "ko": "재구현 추가: 추출 신뢰도 점수와 사람 승인(새 카드 등록·기존 카드 일정 갱신·반려) 단계",
-        "en": "Added in rebuild: an extraction confidence score and a human approval step (create a card, update an existing card, or reject)"
+        "ko": "데모: 일정 추출과 우선순위 점수를 규칙 기반 MockLLM 으로 결정적으로 시뮬레이션(실제 AI 호출 없음, 화면에 'AI 시뮬레이션' 표시)",
+        "en": "Demo: schedule extraction and the priority score are simulated deterministically by a rule-based MockLLM (no real AI calls, labelled 'AI simulation')"
+      }
+    },
+    {
+      "origin": "added",
+      "text": {
+        "ko": "재구현 추가: 추출 신뢰도 표시와 사람 검토·승인·반려 단계(승인 전에는 카드가 생기거나 바뀌지 않음)",
+        "en": "Added in rebuild: an extraction confidence display and a human review, approve or reject step (nothing changes on the cards before approval)"
       }
     }
   ],
@@ -168,12 +225,24 @@
         "en": "Schedule extraction is a rule-based MockLLM simulation; no real AI is called."
       },
       {
-        "ko": "뉴스·회의록 피드와 카드는 합성 데이터입니다.",
-        "en": "The news and meeting-note feeds and the cards are synthetic data."
+        "ko": "가상 원천 3종(스토어 목록·뉴스·회의록)의 소식과 카드는 합성 데이터입니다.",
+        "en": "The feed items from three synthetic sources (catalog listing, news, meeting notes) and the cards are synthetic data."
       },
       {
         "ko": "카드와 변경 이력은 이 브라우저에만 저장됩니다.",
         "en": "Cards and their history are stored only in this browser."
+      },
+      {
+        "ko": "AI 우선순위 점수도 규칙 기반 MockLLM 시뮬레이션이며, 항목 가중치·등급 경계는 이 데모에서 정한 값입니다.",
+        "en": "The AI priority score is also a rule-based MockLLM simulation; item weights and grade cut-offs are values chosen for this demo."
+      },
+      {
+        "ko": "실행 취소 기록은 화면 메모리에만 있어 새로고침하거나 시드·시나리오를 바꾸면 사라집니다.",
+        "en": "The undo history lives only in page memory and is cleared on reload or when the seed or scenario changes."
+      },
+      {
+        "ko": "리스트 열 설정과 카드 표시 맞춤은 이 브라우저에 따로 저장되어 데모 초기화로 지워지지 않습니다.",
+        "en": "List column settings and card field choices are stored separately in this browser and are not cleared by a demo reset."
       }
     ]
   },
@@ -220,31 +289,31 @@
     },
     "future": [
       {
-        "ko": "카드 항목을 화면에서 직접 편집하는 기능 확장",
-        "en": "Extend the feature for editing card fields directly on screen"
+        "ko": "공개 뒤 성과를 카드에 붙여 보는 기능(이번 재구현 범위에서 제외)",
+        "en": "Showing post-release results on each card (left out of this rebuild)"
       }
     ]
   },
   "workflow": {
     "input": {
-      "ko": "가상 뉴스·회의록 피드(합성 데이터)",
-      "en": "Synthetic news and meeting-note feed"
+      "ko": "가상 원천 3종(스토어 목록·뉴스·회의록) 소식(합성 데이터)",
+      "en": "Synthetic feed items from three sources (catalog listing, news, meeting notes)"
     },
     "processing": {
-      "ko": "동기화 작업(JobRunner)이 새 소식을 수신함으로 가져오고, 실패하면 재시도",
-      "en": "A sync job (JobRunner) pulls new items into the inbox and retries on failure"
+      "ko": "동기화 잡(원천 3·점검 2)이 가상 시계에 맞춰 새 소식을 수신함으로 가져오고, 실패하면 재시도",
+      "en": "Sync jobs (three sources, two checks) pull new items into the inbox on a virtual clock and retry on failure"
     },
     "agent": {
-      "ko": "AI 시뮬레이션(MockLLM)이 제목·날짜·신뢰도를 추출",
-      "en": "An AI simulation (MockLLM) extracts title, date and confidence"
+      "ko": "AI 시뮬레이션(MockLLM)이 제목·날짜·상품 ID·링크·신뢰도를 추출하고, 카드마다 우선순위 점수를 계산",
+      "en": "An AI simulation (MockLLM) extracts title, date, product ID, link and confidence, and computes a priority score per card"
     },
     "validation": {
-      "ko": "날짜 형식 검사·기존 카드 중복 검사·사람 승인",
-      "en": "Date format check, duplicate check and human approval"
+      "ko": "날짜 형식 검사·병합 규칙(링크 → 상품 ID → 이름·별칭, 빈칸만 채움)·사람 승인",
+      "en": "Date format check, merge rule (link, then product ID, then name or alias; empty fields only) and human approval"
     },
     "output": {
-      "ko": "단계 보드·월 캘린더의 카드와 CSV",
-      "en": "Cards on the stage board and month calendar, plus CSV"
+      "ko": "리스트·월 캘린더·통계·카드 패널·할 일 레인의 카드와 CSV",
+      "en": "Cards in the list, month calendar, stats, card panel and to-do lanes, plus CSV"
     },
     "feedback": {
       "ko": "사람이 검토 화면에서 추출 결과를 고치거나 반려하고, 그 결과는 카드 이력으로 남아 다음 검토의 근거가 됨(자동 학습 없음)",
@@ -263,8 +332,8 @@
       {
         "id": "sync",
         "label": {
-          "ko": "동기화 작업 · JobRunner",
-          "en": "Sync job · JobRunner"
+          "ko": "동기화 잡 · 가상 시계",
+          "en": "Sync jobs · virtual clock"
         }
       },
       {
@@ -284,8 +353,8 @@
       {
         "id": "dedupe",
         "label": {
-          "ko": "중복 검사",
-          "en": "Duplicate check"
+          "ko": "병합 규칙",
+          "en": "Merge rule"
         }
       },
       {
@@ -298,8 +367,8 @@
       {
         "id": "board",
         "label": {
-          "ko": "단계 보드·월 캘린더",
-          "en": "Stage board and calendar"
+          "ko": "리스트·캘린더·카드 패널",
+          "en": "List, calendar and card panel"
         }
       },
       {
@@ -314,6 +383,13 @@
         "label": {
           "ko": "CSV 내보내기",
           "en": "CSV export"
+        }
+      },
+      {
+        "id": "score",
+        "label": {
+          "ko": "AI 점수 · MockLLM",
+          "en": "AI score · MockLLM"
         }
       }
     ],
@@ -353,6 +429,10 @@
       [
         "board",
         "csv"
+      ],
+      [
+        "board",
+        "score"
       ]
     ]
   },
@@ -371,8 +451,8 @@
     ],
     "design": [
       {
-        "ko": "단계 모델과 카드 필드 설계",
-        "en": "Stage model and card field design"
+        "ko": "카드 상태 세 축(출처·협업 상태·지원 항목)과 카드 필드 설계",
+        "en": "Card status in three axes (source, collaboration status, support items) and card field design"
       },
       {
         "ko": "소식 수집 → AI 추출 → 등록으로 이어지는 자동화 흐름 기획",
@@ -397,8 +477,8 @@
         "en": "Extraction confidence score"
       },
       {
-        "ko": "사람 승인 단계(새 카드 등록·기존 카드 일정 갱신·반려)",
-        "en": "Human approval step (create, update existing, reject)"
+        "ko": "사람 승인 단계(병합 미리보기·승인·반려)",
+        "en": "Human approval step (merge preview, approve, reject)"
       },
       {
         "ko": "합성 데이터·Mock API·브라우저 저장소",
@@ -435,9 +515,9 @@
     }
   ],
   "tests": {
-    "unit": 94,
-    "e2e": 8,
-    "updated": "2026-11-30"
+    "unit": 457,
+    "e2e": 15,
+    "updated": "2026-12-07"
   },
   "gate": {
     "registered": true,

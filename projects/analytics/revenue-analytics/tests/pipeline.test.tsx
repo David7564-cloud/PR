@@ -34,7 +34,7 @@ function renderPipeline(opts: { store?: KeyValueStore; sleep?: () => Promise<voi
   );
 }
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const ONE = `${CSV_HEADER}\r\n2026-06-24,ttl-001,mkt-1,100,5\r\n`;
+const ONE = `${CSV_HEADER}\r\n2026-06-24,ttl-001,ch-dom,pm-card,100,5,5,0\r\n`;
 const upload = (text: string, name = 'one.csv') =>
   fireEvent.change(screen.getByLabelText('CSV 파일 선택'), { target: { files: [new File([text], name, { type: 'text/csv' })] } });
 const history = async () => screen.findByRole('table', { name: '적재 이력' });
@@ -48,7 +48,7 @@ describe('Pipeline', () => {
   it('업로드 → 문제 없는 검증 보고서 → 적재 → 이력', async () => {
     renderPipeline();
     expect(within(await history()).getByText('초기 적재')).toBeTruthy();
-    upload(`${CSV_HEADER}\r\n2026-06-24,ttl-001,mkt-1,100,5\r\n`);
+    upload(`${CSV_HEADER}\r\n2026-06-24,ttl-001,ch-dom,pm-card,100,5,5,0\r\n`);
     const card = await screen.findByTestId('ra-validation');
     expect(within(card).getByRole('heading', { name: '검증 보고서 · one.csv' })).toBeTruthy();
     expect(within(card).getByTestId('ra-validation-summary').textContent).toBe('전체 1행 중 적재 가능 1행 · 날짜 2026-06-24 ~ 2026-06-24');
@@ -63,7 +63,7 @@ describe('Pipeline', () => {
   it('모든 행이 문제면 적재 버튼이 꺼지고, 문제 행 목록과 취소', async () => {
     renderPipeline();
     await history();
-    upload(`${CSV_HEADER}\r\n2026-06-24,ttl-999,mkt-1,1,1\r\n`, 'bad.csv');
+    upload(`${CSV_HEADER}\r\n2026-06-24,ttl-999,ch-dom,pm-card,1,1,1,0\r\n`, 'bad.csv');
     const card = await screen.findByTestId('ra-validation');
     expect(within(card).getByTestId('ra-count-malformed').getAttribute('data-count')).toBe('1');
     expect(within(within(card).getByRole('table', { name: '문제 행 목록' })).getByText('모르는 콘텐츠 id')).toBeTruthy();
@@ -76,7 +76,7 @@ describe('Pipeline', () => {
     renderPipeline();
     await history();
     upload('date,amount\r\n2026-06-24,1\r\n', 'cols.csv');
-    expect((await screen.findByTestId('ra-file-error')).textContent).toBe('필요한 열이 없습니다: content_id, channel_id, units');
+    expect((await screen.findByTestId('ra-file-error')).textContent).toBe('필요한 열이 없습니다: content_id, channel_id, payment_id, units, buyers, cancel_amount');
   });
   it('샘플 CSV 다운로드', async () => {
     renderPipeline();
@@ -99,7 +99,7 @@ describe('Pipeline 접근성·중복 처리', () => {
     await history();
     const live = screen.getByTestId('ra-pipeline-live');
     expect(live.getAttribute('role')).toBe('status');
-    upload(`${CSV_HEADER}\r\n2026-06-24,ttl-001,mkt-1,100,5\r\n`);
+    upload(`${CSV_HEADER}\r\n2026-06-24,ttl-001,ch-dom,pm-card,100,5,5,0\r\n`);
     expect(live.textContent).toBe('처리 중…');
     const heading = await screen.findByRole('heading', { name: '검증 보고서 · one.csv' });
     await waitFor(() => expect(document.activeElement).toBe(heading));
@@ -108,7 +108,7 @@ describe('Pipeline 접근성·중복 처리', () => {
   it('적재를 빠르게 두 번 눌러도 한 번만 처리하고, 처리 중 버튼은 aria-disabled 로 포커스를 지킨다', async () => {
     renderPipeline();
     await history();
-    upload(`${CSV_HEADER}\r\n2026-06-24,ttl-001,mkt-1,100,5\r\n`);
+    upload(`${CSV_HEADER}\r\n2026-06-24,ttl-001,ch-dom,pm-card,100,5,5,0\r\n`);
     const card = await screen.findByTestId('ra-validation');
     const load = within(card).getByRole('button', { name: '적재 (1행)' }) as HTMLButtonElement;
     load.focus();

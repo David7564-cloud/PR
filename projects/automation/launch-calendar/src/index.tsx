@@ -15,11 +15,10 @@ export interface LaunchCalendarDemoProps {
   store?: KeyValueStore;
   apiOptions?: DemoApiOptions;
   llmOptions?: Omit<MockLLMOptions, 'seed'>;
-  syncRetryDelayMs?: number;
 }
 
-/** Release Schedule Board(콘텐츠 공개 일정 운영 보드) 데모. 셸의 DemoHost 는 props 없이 렌더한다. MockLLM 은 (seed, scenario) 마다 register 안에서 새로 만든다. */
-export default function LaunchCalendarDemo({ store, apiOptions, llmOptions, syncRetryDelayMs }: LaunchCalendarDemoProps) {
+/** 콘텐츠 공개 일정 보드 데모. 셸의 DemoHost 는 props 없이 렌더한다. MockLLM 은 (seed, scenario) 마다 register 안에서 새로 만든다. */
+export default function LaunchCalendarDemo({ store, apiOptions, llmOptions }: LaunchCalendarDemoProps) {
   const { t } = useI18n();
   return (
     <DemoShell
@@ -33,7 +32,7 @@ export default function LaunchCalendarDemo({ store, apiOptions, llmOptions, sync
         return t('launchCalendar.feedAdded');
       }}
     >
-      <LaunchCalendarApp syncRetryDelayMs={syncRetryDelayMs} />
+      <LaunchCalendarApp />
     </DemoShell>
   );
 }

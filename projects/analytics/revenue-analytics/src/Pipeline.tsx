@@ -45,12 +45,13 @@ function ValidationCard({ staged, busy, headingRef, onLoad, onDiscard }: Validat
   const headingId = useId();
   const r = staged.report;
   const columns: Column<Issue>[] = [
-    { key: 'line', header: t('revenueAnalytics.pipeline.line'), sortValue: (i) => i.line ?? 0, render: (i) => (i.line === null ? '—' : String(i.line)), align: 'right' },
+    { key: 'line', header: t('revenueAnalytics.pipeline.line'), sortValue: (i) => i.line ?? 0, render: (i) => (i.line === null ? '-' : String(i.line)), align: 'right' },
     { key: 'kind', header: t('revenueAnalytics.pipeline.kind'), sortValue: (i) => i.kind, render: (i) => t(`revenueAnalytics.issues.${i.kind}`) },
-    { key: 'reason', header: t('revenueAnalytics.pipeline.reason'), render: (i) => (i.reason ? t(`revenueAnalytics.reasons.${i.reason}`) : '—') },
+    { key: 'reason', header: t('revenueAnalytics.pipeline.reason'), render: (i) => (i.reason ? t(`revenueAnalytics.reasons.${i.reason}`) : '-') },
     { key: 'date', header: t('revenueAnalytics.pipeline.date'), sortValue: (i) => i.date },
     { key: 'content', header: t('revenueAnalytics.pipeline.content'), sortValue: (i) => i.contentId },
     { key: 'channel', header: t('revenueAnalytics.pipeline.channel'), sortValue: (i) => i.channelId },
+    { key: 'payment', header: t('revenueAnalytics.pipeline.payment'), sortValue: (i) => i.paymentId, render: (i) => i.paymentId || '-' },
   ];
   const total = ISSUE_KINDS.reduce((s, k) => s + r.counts[k], 0);
   return (
@@ -65,7 +66,7 @@ function ValidationCard({ staged, busy, headingRef, onLoad, onDiscard }: Validat
       ) : (
         <>
           <p data-testid="ra-validation-summary">
-            {t('revenueAnalytics.pipeline.summary', { total: r.totalRows, valid: r.validRows, from: r.from ?? '—', to: r.to ?? '—' })}
+            {t('revenueAnalytics.pipeline.summary', { total: r.totalRows, valid: r.validRows, from: r.from ?? '-', to: r.to ?? '-' })}
           </p>
           <ul className="ra-counts">
             {ISSUE_KINDS.map((k) => (
@@ -81,7 +82,7 @@ function ValidationCard({ staged, busy, headingRef, onLoad, onDiscard }: Validat
               caption={t('revenueAnalytics.pipeline.issuesCaption')}
               columns={columns}
               rows={r.issues}
-              rowKey={(i) => `${i.kind}-${i.line ?? 'gap'}-${i.date}-${i.contentId}-${i.channelId}`}
+              rowKey={(i) => `${i.kind}-${i.line ?? 'gap'}-${i.date}-${i.contentId}-${i.channelId}-${i.paymentId}`}
             />
           )}
           {r.truncated && <p className="muted">{t('revenueAnalytics.pipeline.truncated', { shown: r.issues.length })}</p>}
@@ -119,8 +120,8 @@ function History({ history }: { history: IngestLog[] }) {
   const columns: Column<IngestLog>[] = [
     { key: 'at', header: t('revenueAnalytics.pipeline.at'), sortValue: (h) => h.at, render: (h) => h.at.slice(0, 16).replace('T', ' ') },
     { key: 'source', header: t('revenueAnalytics.pipeline.source'), render: (h) => t(`revenueAnalytics.pipeline.sources.${h.source}`) },
-    { key: 'file', header: t('revenueAnalytics.pipeline.fileName'), render: (h) => h.fileName ?? '—' },
-    { key: 'range', header: t('revenueAnalytics.pipeline.range'), render: (h) => (h.from ? `${h.from} ~ ${h.to}` : '—') },
+    { key: 'file', header: t('revenueAnalytics.pipeline.fileName'), render: (h) => h.fileName ?? '-' },
+    { key: 'range', header: t('revenueAnalytics.pipeline.range'), render: (h) => (h.from ? `${h.from} ~ ${h.to}` : '-') },
     { key: 'added', header: t('revenueAnalytics.pipeline.added'), sortValue: (h) => h.added, align: 'right' },
     ...ISSUE_KINDS.map(
       (k): Column<IngestLog> => ({ key: k, header: t(`revenueAnalytics.issues.${k}`), sortValue: (h) => h.counts[k], align: 'right' }),
@@ -221,7 +222,7 @@ export function Pipeline({ runner }: { runner: PipelineRunner }) {
         <ul>
           {CSV_COLUMNS.map((c) => (
             <li key={c}>
-              <code>{c}</code> — {t(`revenueAnalytics.pipeline.schema.${c}`)}
+              <code>{c}</code> - {t(`revenueAnalytics.pipeline.schema.${c}`)}
             </li>
           ))}
         </ul>
@@ -238,7 +239,7 @@ export function Pipeline({ runner }: { runner: PipelineRunner }) {
               headingRef={reportRef}
               onLoad={() =>
                 void runner.run((a) => callApi<LoadResult>(a, `POST ${API}/uploads/${staged.id}/load`), {
-                  success: (r) => t('revenueAnalytics.pipeline.loaded', { count: r.added, date: r.asOf ?? '—' }),
+                  success: (r) => t('revenueAnalytics.pipeline.loaded', { count: r.added, date: r.asOf ?? '-' }),
                   kind: 'success',
                   consumes: staged.id,
                   onDone: () => setFocusTarget('file'),

@@ -22,6 +22,7 @@ function renderTurn(turn: Turn, over: Partial<TurnViewProps> = {}) {
 
 const out = (tool: 'read_manifest' | 'edit_files', vars: Record<string, number>) => ({ tool, vars });
 const run = (status: RunRecord['status'], steps: StepRecord[]): RunRecord => ({ runSeq: 1, status, startedAt: '2026-07-01T09:00:00.000Z', steps });
+const EM_DASH = String.fromCharCode(0x2014);
 
 describe('TurnView', () => {
   it('라우터: 선정 결과·점수 표·AI 시뮬레이션 배지(라우터·계획), 턴 제목은 h3', () => {
@@ -30,6 +31,12 @@ describe('TurnView', () => {
     expect(screen.getByRole('table', { name: '프로젝트 점수 (상위 3개)' })).toBeTruthy();
     expect(screen.getAllByTestId('ai-sim-badge')).toHaveLength(2);
     expect(screen.getByRole('heading', { level: 3, name: '지시 1' })).toBeTruthy();
+  });
+  it('일치 단어가 없는 점수 행은 em dash 대신 하이픈으로 표시한다', () => {
+    renderTurn(makeTurn());
+    const table = screen.getByRole('table', { name: '프로젝트 점수 (상위 3개)' });
+    expect(table.textContent).not.toContain(EM_DASH);
+    expect(within(table).getAllByText('-')).toHaveLength(3);
   });
   it('승인 대기: 단계 4개와 도구 이름, 승인하고 실행·계획 수정·반려가 핸들러를 부른다', () => {
     const turn = makeTurn();

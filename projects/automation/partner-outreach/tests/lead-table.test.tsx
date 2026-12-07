@@ -24,6 +24,7 @@ function renderTable(leads: Lead[] = LEADS) {
   );
   return cb;
 }
+const EM_DASH = String.fromCharCode(0x2014);
 const search = (value: string) => fireEvent.change(screen.getByRole('searchbox', { name: '후보 검색' }), { target: { value } });
 
 describe('LeadTable', () => {
@@ -36,6 +37,12 @@ describe('LeadTable', () => {
     expect(within(table).queryByText('Studio Pebble-33')).toBeNull();
     expect(within(table).getByText('Studio Quill-12 · 100%')).toBeTruthy();
     expect(within(table).getByText('없음')).toBeTruthy();
+  });
+  it('일치 후보·언어가 없는 칸은 em dash 대신 하이픈으로 표시한다', () => {
+    renderTable();
+    const table = screen.getByRole('table', { name: '후보 목록' });
+    expect(table.textContent).not.toContain(EM_DASH);
+    expect(within(table).getAllByText('-').length).toBeGreaterThan(0);
   });
   it('검색과 CSV 는 보이는 행만', () => {
     const { onExport } = renderTable();

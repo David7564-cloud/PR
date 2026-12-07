@@ -1,159 +1,220 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AiSimBadge } from '@shared/components/Badge';
 import { Dialog } from '@shared/components/Dialog';
+import { toMockApiError } from '@shared/demo-kit/callApi';
 import { useI18n } from '@shared/i18n/I18nProvider';
-import { validateApproval, type ApprovalField, type ApprovalInput, type DuplicateHit, type FieldErrors, type InboxItem } from '../domain';
+import { KINDS, LOW_CONFIDENCE, type ApprovalInput, type Card, type FieldDef, type FieldError, type InboxItem, type Kind, type PartnerRef } from '../domain';
+import { findMatch, mergeCandidate, sourceTag, type Candidate } from '../merge';
+import { fieldErrorKey, parseFieldErrors } from './CardDialog';
+import { useLabels } from './labels';
+import { useReason } from './reason';
 
-/** 승인 요청 결과. 승인 직전 중복(DUPLICATE)이면 현재 카드 기준 중복 후보를 함께 돌려준다. */
-export type ApproveOutcome = { ok: true } | { ok: false; duplicates?: DuplicateHit[] };
+type InputKey = Exclude<keyof ApprovalInput, 'kind'>;
+const INPUT_KEYS: readonly InputKey[] = ['title', 'partner', 'date', 'productId', 'link'];
+const FORM_KEYS: readonly string[] = ['kind', ...INPUT_KEYS];
+
+/** 검토 폼의 처음 값: 추출에 성공했으면 그 값(종류를 모르면 null), 아니면 빈 값(종류도 모름 = null, "알 수 없음"). */
+export function initialInput(item: InboxItem): ApprovalInput {
+  const ex = item.extraction;
+  if (ex?.ok) return { kind: ex.kind, title: ex.title, partner: ex.partner ?? '', date: ex.date, productId: ex.productId ?? '', link: ex.link ?? '' };
+  return { kind: null, title: '', partner: '', date: '', productId: '', link: '' };
+}
+
+/** 승인하면 합칠 카드에 생기는 일. 서버 승인과 같은 규칙(빈칸 채움, 빈 국가는 파트너 국가)으로 계산한다. */
+export function mergePreview(target: Card, c: Candidate, cards: readonly Card[], partners: readonly PartnerRef[]) {
+  const { card, filled } = mergeCandidate(target, c, cards);
+  const fills: string[] = [...filled];
+  if (!card.country && partners.some((p) => p.name === card.partner && p.country)) fills.push('country');
+  const alias = card.aliases.length > target.aliases.length ? card.aliases[card.aliases.length - 1] : null;
+  const tag = card.note !== target.note ? sourceTag(c) : null;
+  return { fills, alias, tag };
+}
 
 export interface ReviewDialogProps {
   item: InboxItem;
-  onSubmit: (input: ApprovalInput, confirmDuplicate: boolean) => Promise<ApproveOutcome>;
-  onCancel: () => void;
+  /** 미리보기에 쓰는 지금 카드 목록. */
+  cards: readonly Card[];
+  fields: readonly FieldDef[];
+  /** 파트너 국가(빈 국가 채움 미리보기용). 없으면 국가 채움을 미리 보이지 않는다. */
+  partners?: readonly PartnerRef[];
+  /** 승인 요청. 실패하면 MockApiError 를 던진다. 성공하면 닫는다. */
+  onApprove: (input: ApprovalInput) => Promise<void>;
+  onClose: () => void;
 }
 
-/**
- * 사람 검토: AI 시뮬레이션 결과(또는 추출 실패 항목은 직접 입력)를 고쳐 새 카드로 등록하거나, 중복 후보 카드의 일정을 갱신한다.
- * 중복 후보가 있는데 새 카드로 등록하려면 확인 체크가 필요하다(서버가 DUPLICATE 로 막는다).
- */
-export function ReviewDialog({ item, onSubmit, onCancel }: ReviewDialogProps) {
+/** 자동수집 소식 검토: 사람이 값을 확인·수정하고, 승인하면 어떤 카드에 어떻게 반영되는지 미리 본다. */
+export function ReviewDialog({ item, cards, fields, partners = [], onApprove, onClose }: ReviewDialogProps) {
   const { t } = useI18n();
-  const uid = useId();
-  const extraction = item.extraction;
-  const x = extraction && extraction.ok ? extraction : null;
-  const [hits, setHits] = useState<DuplicateHit[]>(item.duplicates);
-  const [mode, setMode] = useState<ApprovalInput['mode']>(item.duplicates.length > 0 ? 'update' : 'create');
-  const [cardId, setCardId] = useState(item.duplicates[0]?.cardId ?? '');
-  const [title, setTitle] = useState(x?.title ?? '');
-  const [date, setDate] = useState(x?.date ?? '');
-  const [partner, setPartner] = useState(x?.partner ?? '');
-  const [confirm, setConfirm] = useState(false);
-  const [errors, setErrors] = useState<FieldErrors<ApprovalField>>({});
-  // 승인 중 표시. disabled 대신 aria-disabled + 동기 가드(포커스가 대화상자 밖으로 빠지지 않게).
+  const labels = useLabels();
+  const reason = useReason();
+  const id = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [input, setInput] = useState<ApprovalInput>(() => initialInput(item));
+  const [errors, setErrors] = useState<Record<string, FieldError>>({});
+  const [failure, setFailure] = useState('');
   const [busy, setBusy] = useState(false);
+  /** 누른 즉시 다시 누르기를 막는다(버튼은 aria-disabled 로 잠가 포커스를 남긴다). */
   const busyRef = useRef(false);
-  const confirmRef = useRef<HTMLInputElement>(null);
-  const [focusConfirm, setFocusConfirm] = useState(false);
-  useEffect(() => {
-    if (!focusConfirm) return;
-    confirmRef.current?.focus();
-    setFocusConfirm(false);
-  }, [focusConfirm]);
+  const r = (key: string, vars?: Record<string, string | number>) => t(`launchCalendar.review.${key}`, vars);
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
+  useEffect(() => {
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
+
+  const candidate: Candidate = {
+    kind: input.kind,
+    title: input.title.trim(),
+    partner: input.partner.trim(),
+    date: input.date.trim(),
+    productId: input.productId.trim(),
+    link: input.link.trim(),
+    source: item.source,
+    feedDate: item.date,
+  };
+  const match = findMatch(candidate, cards);
+  const target = match ? (cards.find((c) => c.id === match.cardId) ?? null) : null;
+  const preview = target ? mergePreview(target, candidate, cards, partners) : null;
+  const ex = item.extraction;
+
+  const set = (key: InputKey, value: string) =>
+    setInput((prev) => {
+      const next = { ...prev };
+      next[key] = value;
+      return next;
+    });
+
+  const approve = async () => {
     if (busyRef.current) return;
-    const v = validateApproval({ mode, cardId, title, date, partner });
-    if (!v.ok) {
-      setErrors(v.errors);
-      return;
-    }
-    setErrors({});
     busyRef.current = true;
     setBusy(true);
+    setErrors({});
+    setFailure('');
     try {
-      const r = await onSubmit(v.value, mode === 'create' && confirm);
-      if (!r.ok && r.duplicates && r.duplicates.length > 0) {
-        // 승인 직전 중복: 후보를 보이고 확인 체크로 포커스를 옮긴다.
-        setHits(r.duplicates);
-        setCardId((c) => c || r.duplicates![0].cardId);
-        setFocusConfirm(true);
+      await onApprove(input);
+      onClose();
+    } catch (e) {
+      const err = toMockApiError(e);
+      const all = err.code === 'VALIDATION' ? parseFieldErrors(err.message) : {};
+      const shown = Object.fromEntries(Object.entries(all).filter(([k]) => FORM_KEYS.includes(k)));
+      setErrors(shown);
+      if (Object.keys(shown).length === 0 || Object.keys(shown).length < Object.keys(all).length) {
+        setFailure(r('approveFailed', { reason: reason(err.code) }));
       }
-    } finally {
       busyRef.current = false;
       setBusy(false);
     }
   };
-  const errId = (k: ApprovalField) => (errors[k] ? `${uid}-${k}-err` : undefined);
-  const err = (k: ApprovalField) =>
-    errors[k] && (
-      <p id={`${uid}-${k}-err`} className="lc-error">
-        {t(`launchCalendar.errors.${errors[k]}`)}
+
+  const errorText = (errId: string, err: FieldError | undefined, key: string) =>
+    err ? (
+      <p id={errId} className="lc-field-error">
+        {t(fieldErrorKey(key, err))}
       </p>
+    ) : null;
+
+  const field = (key: InputKey) => {
+    const inputId = `${id}-${key}`;
+    const err = errors[key];
+    const errId = `${inputId}-err`;
+    return (
+      <div key={key} className="field lc-form-field">
+        <label htmlFor={inputId}>{labels.field(key, fields)}</label>
+        <input
+          id={inputId}
+          type={key === 'date' ? 'date' : 'text'}
+          value={input[key]}
+          onChange={(e) => set(key, e.target.value)}
+          aria-invalid={err ? true : undefined}
+          aria-describedby={err ? errId : undefined}
+        />
+        {errorText(errId, err, key)}
+      </div>
     );
+  };
 
   return (
-    <Dialog title={t('launchCalendar.review.title')} onClose={onCancel} testId="lc-review">
-      <form className="lc-form" onSubmit={submit} noValidate>
-        <p className="muted">
-          <AiSimBadge /> {t('launchCalendar.review.hint')}
-        </p>
-        <blockquote className="lc-quote" lang="ko" aria-label={t('launchCalendar.inbox.rawText')}>
-          {item.text}
-        </blockquote>
-        {hits.length > 0 && (
-          <ul className="lc-dups">
-            {hits.map((d) => (
-              <li key={d.cardId} className="lc-dup">
-                {t('launchCalendar.inbox.duplicate', { title: d.title, date: d.date })}
-              </li>
-            ))}
-          </ul>
-        )}
-        {item.inboxDuplicates.length > 0 && (
-          <ul className="lc-dups">
-            {item.inboxDuplicates.map((d) => (
-              <li key={d.itemId} className="lc-dup">
-                {t('launchCalendar.inbox.duplicateInbox', { title: d.title, date: d.date })}
-              </li>
-            ))}
-          </ul>
-        )}
-        <fieldset className="lc-mode">
-          <legend>{t('launchCalendar.review.mode')}</legend>
-          <label>
-            <input type="radio" name={`${uid}-mode`} value="create" checked={mode === 'create'} onChange={() => setMode('create')} /> {t('launchCalendar.review.create')}
-          </label>
-          <label>
-            <input type="radio" name={`${uid}-mode`} value="update" checked={mode === 'update'} disabled={hits.length === 0} onChange={() => setMode('update')} />{' '}
-            {t('launchCalendar.review.update')}
-          </label>
-        </fieldset>
-        {mode === 'update' ? (
-          <div className="field">
-            <label htmlFor={`${uid}-card`}>{t('launchCalendar.review.target')}</label>
-            <select id={`${uid}-card`} value={cardId} onChange={(e) => setCardId(e.target.value)} aria-invalid={Boolean(errors.cardId)} aria-describedby={errId('cardId')}>
-              {hits.map((d) => (
-                <option key={d.cardId} value={d.cardId}>{`${d.title} (${d.date})`}</option>
+    <Dialog title={r('title')} onClose={onClose} testId="lc-review-dialog">
+      <p className="muted">{r('sourceLine', { source: labels.source(item.source), date: item.date })}</p>
+      <figure className="lc-quote">
+        <figcaption className="muted">{r('original')}</figcaption>
+        <blockquote>{item.text}</blockquote>
+      </figure>
+      {ex &&
+        (ex.ok ? (
+          <>
+            <p>
+              {r('confidence', { pct: Math.round(ex.confidence * 100) })} <AiSimBadge />
+            </p>
+            {ex.confidence < LOW_CONFIDENCE && <p className="lc-warn">{r('lowConfidence')}</p>}
+          </>
+        ) : (
+          <p className="lc-warn">
+            {r('failed', { reason: t(`launchCalendar.extractFail.${ex.reason}`) })} <AiSimBadge />
+          </p>
+        ))}
+      <form
+        ref={formRef}
+        className="lc-form"
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          void approve();
+        }}
+      >
+        <div className="lc-form-grid">
+          <div className="field lc-form-field">
+            <label htmlFor={`${id}-kind`}>{labels.field('kind', fields)}</label>
+            <select
+              id={`${id}-kind`}
+              value={input.kind ?? ''}
+              onChange={(e) => {
+                const value = e.target.value;
+                setInput((prev) => ({ ...prev, kind: value === '' ? null : (value as Kind) }));
+              }}
+              aria-invalid={errors.kind ? true : undefined}
+              aria-describedby={errors.kind ? `${id}-kind-err` : undefined}
+            >
+              <option value="">{r('kindUnknown')}</option>
+              {KINDS.map((k) => (
+                <option key={k} value={k}>
+                  {labels.kind(k)}
+                </option>
               ))}
             </select>
-            {err('cardId')}
+            {errorText(`${id}-kind-err`, errors.kind, 'kind')}
           </div>
-        ) : (
-          <>
-            <div className="field">
-              <label htmlFor={`${uid}-title`}>{t('launchCalendar.form.title')}</label>
-              <input id={`${uid}-title`} value={title} onChange={(e) => setTitle(e.target.value)} aria-invalid={Boolean(errors.title)} aria-describedby={errId('title')} />
-              {err('title')}
-            </div>
-            <div className="field">
-              <label htmlFor={`${uid}-partner`}>{t('launchCalendar.form.partner')}</label>
-              <input id={`${uid}-partner`} value={partner} onChange={(e) => setPartner(e.target.value)} aria-invalid={Boolean(errors.partner)} aria-describedby={errId('partner')} />
-              {err('partner')}
-            </div>
-            {hits.length > 0 && (
-              <label className="lc-check">
-                <input ref={confirmRef} type="checkbox" checked={confirm} onChange={(e) => setConfirm(e.target.checked)} /> {t('launchCalendar.review.confirmDuplicate')}
-              </label>
-            )}
-          </>
-        )}
-        <div className="field">
-          <label htmlFor={`${uid}-date`}>{t('launchCalendar.form.date')}</label>
-          <input id={`${uid}-date`} type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-invalid={Boolean(errors.date)} aria-describedby={errId('date')} />
-          {err('date')}
+          {INPUT_KEYS.map(field)}
         </div>
-        {err('mode')}
+        <section className="lc-match panel" aria-labelledby={`${id}-match`}>
+          <h3 id={`${id}-match`}>{r('matchTitle')}</h3>
+          {match && preview ? (
+            <>
+              <p>{r('matchFound', { title: match.title, by: r(`by.${match.by}`) })}</p>
+              <p>{preview.fills.length > 0 ? r('fills', { fields: preview.fills.map((f) => labels.field(f, fields)).join(', ') }) : r('fillsNone')}</p>
+              {preview.alias !== null && <p>{r('aliasAdd', { alias: preview.alias })}</p>}
+              {/* 메모에 저장하는 출처 표시는 언어와 무관한 원천 코드(sourceTag)다. 미리보기에서만 화면 언어의 원천 이름으로 보인다. */}
+              {preview.tag !== null && <p>{r('noteAdd', { tag: `[${labels.source(candidate.source)} ${candidate.feedDate}]` })}</p>}
+            </>
+          ) : (
+            <p>{r('noMatch')}</p>
+          )}
+        </section>
+        {failure && (
+          <p role="alert" className="lc-form-failure">
+            {failure}
+          </p>
+        )}
         <div className="lc-form-actions">
-          <button type="button" className="btn btn-ghost" onClick={onCancel}>
-            {t('launchCalendar.review.cancel')}
-          </button>
-          <button type="submit" className="btn" aria-disabled={busy}>
-            {t('launchCalendar.review.submit')}
+          <button type="submit" className="btn" aria-disabled={busy || undefined}>
+            {r('approve')}
           </button>
         </div>
       </form>
+      <div className="lc-dialog-actions">
+        <button type="button" className="btn btn-ghost" onClick={onClose}>
+          {t('launchCalendar.close')}
+        </button>
+      </div>
     </Dialog>
   );
 }

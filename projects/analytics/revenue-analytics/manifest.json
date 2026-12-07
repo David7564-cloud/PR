@@ -11,48 +11,104 @@
     "en": "Revenue Analytics Studio"
   },
   "summary": {
-    "ko": "여러 유통 채널의 가상 일별 매출을 한 화면에서 KPI·추이·채널 점유율·콘텐츠 랭킹·신규 콘텐츠·프로모션 효과로 보고, CSV 업로드 → 검증 → 적재 파이프라인을 직접 체험합니다.",
-    "en": "See synthetic daily revenue from several distribution channels as KPIs, trends, channel share, content ranking, new-content tracking and promotion effects in one place, and try a CSV upload → validate → load pipeline yourself."
+    "ko": "가상 거래액 약 4만 행(730일)을 기간·파트너·콘텐츠·장르·국가·유통 채널·담당자로 거르고, KPI 6칸과 개요·파트너·국가·결제수단·데일리 등 세부 탭으로 봅니다. 조건은 주소에 남아 같은 화면을 공유할 수 있고, CSV 업로드 → 검증 → 적재 파이프라인도 직접 체험합니다.",
+    "en": "Filter about 40,000 synthetic revenue rows (730 days) by period, partner, content, genre, country, channel and manager, and read six KPIs with detail tabs for overview, partners, countries, payment methods, daily figures and more. Filters live in the address so the same view can be shared, and you can try a CSV upload → validate → load pipeline yourself."
   },
   "problem": {
     "ko": "채널마다 매출 자료가 흩어져 있어 점유율과 추이를 수작업 피벗으로 계산하고, 중복·누락된 날짜를 늦게 발견합니다.",
     "en": "Revenue data is scattered across channels, so share and trends are computed with manual pivots and duplicate or missing days are noticed late."
   },
   "solution": {
-    "ko": "일별 매출 CSV 를 스키마·형식·중복·이미 적재·누락일 규칙으로 검증해 보고서를 먼저 보여 주고, 사람이 확인한 뒤 적재합니다. 적재된 데이터로 KPI(기간 합계·전일비·전월비), 일별 추이, 채널 점유율, 랭킹, 신규 콘텐츠 출발 지수, 프로모션 전후 비교를 자동 집계하고 CSV·인쇄용 주간 리포트로 내보냅니다.",
-    "en": "Daily revenue CSVs are validated for schema, format, duplicates, already-loaded rows and missing days, and a report is shown before a person loads the data. The loaded data drives KPIs (period total, day-over-day, month-over-month), daily trend, channel share, ranking, a new-content start index and promotion before/after comparison, with CSV and a printable weekly report as outputs."
+    "ko": "일별 거래액 CSV(8열)를 스키마·형식·중복·이미 적재·누락일 규칙으로 검증해 보고서를 먼저 보여 주고, 사람이 확인한 뒤 적재합니다. 적재된 데이터는 한 번 거른 결과를 여러 탭이 나눠 쓰며, KPI 6칸(총액·일평균·최고 거래일·분석일수·구매자 수·ARPPU), 두 축 추이와 상위 콘텐츠 툴팁, 기간 비교, 집중도, 파트너·콘텐츠 랭킹, 국가·장르, 결제수단, 데일리 표, 신규 콘텐츠, 프로모션 전후 비교를 계산하고 CSV·인쇄용 주간 리포트로 내보냅니다.",
+    "en": "Daily revenue CSVs (eight columns) are validated for schema, format, duplicates, already-loaded rows and missing days, and a report is shown before a person loads the data. The loaded data is filtered once and shared by every tab: six KPIs (total, daily average, peak day, days analysed, buyers, ARPPU), a two-axis trend with top-content tooltips, period comparison, concentration, partner and content ranking, countries and genres, payment methods, a daily table, new content and promotion before/after comparison, with CSV and a printable weekly report as outputs."
   },
   "features": [
     {
-      "id": "kpi-overview",
+      "id": "kpi-strip",
       "kind": "live",
       "label": {
-        "ko": "KPI: 기간 합계·전일 대비·전월 대비(월 누적)",
-        "en": "KPIs: period total, day-over-day, month-over-month (month to date)"
+        "ko": "KPI 6칸: 총액(직전 같은 기간 대비)·일평균·최고 거래일·분석일수·구매자 수·ARPPU",
+        "en": "Six KPIs: total (vs the previous period of the same length), daily average, peak day, days analysed, buyers, ARPPU"
       }
     },
     {
-      "id": "daily-trend",
+      "id": "filter-bar",
       "kind": "live",
       "label": {
-        "ko": "일별 합계 추이 차트",
-        "en": "Daily total trend chart"
+        "ko": "필터 바: 기간 프리셋·직접 지정, 검색되는 다중 선택 6종, 집계 단위(일·월·분기·연)",
+        "en": "Filter bar: period presets or custom dates, six searchable multi-selects, grouping unit (day, month, quarter, year)"
       }
     },
     {
-      "id": "channel-share",
+      "id": "url-state",
       "kind": "live",
       "label": {
-        "ko": "유통 채널별 점유율(구간별 100% 누적 막대)",
-        "en": "Channel share (100% stacked bars per period)"
+        "ko": "탭·기간·조건·단위를 주소에 저장해 새로고침·공유 시 같은 화면",
+        "en": "Tab, period, filters and unit kept in the address, so a reload or a shared link shows the same view"
       }
     },
     {
-      "id": "content-ranking",
+      "id": "combo-trend",
       "kind": "live",
       "label": {
-        "ko": "콘텐츠 랭킹: 검색·정렬·채널/유형/기간 필터",
-        "en": "Content ranking with search, sorting and channel/type/period filters"
+        "ko": "금액 막대와 구매자 선의 두 축 추이, 툴팁에 직전 단위 대비와 상위 10개 콘텐츠",
+        "en": "Two-axis trend with amount bars and a buyers line; the tooltip shows the change from the previous bucket and the top 10 contents"
+      }
+    },
+    {
+      "id": "period-compare",
+      "kind": "live",
+      "label": {
+        "ko": "최근 3개월 비교, 연도별 겹침 추이와 전년 성장률",
+        "en": "Last three months compared, year-over-year overlay and growth"
+      }
+    },
+    {
+      "id": "auto-insights",
+      "kind": "live",
+      "label": {
+        "ko": "규칙 기반 인사이트 카드: 선두 콘텐츠, 이상치 날짜(z점수), 순위 변동",
+        "en": "Rule-based insight cards: leading content, outlier days (z-score), rank shifts"
+      }
+    },
+    {
+      "id": "concentration",
+      "kind": "live",
+      "label": {
+        "ko": "집중도: HHI, 상위 점유율, 누적 80% 에 드는 콘텐츠 수",
+        "en": "Concentration: HHI, top share and the number of contents that make up 80%"
+      }
+    },
+    {
+      "id": "partner-ranking",
+      "kind": "live",
+      "label": {
+        "ko": "파트너·콘텐츠 랭킹: 기준 전환, 순위 변동 표시, 10개씩 쪽 나눔, 행 펼침 일별 추이",
+        "en": "Partner and content ranking: basis switch, rank change marks, 10 rows per page, expandable daily trend"
+      }
+    },
+    {
+      "id": "geo-genre",
+      "kind": "live",
+      "label": {
+        "ko": "국가·장르: 국내·해외 비중, 국가별 도넛, 비중 면적 추이, 국가 × 장르 열지도",
+        "en": "Countries and genres: domestic and overseas share, donut by country, share area trend, country × genre heatmap"
+      }
+    },
+    {
+      "id": "payment-mix",
+      "kind": "live",
+      "label": {
+        "ko": "결제수단별 금액·비중과 최근 일자 추이",
+        "en": "Amount and share by payment method with a recent daily trend"
+      }
+    },
+    {
+      "id": "daily-table",
+      "kind": "live",
+      "label": {
+        "ko": "데일리 표: 금액·취소·순액·건수·구매자, 정렬과 CSV",
+        "en": "Daily table: amount, cancellations, net, units and buyers with sorting and CSV"
       }
     },
     {
@@ -67,8 +123,8 @@
       "id": "campaign-effect",
       "kind": "live",
       "label": {
-        "ko": "프로모션 전후 일평균 비교와 상승률",
-        "en": "Promotion before/after daily averages and uplift"
+        "ko": "프로모션 전후 일평균 비교와 상승률(필터 조건에 맞는 캠페인)",
+        "en": "Promotion before/after daily averages and uplift for campaigns that match the filters"
       }
     },
     {
@@ -83,32 +139,32 @@
       "id": "data-validation",
       "kind": "live",
       "label": {
-        "ko": "스키마·형식·중복·이미 적재·누락일 검증 보고서",
-        "en": "Validation report for schema, format, duplicates, already-loaded rows and missing days"
+        "ko": "스키마·형식·중복·이미 적재·누락일 검증 보고서, 옛 5열 형식 거절",
+        "en": "Validation report for schema, format, duplicates, already-loaded rows and missing days; the old five-column format is rejected"
       }
     },
     {
       "id": "scheduled-ingest",
       "kind": "simulated",
       "label": {
-        "ko": "하루치 자동 수집(예약 수집 시뮬레이션)과 적재 이력",
-        "en": "One-day automatic ingest (scheduled collection simulation) and load history"
+        "ko": "툴바 버튼으로 정해진 시각의 자동 수집 시뮬레이션 실행",
+        "en": "Scheduled ingest simulated with a toolbar button"
       }
     },
     {
       "id": "csv-export",
       "kind": "live",
       "label": {
-        "ko": "랭킹 CSV 내보내기",
-        "en": "Ranking CSV export"
+        "ko": "랭킹·데일리 CSV 내보내기(BOM 포함)",
+        "en": "Ranking and daily CSV export (with BOM)"
       }
     },
     {
       "id": "weekly-report",
       "kind": "live",
       "label": {
-        "ko": "인쇄용 주간 리포트",
-        "en": "Printable weekly report"
+        "ko": "인쇄용 주간 리포트(핵심 지표 포함)",
+        "en": "Printable weekly report with key metrics"
       }
     }
   ],
@@ -121,6 +177,7 @@
     "React",
     "TypeScript",
     "IndexedDB",
+    "SVG",
     "Vitest",
     "Playwright"
   ],
@@ -155,6 +212,10 @@
       {
         "ko": "프로모션 전후 비교는 단순 평균 비교라 감쇠·요일 효과를 통제하지 않습니다.",
         "en": "The promotion before/after comparison is a simple average and does not control for decay or weekday effects."
+      },
+      {
+        "ko": "구매자 수는 날짜·콘텐츠·채널·결제수단별 합이라 같은 사람을 여러 번 셀 수 있습니다.",
+        "en": "Buyers are summed per date, content, channel and payment method, so the same person can be counted more than once."
       }
     ]
   },
@@ -412,8 +473,8 @@
       "en": "A person reviews the validation report (counts and problem rows) and then presses load"
     },
     "output": {
-      "ko": "KPI·추이·채널 점유율·랭킹·신규 콘텐츠·프로모션 효과 대시보드, 랭킹 CSV, 인쇄용 주간 리포트",
-      "en": "Dashboard of KPIs, trend, channel share, ranking, new content and promotion effects, plus ranking CSV and a printable weekly report"
+      "ko": "KPI 6칸과 개요·파트너·콘텐츠·국가·장르·결제수단·데일리·신규 콘텐츠·프로모션 효과 탭, 주소로 공유하는 조건, 랭킹·데일리 CSV, 인쇄용 주간 리포트",
+      "en": "Six KPIs with overview, partner and content, country and genre, payment method, daily, new content and promotion tabs, filters shared through the address, ranking and daily CSV, and a printable weekly report"
     },
     "feedback": {
       "ko": "적재 이력과 품질 경고를 보고 다음 수집·검증 규칙을 보완",
@@ -605,9 +666,9 @@
     }
   ],
   "tests": {
-    "unit": 98,
-    "e2e": 10,
-    "updated": "2026-11-30"
+    "unit": 209,
+    "e2e": 19,
+    "updated": "2026-12-06"
   },
   "gate": {
     "registered": true,

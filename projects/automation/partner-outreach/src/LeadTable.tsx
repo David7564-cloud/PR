@@ -36,14 +36,14 @@ export function LeadTable({ leads, empty, onOpen, onExport }: LeadTableProps) {
   const counts = countByStatus(leads);
   const rows = filterLeads(leads, filter);
   const matchText = (l: Lead) => {
-    if (!l.match) return '—';
+    if (!l.match) return '-';
     const vars = { partner: l.match.partnerName, score: Math.round(l.match.score * 100) };
     return classifyMatch(l.match) === 'review' ? t('partnerOutreach.table.matchReview', vars) : t('partnerOutreach.table.matchValue', vars);
   };
   const columns: Column<Lead>[] = [
     { key: 'name', header: t('partnerOutreach.table.name'), sortValue: (l) => l.name },
     { key: 'source', header: t('partnerOutreach.table.source'), sortValue: (l) => l.source, render: (l) => t(`partnerOutreach.sources.${l.source}`) },
-    { key: 'language', header: t('partnerOutreach.table.language'), render: (l) => (l.contact ? t(`partnerOutreach.langs.${l.contact.language}`) : '—') },
+    { key: 'language', header: t('partnerOutreach.table.language'), render: (l) => (l.contact ? t(`partnerOutreach.langs.${l.contact.language}`) : '-') },
     {
       key: 'status',
       header: t('partnerOutreach.table.status'),

@@ -1,301 +1,210 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { AiSimBadge } from '@shared/components/Badge';
-import { EmptyState, ErrorState, LoadingState } from '@shared/components/StatusViews';
-import { useToast } from '@shared/components/Toast';
-import { callApi, errorCode } from '@shared/demo-kit/callApi';
-import { useDemoWorld } from '@shared/demo-kit/DemoProvider';
-import { useLifetime } from '@shared/demo-kit/useLifetime';
-import { useApi } from '@shared/demo-kit/useApi';
 import { useI18n } from '@shared/i18n/I18nProvider';
-import { API, findDuplicates, LOW_CONFIDENCE, type ApprovalInput, type BoardData, type DuplicateHit, type InboxData, type InboxItem, type SyncResult } from '../domain';
-import { useReason } from './reason';
-import { ReviewDialog, type ApproveOutcome } from './ReviewDialog';
-import { StaleBanner } from './StaleBanner';
-import { SyncPanel } from './SyncPanel';
-import { useSync } from './useSync';
+import { FEED_SOURCES, LOW_CONFIDENCE, type ApprovalInput, type Card, type FeedSource, type FieldDef, type InboxItem, type PartnerRef } from '../domain';
+import { SourceBadge } from './Badges';
+import { useLabels } from './labels';
+import { ReviewDialog } from './ReviewDialog';
 
-/** 목록이 다시 그려진 뒤 옮길 포커스: 그 항목의 검토 버튼, 그 항목 다음(또는 앞)의 처리 버튼, 목록 제목. */
-type FocusTarget = { kind: 'review'; itemId: string } | { kind: 'after'; itemId: string } | { kind: 'heading' };
-
-const HEADING_ID = 'lc-inbox-h';
-
-/** 목록에서 포커스를 옮길 곳을 찾는다. 처리 버튼이 있는 다음 항목 → 앞 항목 → 목록 제목. */
-function focusTarget(target: FocusTarget): void {
-  const heading = () => document.getElementById(HEADING_ID)?.focus();
-  if (target.kind === 'heading') return heading();
-  const row = document.querySelector<HTMLElement>(`[data-item-id="${target.itemId}"]`);
-  if (target.kind === 'review') {
-    const review = row?.querySelector<HTMLElement>('[data-action=review]');
-    if (review) return review.focus();
-  }
-  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-testid=lc-inbox-item]'));
-  const at = row ? rows.indexOf(row) : -1;
-  const ordered = at >= 0 ? [...rows.slice(at + 1), ...rows.slice(0, at).reverse()] : rows;
-  for (const r of ordered) {
-    const action = r.querySelector<HTMLElement>('[data-action]');
-    if (action) return action.focus();
-  }
-  heading();
+export interface InboxProps {
+  /** API(`GET /inbox`)가 정렬한 순서 그대로: 처리할 항목이 위. */
+  items: readonly InboxItem[];
+  pending: Record<FeedSource, number>;
+  cards: readonly Card[];
+  fields: readonly FieldDef[];
+  /** 파트너 국가(검토 대화상자의 빈 국가 채움 미리보기용). */
+  partners?: readonly PartnerRef[];
+  /** 실패는 부르는 쪽이 알린다. 성공·실패 모두 부르는 쪽이 수신함을 다시 읽는다. */
+  onExtract: (item: InboxItem) => Promise<boolean>;
+  /** 실패하면 MockApiError 를 던진다(검토 대화상자가 보인다). */
+  onApprove: (item: InboxItem, input: ApprovalInput) => Promise<void>;
+  onReject: (item: InboxItem) => Promise<boolean>;
 }
+
+const isOpenItem = (item: InboxItem): boolean => item.status === 'new' || item.status === 'extracted' || item.status === 'failed';
+type Action = (item: InboxItem) => Promise<unknown>;
 
 /**
- * 피드 동기화 → AI 시뮬레이션 추출 → 중복 표시 → 사람 검토(승인·반려). 처리 뒤에도 포커스가 사라지지 않게 옮긴다.
- * 시드·시나리오가 바뀌었거나 화면을 떠난 뒤 온 응답은 알리지도 다시 읽지도 않고, 여러 항목 추출은 남은 항목을 보내지 않는다(useLifetime).
+ * 자동수집 수신함: 추출 → 검토·승인(병합) 또는 반려.
+ * 처리 뒤 다시 읽은 목록에서 누른 버튼이 사라져 포커스를 잃었으면 같은 항목의 다음 처리 버튼 → 다른 열린 항목의 첫 처리 버튼 → 수신함 제목 순으로 옮긴다.
  */
-export function Inbox({ syncRetryDelayMs }: { syncRetryDelayMs?: number }) {
+export function Inbox({ items, pending, cards, fields, partners = [], onExtract, onApprove, onReject }: InboxProps) {
   const { t } = useI18n();
-  const { api, version, refresh } = useDemoWorld();
-  const toast = useToast();
-  const reason = useReason();
-  const sync = useSync(syncRetryDelayMs);
-  const inbox = useApi(() => callApi<InboxData>(api, `GET ${API}/inbox`), [api, version]);
-  const [busy, setBusy] = useState(false);
-  const busyRef = useRef(false);
-  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
-  const [reviewing, setReviewing] = useState<InboxItem | null>(null);
-  const pendingFocus = useRef<FocusTarget | null>(null);
-  const lifetime = useLifetime(api);
+  const labels = useLabels();
+  const id = useId();
+  const [busy, setBusy] = useState<ReadonlySet<string>>(() => new Set());
+  const [bulk, setBulk] = useState(false);
+  const [reviewing, setReviewing] = useState<string | null>(null);
+  /** 누른 즉시 다시 누르기를 막으려고 진행 중 표시를 ref 로도 둔다. */
+  const busyRef = useRef(new Set<string>());
+  const bulkRef = useRef(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  /** 처리가 끝난 항목. 다음에 목록이 바뀌면(다시 읽기) 포커스를 확인한다. */
+  const pendingFocus = useRef<string | null>(null);
+  const i = (key: string, vars?: Record<string, string | number>) => t(`launchCalendar.inbox.${key}`, vars);
 
+  const seenItems = useRef(items);
+  /** 누른 버튼이 사라져 포커스를 잃었으면 옮긴다. 옮겼거나 옮길 필요가 없으면 true. */
+  const settleFocus = (itemId: string): boolean => {
+    const active = document.activeElement;
+    if (active && active !== document.body && active.isConnected) return false;
+    const rows = Array.from(listRef.current?.querySelectorAll<HTMLElement>('[data-testid="lc-inbox-item"]') ?? []);
+    const at = rows.findIndex((r) => r.dataset.itemId === itemId);
+    const ordered = at >= 0 ? [...rows.slice(at), ...rows.slice(0, at)] : rows;
+    for (const row of ordered) {
+      const action = row.querySelector<HTMLElement>('[data-action]');
+      if (action) {
+        action.focus();
+        return true;
+      }
+    }
+    headingRef.current?.focus();
+    return true;
+  };
+  // 다시 읽은 목록이 오거나 검토 대화상자가 닫힌 뒤 확인한다. 포커스가 살아 있는 채로 목록이 바뀌었으면 더 기다리지 않는다.
   useEffect(() => {
-    if (inbox.status !== 'success' || !pendingFocus.current) return;
-    const target = pendingFocus.current;
-    pendingFocus.current = null;
-    focusTarget(target);
-  }, [inbox.status, inbox.data]);
+    const itemsChanged = seenItems.current !== items;
+    seenItems.current = items;
+    const itemId = pendingFocus.current;
+    if (itemId === null) return;
+    if (settleFocus(itemId) || itemsChanged) pendingFocus.current = null;
+  }, [items, reviewing]);
 
-  const fail = (e: unknown) => toast.show(t('launchCalendar.actionFailed', { reason: reason(errorCode(e)) }), 'error');
-
-  const runSync = async () => {
-    const run = await sync.run();
-    if (!run) return;
-    if (run.status === 'success') toast.show(t('launchCalendar.sync.done', { count: (run.result as SyncResult).imported }), 'success');
-    else toast.show(t('launchCalendar.sync.failed'), 'error');
+  const mark = (itemId: string, on: boolean) => {
+    if (on) busyRef.current.add(itemId);
+    else busyRef.current.delete(itemId);
+    setBusy(new Set(busyRef.current));
   };
-  /** 하나 또는 여러 항목 추출. 여러 개면 진행(n/m)을 보이고 실패는 요약 토스트 하나로 알린다. */
-  const extract = async (items: InboxItem[], focus: FocusTarget | null) => {
-    if (busyRef.current || items.length === 0) return;
-    busyRef.current = true;
-    const token = lifetime();
-    setBusy(true);
-    let done = 0;
-    const failures: unknown[] = [];
-    setProgress(items.length > 1 ? { done: 0, total: items.length } : null);
-    for (const it of items) {
-      if (token.aborted) break;
-      try {
-        await callApi(api, `POST ${API}/inbox/${it.id}/extract`);
-      } catch (e) {
-        failures.push(e);
-      }
-      done += 1;
-      if (items.length > 1) setProgress({ done, total: items.length });
-    }
-    busyRef.current = false;
-    setBusy(false);
-    setProgress(null);
-    if (token.aborted) return;
-    if (failures.length > 0) {
-      if (items.length === 1) fail(failures[0]);
-      else toast.show(t('launchCalendar.inbox.extractFailedSummary', { count: failures.length }), 'error');
-    }
-    if (failures.length < items.length) toast.show(t('launchCalendar.inbox.extracted'), 'success');
-    pendingFocus.current = focus;
-    refresh();
-  };
-  const reject = async (it: InboxItem) => {
-    const token = lifetime();
+  const run = async (item: InboxItem, action: Action) => {
+    mark(item.id, true);
     try {
-      await callApi(api, `POST ${API}/inbox/${it.id}/reject`);
-      if (token.aborted) return;
-      toast.show(t('launchCalendar.inbox.rejected'), 'success');
-    } catch (e) {
-      if (token.aborted) return;
-      fail(e);
+      await action(item);
+    } finally {
+      mark(item.id, false);
+      // 목록이 이미 바뀌어 버튼이 사라졌으면 바로, 아니면 다시 읽은 뒤 옮긴다.
+      pendingFocus.current = settleFocus(item.id) ? null : item.id;
     }
-    pendingFocus.current = { kind: 'after', itemId: it.id };
-    refresh();
   };
-  /** 현재 카드 기준 중복 후보(서버와 같은 findDuplicates). 보드 조회가 실패하면 빈 목록. */
-  const currentDuplicates = async (input: ApprovalInput): Promise<DuplicateHit[]> => {
+  const isLocked = (itemId: string) => busyRef.current.has(itemId) || bulkRef.current;
+  const act = (item: InboxItem, action: Action) => {
+    if (isLocked(item.id)) return;
+    void run(item, action);
+  };
+  const fresh = items.filter((x) => x.status === 'new');
+  /** 새 항목을 하나씩 차례로 추출한다(동시에 하나). 그동안 항목 버튼과 이 버튼은 잠긴다. */
+  const extractAll = async () => {
+    if (bulkRef.current) return;
+    const targets = fresh.filter((x) => !busyRef.current.has(x.id));
+    if (targets.length === 0) return;
+    bulkRef.current = true;
+    setBulk(true);
     try {
-      const board = await callApi<BoardData>(api, `GET ${API}/board`);
-      return findDuplicates({ title: input.title, date: input.date, partner: input.partner || null }, board.cards);
-    } catch {
-      return [];
+      for (const item of targets) await run(item, onExtract);
+    } finally {
+      bulkRef.current = false;
+      setBulk(false);
     }
   };
-  const approve = async (input: ApprovalInput, confirmDuplicate: boolean): Promise<ApproveOutcome> => {
-    if (!reviewing) return { ok: false };
-    const itemId = reviewing.id;
-    const token = lifetime();
-    try {
-      await callApi(api, `POST ${API}/inbox/${itemId}/approve`, { ...input, confirmDuplicate });
-      if (token.aborted) return { ok: false };
-      toast.show(t('launchCalendar.inbox.approved'), 'success');
-      pendingFocus.current = { kind: 'after', itemId };
-      setReviewing(null);
-      refresh();
-      return { ok: true };
-    } catch (e) {
-      if (token.aborted) return { ok: false };
-      fail(e);
-      const code = errorCode(e);
-      if (code === 'DUPLICATE') {
-        refresh();
-        return { ok: false, duplicates: await currentDuplicates(input) };
-      }
-      // 대상 카드가 지워졌거나(NOT_FOUND) 다른 곳에서 이미 처리된 항목(INVALID_STATE)은 대화상자를 닫고 목록을 새로 읽는다.
-      if (code === 'NOT_FOUND' || code === 'INVALID_STATE') {
-        pendingFocus.current = { kind: 'review', itemId };
-        setReviewing(null);
-        refresh();
-      }
-      return { ok: false };
-    }
+  const approve = (item: InboxItem) => async (input: ApprovalInput) => {
+    await onApprove(item, input);
+    pendingFocus.current = item.id;
   };
+  const target = items.find((x) => x.id === reviewing) ?? null;
+  const list = FEED_SOURCES.map((s) => i('pendingItem', { source: labels.source(s), count: pending[s] })).join(' · ');
 
-  const list = ({ items, pendingFeed }: InboxData) => {
-    const fresh = items.filter((i) => i.status === 'new');
-    return (
-      <>
-        <h3 id={HEADING_ID} tabIndex={-1}>
-          {t('launchCalendar.inbox.listTitle')}
-        </h3>
-        <div className="lc-inbox-bar">
-          <p>{t('launchCalendar.inbox.pending', { count: pendingFeed })}</p>
-          <span className="lc-live" role="status" aria-live="polite">
-            {progress ? t('launchCalendar.inbox.extractProgress', progress) : ''}
-          </span>
-          <button
-            type="button"
-            className="btn btn-ghost"
-            aria-disabled={busy || fresh.length === 0}
-            onClick={() => void extract(fresh, null)}
-          >
-            {t('launchCalendar.inbox.extractAll')}
-          </button>
-        </div>
-        {items.length === 0 ? (
-          <EmptyState title={t('launchCalendar.inbox.empty')} body={t('launchCalendar.inbox.emptyBody')} />
-        ) : (
-          <ul className="lc-inbox-list" aria-labelledby={HEADING_ID}>
-            {items.map((it) => (
-              <InboxRow
-                key={it.id}
-                item={it}
-                busy={busy}
-                onExtract={(i) => void extract([i], { kind: 'review', itemId: i.id })}
-                onReview={setReviewing}
-                onReject={(i) => void reject(i)}
-              />
-            ))}
-          </ul>
-        )}
-      </>
-    );
-  };
-
-  return (
-    <div className="lc-inbox">
-      <p className="muted">{t('launchCalendar.inbox.intro')}</p>
-      <SyncPanel sync={sync} onRun={() => void runSync()} />
-      {inbox.status === 'error' && inbox.data === undefined ? (
-        <ErrorState
-          onRetry={() => {
-            pendingFocus.current = { kind: 'heading' };
-            inbox.retry();
-          }}
-        />
-      ) : inbox.data === undefined ? (
-        <LoadingState />
-      ) : (
+  const detail = (item: InboxItem) => {
+    const ex = item.extraction;
+    if (item.status === 'extracted' && ex?.ok) {
+      return (
         <>
-          {inbox.status === 'error' && <StaleBanner onRetry={inbox.retry} />}
-          {list(inbox.data)}
+          <p>
+            {i('extracted', { title: ex.title, date: ex.date || t('launchCalendar.undated'), pct: Math.round(ex.confidence * 100) })} <AiSimBadge />
+          </p>
+          {ex.confidence < LOW_CONFIDENCE && <p className="lc-warn">{i('lowConfidence')}</p>}
+          {item.match && <p>{i('match', { title: item.match.title, by: t(`launchCalendar.review.by.${item.match.by}`) })}</p>}
         </>
-      )}
-      {reviewing && <ReviewDialog item={reviewing} onSubmit={approve} onCancel={() => setReviewing(null)} />}
-    </div>
-  );
-}
+      );
+    }
+    if (item.status === 'failed' && ex && !ex.ok) {
+      return (
+        <p className="lc-warn">
+          {t(`launchCalendar.extractFail.${ex.reason}`)} <AiSimBadge />
+        </p>
+      );
+    }
+    if (item.status === 'approved') {
+      if (!item.merged) return <p>{i('created')}</p>;
+      // merged 는 채운 빈칸만 담는다. 별칭·메모에 더한 내용은 따로 알린다.
+      return (
+        <>
+          <p>{item.merged.length > 0 ? i('mergedInto', { fields: item.merged.map((f) => labels.field(f, fields)).join(', ') }) : i('mergedNone')}</p>
+          <p className="muted">{i('mergedExtras')}</p>
+        </>
+      );
+    }
+    return null;
+  };
 
-interface RowProps {
-  item: InboxItem;
-  busy: boolean;
-  onExtract: (item: InboxItem) => void;
-  onReview: (item: InboxItem) => void;
-  onReject: (item: InboxItem) => void;
-}
-
-function InboxRow({ item, busy, onExtract, onReview, onReject }: RowProps) {
-  const { t } = useI18n();
-  const x = item.extraction;
-  const canExtract = item.status === 'new' || item.status === 'failed';
-  const canReview = item.status === 'extracted' || item.status === 'failed';
   return (
-    <li className="lc-inbox-item panel" data-testid="lc-inbox-item" data-item-id={item.id} data-status={item.status}>
-      <p className="lc-meta">
-        <span className="badge">{t(`launchCalendar.inbox.source.${item.source}`)}</span>
-        <span>{item.date}</span>
-        <span className="badge">{t(`launchCalendar.inbox.status.${item.status}`)}</span>
-      </p>
-      {/* 합성 피드 원문은 한국어다. 영어 화면에서도 보조 기술이 한국어로 읽도록 lang 을 둔다. */}
-      <blockquote className="lc-quote" lang="ko" aria-label={t('launchCalendar.inbox.rawText')}>
-        {item.text}
-      </blockquote>
-      {x && (
-        <div className="lc-extract">
-          <AiSimBadge />
-          {x.ok ? (
-            <>
-              <span>
-                {t('launchCalendar.inbox.result')}: <b data-testid="lc-extracted-title">{x.title}</b> · {x.date}
-              </span>
-              <span className={x.confidence < LOW_CONFIDENCE ? 'lc-low' : undefined}>
-                {t('launchCalendar.inbox.confidence', { value: Math.round(x.confidence * 100) })}
-                {x.confidence < LOW_CONFIDENCE ? ` · ${t('launchCalendar.inbox.lowConfidence')}` : ''}
-              </span>
-            </>
-          ) : (
-            <span className="lc-low">{t(`launchCalendar.inbox.fail.${x.reason}`)}</span>
-          )}
-        </div>
+    <section className="lc-inbox" aria-labelledby={`${id}-h`}>
+      <div className="lc-inbox-head">
+        <h3 id={`${id}-h`} ref={headingRef} tabIndex={-1}>
+          {i('title')} <span className="muted">{i('open', { count: items.filter(isOpenItem).length })}</span>
+        </h3>
+        <button type="button" className="btn" aria-disabled={bulk || fresh.length === 0 || undefined} aria-busy={bulk || undefined} onClick={() => void extractAll()}>
+          {i('extractAll')}
+        </button>
+      </div>
+      <p className="muted">{i('pending', { list })}</p>
+      {items.length === 0 ? (
+        <p className="muted">{i('empty')}</p>
+      ) : (
+        <ul className="lc-inbox-list" ref={listRef}>
+          {items.map((item) => {
+            const locked = busy.has(item.id) || bulk;
+            return (
+              <li key={item.id} className="lc-inbox-item panel" data-testid="lc-inbox-item" data-item-id={item.id} data-status={item.status}>
+                <div className="lc-inbox-meta">
+                  <SourceBadge source={item.source} />
+                  <span className="muted">{item.date}</span>
+                  <span className={`badge lc-inbox-status is-${item.status}`}>{i(`statuses.${item.status}`)}</span>
+                </div>
+                <p className="lc-inbox-text">{item.text}</p>
+                {detail(item)}
+                <div className="lc-inbox-actions">
+                  {(item.status === 'new' || item.status === 'failed') && (
+                    <button type="button" className="btn btn-ghost" data-action="extract" aria-disabled={locked || undefined} onClick={() => act(item, onExtract)}>
+                      {i('extract')}
+                    </button>
+                  )}
+                  {(item.status === 'extracted' || item.status === 'failed') && (
+                    <button
+                      type="button"
+                      className="btn"
+                      data-action="review"
+                      aria-disabled={locked || undefined}
+                      onClick={() => {
+                        if (!isLocked(item.id)) setReviewing(item.id);
+                      }}
+                    >
+                      {i('review')}
+                    </button>
+                  )}
+                  {isOpenItem(item) && (
+                    <button type="button" className="btn btn-ghost" data-action="reject" aria-disabled={locked || undefined} onClick={() => act(item, onReject)}>
+                      {i('reject')}
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       )}
-      {item.duplicates.map((d) => (
-        <p key={d.cardId} className="lc-dup">
-          {t('launchCalendar.inbox.duplicate', { title: d.title, date: d.date })}
-        </p>
-      ))}
-      {item.inboxDuplicates.map((d) => (
-        <p key={d.itemId} className="lc-dup">
-          {t('launchCalendar.inbox.duplicateInbox', { title: d.title, date: d.date })}
-        </p>
-      ))}
-      {(canExtract || canReview) && (
-        <div className="lc-inbox-actions">
-          {canExtract && (
-            <button
-              type="button"
-              className="btn btn-ghost"
-              data-action="extract"
-              aria-disabled={busy}
-              onClick={() => {
-                if (!busy) onExtract(item);
-              }}
-            >
-              {t('launchCalendar.inbox.extract')}
-            </button>
-          )}
-          {canReview && (
-            <button type="button" className="btn" data-action="review" onClick={() => onReview(item)}>
-              {t('launchCalendar.inbox.review')}
-            </button>
-          )}
-          <button type="button" className="btn btn-ghost" data-action="reject" onClick={() => onReject(item)}>
-            {t('launchCalendar.inbox.reject')}
-          </button>
-        </div>
+      {target && (
+        <ReviewDialog item={target} cards={cards} fields={fields} partners={partners} onApprove={approve(target)} onClose={() => setReviewing(null)} />
       )}
-    </li>
+    </section>
   );
 }

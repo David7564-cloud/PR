@@ -335,11 +335,29 @@
     "addFailed": "데이터를 추가하지 못했습니다. 다시 시도하세요.",
     "rebuildFailed": "데이터를 다시 만들지 못했습니다. 다시 시도하세요.",
     "toastClose": "알림 닫기",
+    "dateRange": {
+      "legend": "기간",
+      "from": "시작일",
+      "to": "종료일",
+      "presets": "빠른 기간 선택"
+    },
+    "multiSelect": {
+      "all": "전체",
+      "selected": "{count}개 선택",
+      "clear": "{label} 선택 지우기",
+      "empty": "일치하는 항목이 없습니다"
+    },
     "chart": {
       "showData": "데이터 표 보기",
       "label": "항목",
       "value": "값",
-      "desc": "{count}개 항목의 값"
+      "desc": "{count}개 항목의 값",
+      "keyHint": "화살표 키로 지점을 옮기며 값을 읽습니다. Esc 로 닫습니다.",
+      "legend": "범례",
+      "total": "합계",
+      "share": "비중",
+      "low": "낮음",
+      "high": "높음"
     }
   },
   "toolbar": {
@@ -641,21 +659,199 @@
     "updated": "마지막 갱신 {date}"
   },
   "launchCalendar": {
-    "tabsLabel": "보기 전환",
-    "tabs": {
-      "board": "단계 보드",
-      "calendar": "월 캘린더",
-      "inbox": "수신함·동기화"
+    "app": {
+      "viewsLabel": "보기", "views": { "list": "리스트", "month": "월 캘린더", "stats": "통계" },
+      "newCard": "새 카드", "undo": "실행 취소", "redo": "다시 실행",
+      "saved": "저장했습니다.", "patched": "{title} 카드를 바꿨습니다.", "bulkDone": "카드 {count}장을 바꿨습니다.", "bulkNoChange": "일괄 변경: 바뀐 내용 없음",
+      "deleted": "카드 {count}장을 지웠습니다. 실행 취소로 되돌릴 수 있습니다.",
+      "undone": "실행 취소: {label}", "redone": "다시 실행: {label}",
+      "undoneNoChange": "실행 취소: {label} (바뀐 내용 없음)", "redoneNoChange": "다시 실행: {label} (바뀐 내용 없음)",
+      "keysCleared": "다른 카드가 이미 쓰는 값이라 비웠습니다: {items}", "keysClearedItem": "{title}({fields})",
+      "undoLabels": { "create": "카드 추가", "patch": "카드 수정", "bulk": "일괄 변경", "delete": "카드 삭제" },
+      "filtersActive": "리스트 조건 {count}개가 이 보기에도 적용되어 있습니다."
     },
-    "newCard": "새 카드",
-    "exportCsv": "CSV 내보내기",
-    "stages": {
-      "discovery": "발굴",
-      "contract": "계약",
-      "preregister": "사전 등록",
-      "launched": "공개",
-      "live": "운영",
-      "ended": "종료"
+    "sidebar": {
+      "nav": "출시 캘린더 메뉴", "collapse": "메뉴 접기", "expand": "메뉴 펼치기",
+      "pagesLabel": "페이지", "kindsLabel": "종류", "chipsLabel": "빠른 조건", "chipName": "{label} {count}건",
+      "pages": { "calendar": "캘린더", "todo": "할 일", "sync": "동기화 현황", "history": "변경 이력", "fields": "필드 관리" },
+      "kinds": { "all": "전체 종류", "release": "신규 출시", "update": "업데이트" },
+      "chips": { "all": "전체", "undecided": "미판단", "imminent": "임박", "overdue": "지남", "undated": "날짜 미정", "active": "협업 진행" }
+    },
+    "fieldsPage": {
+      "title": "필드 관리", "intro": "카드에 붙이는 사용자 정의 필드입니다. 필드 정의 변경은 실행 취소와 변경 이력에 남지 않습니다.",
+      "caption": "사용자 정의 필드", "empty": "사용자 정의 필드가 없습니다", "add": "필드 추가", "limit": "필드는 최대 {max}개입니다(이 데모에서 정한 값).",
+      "cols": { "name": "이름", "type": "형식", "options": "선택지", "shown": "표시", "actions": "작업" },
+      "types": { "text": "글자", "number": "숫자", "date": "날짜", "select": "선택" },
+      "visible": "보임", "hidden": "숨김", "edit": "고치기", "delete": "삭제", "editLabel": "고치기: {name}", "deleteLabel": "삭제: {name}",
+      "newTitle": "새 필드", "editTitle": "필드 고치기: {name}", "name": "필드 이름", "type": "형식", "options": "선택지",
+      "optionsHint": "쉼표로 나눠 적습니다.", "hide": "숨기기(카드 상세·리스트 열·카드 표시에서 빠짐)",
+      "clearWarning": "형식이나 선택지를 바꾸면 새 정의에 맞지 않는 카드 값은 지워집니다.", "save": "저장",
+      "confirmClear": "이대로 저장하면 카드 {count}장에서 이 필드 값이 지워집니다(지우거나 이름을 바꾼 선택지, 새 형식에 맞지 않는 값). 지운 값은 실행 취소로 되돌릴 수 없습니다.",
+      "confirmSave": "값을 지우고 저장",
+      "added": "필드를 더했습니다: {name}", "updated": "필드를 고쳤습니다: {name}",
+      "updatedCleared": "필드를 고쳤습니다: {name}. 맞지 않는 값이 있던 카드 {cleared}장에서 값을 지웠습니다.",
+      "deleted": "필드를 지웠습니다: {name}. 값이 있던 카드 {cleared}장에서 값도 지웠습니다.",
+      "deleteTitle": "필드 지우기: {name}", "confirmDelete": "이 필드를 지우면 값이 있는 카드 {count}장에서 값도 지워집니다. 필드 지우기는 실행 취소로 되돌릴 수 없습니다.", "deleteConfirmButton": "필드와 값 지우기",
+      "saveFailed": "저장하지 못했습니다: {reason}"
+    },
+    "historyPage": {
+      "title": "변경 이력", "intro": "카드를 만들고 고치고 지운 기록입니다. 화면에서 바꾼 값은 데모 사용자, 자동수집 병합은 자동수집으로 남습니다. 필드 정의 변경은 남지 않습니다.",
+      "caption": "전체 변경 이력", "action": "작업", "allActions": "전체 작업", "search": "카드 이름 검색", "count": "{count}건"
+    },
+    "sync": {
+      "title": "동기화 현황", "intro": "가상 원천 3종(스토어 목록·뉴스·회의록)을 가져오는 잡과 점검 잡 2개입니다. 실제 외부 서비스에 연결하지 않습니다.",
+      "legend": "연속 실패: 최근 실행이 2회 이상 이어서 실패했습니다. 멈춤: 마지막 실행이 주기의 2배보다 오래됐습니다(두 기준 모두 이 데모에서 정한 값). 지연: 다음 실행 시각이 가상 시계보다 앞입니다."
+    },
+    "jobs": {
+      "caption": "동기화 작업", "clock": "가상 시계 {clock} (수동 실행마다 1분 나아갑니다)",
+      "cols": { "job": "작업", "every": "주기", "last": "마지막 실행", "result": "결과", "next": "다음 실행", "health": "상태", "run": "실행" },
+      "every": "{hours}시간마다", "never": "기록 없음", "run": "지금 실행", "runLabel": "지금 실행: {job}", "running": "실행 중",
+      "names": { "store-feed": "스토어 목록 수집", "news-feed": "뉴스 수집", "meeting-feed": "회의록 수집", "merge-check": "중복 병합 점검", "todo-digest": "할 일 요약" },
+      "changes": { "imported": "소식 {count}건 가져옴", "matched": "일치 후보 {count}건", "todo": "할 일 카드 {count}건" },
+      "success": "성공, {change}", "failed": "실패({reason}), 시도 {attempts}회",
+      "health": { "ok": "정상", "failing": "연속 실패 {count}회", "stalled": "멈춤" },
+      "overdue": "지연", "lost": "{job} 실행 요청이 전달되지 않았습니다({reason}). 잡 기록은 바뀌지 않았습니다.", "retry": "다시 시도: {job}",
+      "recent": "최근 기록 {count}건"
+    },
+    "inbox": {
+      "title": "수신함", "open": "처리할 항목 {count}건", "empty": "수신함이 비었습니다. 위의 원천 잡을 실행하면 소식이 들어옵니다.",
+      "pending": "아직 가져오지 않은 소식: {list}", "pendingItem": "{source} {count}건",
+      "extractAll": "새 항목 모두 추출", "extract": "추출", "review": "검토·승인", "reject": "반려",
+      "statuses": { "new": "새 항목", "extracted": "추출됨", "failed": "추출 실패", "approved": "승인됨", "rejected": "반려됨" },
+      "extracted": "추출: {title} · {date} · 신뢰도 {pct}%", "lowConfidence": "신뢰도가 낮습니다. 검토할 때 원문과 대조해 확인하세요.",
+      "match": "일치 후보: {title} ({by})", "mergedInto": "기존 카드에 합침: {fields}", "mergedNone": "기존 카드에 합침(채운 빈칸 없음)",
+      "mergedExtras": "별칭·메모에 더한 내용은 채운 빈칸에 들지 않습니다. 카드 변경 이력에서 확인하세요.",
+      "created": "새 카드로 등록함", "approvedToast": "승인해 카드에 반영했습니다."
+    },
+    "review": {
+      "title": "소식 검토", "original": "원문", "sourceLine": "{source} · {date}",
+      "confidence": "추출 신뢰도 {pct}%", "lowConfidence": "신뢰도가 낮습니다. 값을 원문과 대조해 확인하세요.",
+      "failed": "추출 실패: {reason}. 원문을 보고 직접 채워 주세요.",
+      "kindUnknown": "알 수 없음",
+      "matchTitle": "승인하면",
+      "matchFound": "기존 카드 '{title}' 에 합칩니다(기준: {by}).",
+      "fills": "비어 있는 칸만 채웁니다: {fields}", "fillsNone": "채울 빈칸이 없습니다. 이미 있는 값은 바꾸지 않습니다.",
+      "aliasAdd": "별칭에 더합니다: {alias}", "noteAdd": "메모 끝에 출처 표시를 붙입니다: {tag}",
+      "noMatch": "일치하는 카드가 없어 자동수집 구간에 미판단 카드로 새로 만듭니다.",
+      "by": { "link": "링크", "product-id": "상품 ID", "name": "이름·별칭" },
+      "approve": "승인하고 반영", "approveFailed": "승인하지 못했습니다: {reason}"
+    },
+    "todo": {
+      "title": "할 일", "intro": "완료·협업 안 함이 아닌 카드 중 손이 필요한 것을 규칙별로 모았습니다. 한 카드가 여러 레인에 나올 수 있습니다.",
+      "count": "{count}건", "empty": "할 일 없음", "noOwner": "담당 없음",
+      "ownerCaption": "담당자별 할 일 건수", "owner": "담당", "total": "할 일이 있는 카드", "ownerEmpty": "할 일이 있는 담당자가 없습니다",
+      "lanes": {
+        "support-needed": "선공개 지원 요청 필요", "overdue": "공개일 지남", "imminent": "공개 임박", "undecided": "미판단",
+        "pending-entry": "등록 대기", "stale": "상태 정체", "undated": "날짜 미정"
+      },
+      "hints": {
+        "support-needed": "선공개 시작일이 있는데 지원 항목에 선공개가 없습니다.",
+        "overdue": "공개 예정일이 지났습니다.",
+        "imminent": "공개 예정일이 7일 안입니다(이 데모에서 정한 값).",
+        "undecided": "협업 여부를 아직 정하지 않았습니다.",
+        "pending-entry": "상품 ID 가 비어 있습니다.",
+        "stale": "미판단·검토 상태로 14일 넘게 그대로입니다(이 데모에서 정한 값).",
+        "undated": "공개 예정일이 비어 있습니다."
+      }
+    },
+    "stats": {
+      "region": "통계", "basis": "지금 조건에 맞는 카드 {count}장 기준", "empty": "조건에 맞는 카드가 없습니다",
+      "valueHeader": "카드 수", "count": "{count}장",
+      "country": "국가별 카드", "countryDesc": "국가별 카드 수입니다. 국가가 빈 카드는 '-' 로 묶습니다.",
+      "grade": "내부 등급별 카드", "gradeDesc": "S 부터 D 순서이고, 등급이 빈 카드는 '-' 로 맨 뒤에 둡니다.",
+      "genre": "장르별 카드", "genreDesc": "카드가 많은 장르부터 보입니다.",
+      "owner": "담당별 카드", "ownerDesc": "카드가 많은 담당부터 보이고, 담당이 빈 카드는 '-' 로 맨 뒤에 둡니다.",
+      "pipeline": "협업 상태 파이프라인", "pipelineDesc": "미판단, 검토, 진행, 완료, 협업 안 함 순서로 카드 수를 보입니다."
+    },
+    "score": {
+      "run": "점수 계산", "running": "계산 중", "note": "규칙 기반 시뮬레이션입니다. 내부 등급은 이 등급 적용을 눌러야 바뀝니다.",
+      "chartTitle": "항목별 점수", "chartDesc": "항목마다 0~100점입니다. 가중치와 등급 경계는 이 데모에서 정한 값입니다.", "valueHeader": "점수", "points": "{value}점",
+      "total": "종합 {total}점", "confidence": "신뢰도 {pct}%", "estimated": "추정 등급 {grade}", "current": "현재 등급 {grade}",
+      "lowConfidence": "핵심 필드가 비어 있어 신뢰도가 낮습니다. 값을 채운 뒤 다시 계산해 보세요.",
+      "apply": "이 등급 적용", "applied": "내부 등급을 {grade} 로 바꿨습니다.", "failed": "점수를 계산하지 못했습니다: {reason}",
+      "items": { "fit": "적합도", "demand": "장르 수요", "timing": "공개 시기", "readiness": "정보 준비도", "support": "지원 여유" }
+    },
+    "history": {
+      "at": "시각", "card": "카드", "action": "작업", "changes": "바뀐 내용", "by": "바꾼 사람", "auto": "자동수집",
+      "empty": "변경 이력이 없습니다", "change": "{field}: {from} → {to}", "captionCard": "{title} 변경 이력",
+      "actions": { "create": "만듦", "update": "고침", "delete": "지움", "merge": "병합", "restore": "되돌림" }
+    },
+    "dialog": {
+      "title": "카드 상세: {title}", "newTitle": "새 카드", "tabsLabel": "카드 상세 탭",
+      "tabs": { "info": "정보", "history": "변경 이력", "score": "AI 점수" },
+      "save": "저장", "delete": "삭제", "source": "출처: {source}", "noneOption": "(없음)",
+      "ownerNone": "미지정", "scoreSavedOnly": "점수는 저장된 내용 기준입니다",
+      "aliasesHint": "쉼표로 나눠 적습니다.", "saveFailed": "저장하지 못했습니다: {reason}"
+    },
+    "panel": {
+      "region": "카드 패널", "count": "{count}장", "emptyGroup": "카드 없음",
+      "jumpLabel": "구간 바로 가기", "skipToPanel": "카드 패널로 건너뛰기",
+      "bandLegend": "왼쪽 띠는 공개 예정일이 지난 정도입니다(단계 경계는 이 데모에서 정한 값).",
+      "bands": { "1": "{from}~{to}일 지남", "2": "{from}~{to}일 지남", "3": "{from}일 넘게 지남" },
+      "segments": { "curated": "큐레이션", "auto": "자동수집", "skip": "협업 안 함" },
+      "groups": { "upcoming": "공개 예정", "undated": "날짜 미정", "needs-early": "선공개 지원 요청 필요", "pending-entry": "등록 대기" }
+    },
+    "tile": { "settings": "카드 표시 맞춤", "moveUp": "위로: {field}", "moveDown": "아래로: {field}", "reset": "기본값으로", "noSupport": "지원 없음" },
+    "newSr": "미판단 카드",
+    "list": {
+      "search": "검색", "count": "{count}장", "columnSettings": "열 설정", "csvAll": "CSV(화면 전체)", "csvSelected": "CSV(선택 행)",
+      "selectAll": "모두 선택", "selectRow": "선택: {title}", "selected": "{count}개 선택",
+      "bulkOwner": "담당 일괄 변경", "bulkOwnerApply": "담당 바꾸기", "bulkDelete": "선택 삭제", "clearSelection": "선택 해제",
+      "clearFilter": "조건 지우기: {label}", "clearAll": "조건 모두 지우기",
+      "chipSearch": "검색: {value}", "chipPeriod": "기간: {from} ~ {to}", "chipValues": "{column}: {values}",
+      "empty": "조건에 맞는 카드가 없습니다", "toolbar": "리스트 도구", "bulkBar": "선택한 카드 작업",
+      "presets": { "past30": "지난 30일", "next30": "앞으로 30일", "next90": "앞으로 90일", "thisYear": "올해", "nextYear": "내년" }
+    },
+    "close": "닫기",
+    "columns": {
+      "menu": "{column} 열 메뉴", "sortAsc": "오름차순 정렬", "sortDesc": "내림차순 정렬", "filter": "{column} 값 거르기",
+      "settings": "열 설정", "moveUp": "위로: {column}", "moveDown": "아래로: {column}", "width": "폭(px): {column}",
+      "reset": "기본값으로", "resize": "{column} 열 폭", "empty": "(빈 값)"
+    },
+    "cell": { "edit": "{field} 고치기: {title}", "editNow": "{field} 고치기: {title}, 지금 {value}" },
+    "badge": { "change": "{field} 바꾸기: {title}", "changeNow": "{field} 바꾸기: {title}, 지금 {value}" },
+    "emptyValue": "비어 있음",
+    "feedAdded": "가상 소식 1건을 더했습니다. 동기화 현황에서 원천 잡을 실행하면 수신함에 들어옵니다.",
+    "extractFail": {
+      "no-title": "콘텐츠 이름을 찾지 못했습니다", "no-date": "날짜를 찾지 못했습니다",
+      "invalid-date": "날짜 형식이 맞지 않습니다", "invalid-output": "AI 시뮬레이션 응답 형식이 맞지 않습니다"
+    },
+    "jobRun": "{job} 실행: {result}",
+    "kinds": {
+      "release": "신규 출시",
+      "update": "업데이트"
+    },
+    "collabs": {
+      "undecided": "미판단",
+      "review": "검토",
+      "active": "진행",
+      "done": "완료",
+      "none": "협업 안 함"
+    },
+    "sources": {
+      "manual": "직접 등록",
+      "store": "스토어 목록",
+      "news": "뉴스",
+      "meeting": "회의록"
+    },
+    "supports": {
+      "early-access": "선공개",
+      "highlight": "추천 노출",
+      "banner": "배너",
+      "coupon": "쿠폰"
+    },
+    "grades": {
+      "s": "S",
+      "a": "A",
+      "b": "B",
+      "c": "C",
+      "d": "D"
+    },
+    "ageRatings": {
+      "all": "전체 이용가",
+      "12": "12세",
+      "15": "15세",
+      "18": "18세"
     },
     "contentTypes": {
       "Game": "게임",
@@ -667,33 +863,62 @@
       "Education": "교육",
       "Lifestyle": "라이프스타일"
     },
-    "boardLabel": "단계별 카드 보드 (가로로 스크롤)",
-    "moveLabel": "단계 변경: {title}",
-    "move": "이동",
-    "moveButtonLabel": "이동: {title}",
-    "columnCount": "{count}장",
+    "countries": {
+      "KR": "한국",
+      "JP": "일본",
+      "NA": "북미",
+      "EU": "유럽",
+      "SEA": "동남아시아"
+    },
+    "fields": {
+      "title": "콘텐츠명",
+      "kind": "종류",
+      "aliases": "별칭",
+      "productId": "상품 ID",
+      "link": "링크",
+      "partner": "파트너",
+      "country": "국가",
+      "owner": "담당",
+      "genre": "장르",
+      "grade": "내부 등급",
+      "ageRating": "이용 연령",
+      "date": "공개 예정일",
+      "earlyDate": "선공개 시작일",
+      "source": "출처",
+      "collab": "협업 상태",
+      "supports": "지원 항목",
+      "note": "메모",
+      "dday": "D-day",
+      "updatedAt": "수정 시각"
+    },
+    "none": "-",
+    "deletedField": "삭제된 필드",
+    "undated": "날짜 미정",
+    "listCaption": "공개 일정 카드 목록",
     "refreshFailed": "최신 내용을 불러오지 못해 이전 내용을 보여 줍니다.",
-    "edit": "수정",
-    "editLabel": "수정: {title}",
-    "history": "이력",
-    "historyLabel": "이력: {title}",
-    "delete": "삭제",
-    "deleteLabel": "삭제: {title}",
-    "confirmDelete": "'{title}' 카드를 삭제할까요?",
-    "saved": "저장했습니다.",
-    "deleted": "삭제했습니다.",
-    "moved": "'{title}' → {stage}",
     "actionFailed": "요청이 실패했습니다: {reason}",
     "emptyBoardTitle": "등록된 카드가 없습니다",
-    "emptyBoardBody": "새 카드를 만들거나 수신함에서 소식을 승인해 보세요.",
-    "stageChartTitle": "단계별 카드 수",
-    "feedAdded": "가상 소식 1건을 피드에 추가했습니다. 수신함에서 가져오세요.",
-    "due": {
-      "title": "마감 임박·지연",
-      "empty": "14일 안에 챙길 카드가 없습니다.",
-      "in": "D-{days}",
-      "today": "D-day",
-      "overdue": "{days}일 지연"
+    "emptyBoardBody": "새 카드를 만들거나 동기화 현황에서 소식을 승인해 보세요.",
+    "errors": {
+      "required": "필수 항목입니다.",
+      "too-long": "너무 깁니다.",
+      "invalid-date": "올바른 날짜(YYYY-MM-DD)가 아닙니다.",
+      "invalid-value": "허용되지 않는 값입니다.",
+      "too-many": "개수가 너무 많습니다.",
+      "unknown-field": "알 수 없는 필드입니다.",
+      "duplicate": "이미 있는 이름입니다.",
+      "duplicateKey": "다른 카드가 이미 쓰는 값입니다.",
+      "after-date": "선공개 시작일은 공개 예정일보다 늦을 수 없습니다."
+    },
+    "errorCodes": {
+      "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃",
+      "SIMULATED_FAILURE": "시뮬레이션 조회 실패",
+      "VALIDATION": "입력값 오류",
+      "NOT_FOUND": "대상을 찾을 수 없음",
+      "INVALID_STATE": "처리할 수 없는 상태",
+      "INVALID_OUTPUT": "AI 시뮬레이션 응답 형식 오류",
+      "LIMIT": "개수 상한을 넘음",
+      "other": "알 수 없는 오류"
     },
     "calendar": {
       "prev": "이전 달",
@@ -709,134 +934,6 @@
         "5": "금",
         "6": "토"
       }
-    },
-    "form": {
-      "createTitle": "새 카드",
-      "editTitle": "카드 수정",
-      "title": "제목",
-      "partner": "파트너",
-      "contentType": "콘텐츠 유형",
-      "stage": "단계",
-      "date": "공개(예정)일",
-      "owner": "담당자",
-      "note": "메모",
-      "none": "선택 안 함",
-      "save": "저장",
-      "cancel": "취소"
-    },
-    "errors": {
-      "required": "필수 항목입니다.",
-      "too-long": "글자 수가 너무 많습니다.",
-      "invalid-date": "올바른 날짜가 아닙니다.",
-      "invalid-stage": "알 수 없는 단계입니다.",
-      "invalid-mode": "알 수 없는 처리 방식입니다."
-    },
-    "fields": {
-      "title": "제목",
-      "partner": "파트너",
-      "contentType": "유형",
-      "stage": "단계",
-      "date": "일정",
-      "owner": "담당",
-      "note": "메모"
-    },
-    "historyDialog": {
-      "title": "변경 이력 · {title}",
-      "close": "닫기",
-      "empty": "이력이 없습니다.",
-      "actions": {
-        "create": "생성",
-        "update": "수정",
-        "stage": "단계 변경",
-        "delete": "삭제"
-      },
-      "via": {
-        "manual": "직접 입력",
-        "inbox": "수신함 승인"
-      }
-    },
-    "inbox": {
-      "listTitle": "수신함 항목",
-      "extractProgress": "추출 중 {done}/{total}",
-      "extractFailedSummary": "추출 요청 {count}건이 실패했습니다. 다시 시도하세요.",
-      "intro": "가상 뉴스·회의록을 가져와 AI 시뮬레이션으로 일정을 추출하고, 사람이 확인한 뒤 카드로 반영합니다.",
-      "pending": "아직 가져오지 않은 소식 {count}건",
-      "extractAll": "새 항목 모두 추출",
-      "empty": "수신함이 비어 있습니다",
-      "emptyBody": "새 소식 가져오기를 눌러 피드를 동기화하세요.",
-      "extract": "AI 추출",
-      "review": "검토·승인",
-      "reject": "반려",
-      "extracted": "추출을 마쳤습니다.",
-      "approved": "승인해 카드에 반영했습니다.",
-      "rejected": "반려했습니다.",
-      "rawText": "원문(가상)",
-      "result": "추출",
-      "confidence": "신뢰도 {value}%",
-      "lowConfidence": "신뢰도 낮음 · 원문을 확인하세요",
-      "duplicate": "중복 후보: {title} ({date})",
-      "duplicateInbox": "수신함에 같은 이름의 소식이 있습니다: {title} ({date})",
-      "source": {
-        "news": "뉴스",
-        "meeting": "회의록"
-      },
-      "status": {
-        "new": "새 항목",
-        "extracted": "추출됨",
-        "failed": "추출 실패",
-        "approved": "승인됨",
-        "rejected": "반려됨"
-      },
-      "fail": {
-        "no-title": "콘텐츠 이름을 찾지 못했습니다.",
-        "no-date": "날짜를 찾지 못했습니다.",
-        "invalid-date": "날짜 형식이 올바르지 않습니다.",
-        "invalid-output": "AI 시뮬레이션 응답 형식이 올바르지 않습니다. 직접 입력하세요."
-      }
-    },
-    "review": {
-      "title": "검토 후 반영",
-      "hint": "AI 시뮬레이션 결과는 제안입니다. 원문과 비교해 고친 뒤 승인하세요.",
-      "mode": "처리 방식",
-      "create": "새 카드로 등록",
-      "update": "기존 카드 일정 갱신",
-      "target": "갱신할 카드",
-      "confirmDuplicate": "중복 후보가 있지만 새 카드로 등록합니다",
-      "submit": "승인하고 반영",
-      "cancel": "취소"
-    },
-    "sync": {
-      "title": "피드 동기화",
-      "run": "새 소식 가져오기",
-      "running": "가져오는 중…",
-      "retryRun": "다시 실행",
-      "attempts": "시도 {count}회",
-      "attemptsHeader": "시도",
-      "imported": "가져옴",
-      "historyCaption": "동기화 실행 이력",
-      "empty": "아직 실행 기록이 없습니다.",
-      "startedAt": "시작",
-      "statusLabel": "상태",
-      "error": "최근 오류",
-      "action": "조치",
-      "done": "동기화 완료: {count}건 가져옴",
-      "failed": "동기화 실패: 다시 실행하세요",
-      "status": {
-        "queued": "대기",
-        "running": "실행 중",
-        "retrying": "재시도 대기",
-        "success": "성공",
-        "failed": "실패"
-      }
-    },
-    "errorCodes": {
-      "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃",
-      "SIMULATED_FAILURE": "시뮬레이션 조회 실패",
-      "VALIDATION": "입력값 오류",
-      "NOT_FOUND": "대상을 찾을 수 없음",
-      "INVALID_STATE": "처리할 수 없는 상태",
-      "DUPLICATE": "중복 후보가 있어 확인이 필요함",
-      "other": "알 수 없는 오류"
     }
   },
   "agentOffice": {
@@ -1009,9 +1106,153 @@
   },
   "revenueAnalytics": {
     "tabsLabel": "분석 보기 전환",
+    "dailyTab": {
+      "caption": "일별 상세 ({from} ~ {to})",
+      "date": "날짜",
+      "amount": "금액(가상)",
+      "cancel": "취소 금액",
+      "net": "순액",
+      "units": "건수",
+      "buyers": "구매자 수",
+      "contents": "콘텐츠 수",
+      "export": "데일리 CSV 내보내기",
+      "note": "순액 = 금액 − 취소 금액. 행이 없는 날도 0 으로 보입니다."
+    },
+    "paymentTab": {
+      "chartTitle": "결제수단별 금액 ({from} ~ {to})",
+      "chartDesc": "금액(가상) 큰 순 가로 막대",
+      "caption": "결제수단 요약 ({from} ~ {to})",
+      "method": "결제수단",
+      "amount": "금액(가상)",
+      "cancel": "취소 금액",
+      "units": "건수",
+      "buyers": "구매자 수",
+      "share": "비중",
+      "avgTicket": "건당 금액",
+      "total": "합계 {amount}",
+      "recentCaption": "최근 3일 결제수단별 금액 (기준 {date})"
+    },
+    "geo": {
+      "shareTitle": "유통 채널 비중 추이 ({unit} 단위)",
+      "shareDesc": "구간마다 채널 비중의 합 = 100%",
+      "shareLine": "기간 비중: {list}",
+      "managersTitle": "담당자별 금액",
+      "countriesTitle": "국가별 금액",
+      "genresTitle": "장르별 금액",
+      "donutDesc": "기간 금액(가상)의 비중",
+      "heatTitle": "국가 × 장르 금액",
+      "heatDesc": "칸이 진할수록 금액이 큽니다",
+      "corner": "국가 / 장르",
+      "weekdayTitle": "요일별 일평균 금액",
+      "weekdays": { "0": "일", "1": "월", "2": "화", "3": "수", "4": "목", "5": "금", "6": "토" }
+    },
+    "rank": { "new": "신규", "same": "변동 없음", "up": "{n}계단 상승", "down": "{n}계단 하락" },
+    "partners": {
+      "basis": "기준",
+      "bases": { "partner": "파트너", "content": "콘텐츠" },
+      "topN": "표시 개수",
+      "all": "전체",
+      "chartTitle": "{basis}별 금액 상위 ({from} ~ {to})",
+      "chartDesc": "금액(가상) 큰 순 가로 막대. 파트너 기준에서 막대를 고르면 그 파트너의 상위 콘텐츠를 보입니다.",
+      "caption": "파트너 랭킹 ({from} ~ {to})",
+      "country": "국가",
+      "manager": "담당자",
+      "contents": "콘텐츠 수",
+      "buyers": "구매자 수",
+      "topOf": "{name} 상위 콘텐츠",
+      "count": "{count}개 콘텐츠 · {from} ~ {to}",
+      "page": "{page} / {total} 쪽",
+      "prev": "이전 쪽",
+      "next": "다음 쪽",
+      "detail": "상세",
+      "expand": "일별 추이",
+      "dailyTitle": "{name} 일별 금액 ({from} ~ {to})",
+      "empty": "조건에 맞는 파트너가 없습니다"
+    },
+    "other": "그 외",
+    "overview": {
+      "trendTitle": "금액·구매자 추이 ({from} ~ {to}, {unit} 단위)",
+      "trendDesc": "막대 = 금액(가상, 왼쪽 축), 선 = 구매자 수(오른쪽 축). 툴팁에 직전 단위 대비와 그 구간 상위 콘텐츠 10개를 보입니다.",
+      "splitTitle": "{dim}별 금액 추이 ({from} ~ {to}, {unit} 단위)",
+      "splitDesc": "필터에서 고른 {dim}마다 선 하나",
+      "amount": "금액(가상)",
+      "buyers": "구매자 수",
+      "vsPrev": "직전 단위 대비",
+      "topTitle": "상위 콘텐츠",
+      "monthsTitle": "최근 3개월 일별 금액",
+      "monthsCumTitle": "최근 3개월 누적 금액",
+      "monthsDesc": "{month}까지 세 달을 같은 날짜 칸에 겹쳐 봅니다",
+      "day": "{d}일",
+      "yearTitle": "연도별 월 금액",
+      "yearDesc": "데이터가 있는 해마다 선 하나, 데이터 밖 달은 비웁니다",
+      "month": "{m}월",
+      "yoy": "전년 같은 기간 대비 {value} ({from} ~ {to})",
+      "yoyNone": "작년 같은 기간 데이터가 없어 전년 대비를 계산하지 않습니다",
+      "insightsTitle": "자동 인사이트",
+      "insights": {
+        "leader": "{name} 이(가) 기간 금액의 {share}로 1위입니다",
+        "up": "{date} 금액 {amount} 이(가) 기간 평균보다 크게 높습니다 (z {z})",
+        "down": "{date} 금액 {amount} 이(가) 기간 평균보다 크게 낮습니다 (z {z})",
+        "rankUp": "{name} 이(가) 직전 기간 {prev}위에서 {rank}위로 올랐습니다",
+        "rankDown": "{name} 이(가) 직전 기간 {prev}위에서 {rank}위로 내려갔습니다",
+        "none": "눈에 띄는 변화가 없습니다",
+        "rule": "규칙: 1위 콘텐츠, 일별 금액의 z 점수 절댓값 {z} 이상(분석 기간이 {days}일 이상이면), 순위 {shift}칸 이상 변동. 정해진 규칙으로만 만들며 AI 모델을 쓰지 않습니다. 기준값은 이 데모에서 정한 값입니다."
+      },
+      "concentration": {
+        "title": "집중도",
+        "partners": "파트너",
+        "contents": "콘텐츠",
+        "count": "금액이 있는 수",
+        "hhi": "HHI",
+        "pareto": "80%를 만드는 수",
+        "paretoValue": "{count}개 ({ratio})",
+        "top": "상위 {n} 점유율",
+        "note": "HHI = 점유율(%) 제곱합(0~10000). 클수록 소수에 몰려 있습니다."
+      }
+    },
+    "kpi6": {
+      "label": "핵심 지표",
+      "total": "총액",
+      "avg": "일평균",
+      "peak": "최고 거래일",
+      "days": "분석일수",
+      "daysValue": "{days}일",
+      "buyers": "구매자 수",
+      "arppu": "ARPPU",
+      "vsPrev": "직전 같은 기간 대비",
+      "peakNone": "없음",
+      "notes": "총액은 취소를 빼기 전 결제 금액(가상)입니다. 일평균 = 총액 ÷ 분석일수, ARPPU = 총액 ÷ 구매자 수. 구매자 수는 날짜·콘텐츠·채널·결제수단 행마다 센 구매자 수의 합(중복 제거 없음)이라 같은 사람이 여러 번 셀 수 있습니다."
+    },
+    "filterBar": {
+      "dims": { "partners": "파트너", "contents": "콘텐츠", "genres": "장르", "countries": "국가", "channels": "유통 채널", "managers": "담당자" },
+      "presets": { "1d": "1일", "1w": "1주", "1m": "1개월", "ytd": "올해", "1y": "1년" },
+      "unit": "집계 단위",
+      "units": { "day": "일", "month": "월", "quarter": "분기", "year": "연" },
+      "reset": "조건 초기화"
+    },
+    "channels": {
+      "ch-dom": "국내",
+      "ch-intl": "해외"
+    },
+    "payments": {
+      "pm-bank": "계좌이체",
+      "pm-card": "카드",
+      "pm-voucher": "상품권",
+      "pm-wallet": "간편결제"
+    },
+    "countries": {
+      "KR": "한국",
+      "JP": "일본",
+      "NA": "북미",
+      "EU": "유럽",
+      "SEA": "동남아시아"
+    },
     "tabs": {
       "overview": "개요",
-      "ranking": "콘텐츠 랭킹",
+      "partners": "파트너·콘텐츠",
+      "geo": "국가·장르",
+      "payments": "결제수단",
+      "daily": "데일리",
       "new-content": "신규 콘텐츠",
       "campaigns": "프로모션 효과",
       "pipeline": "데이터 파이프라인",
@@ -1029,12 +1270,7 @@
     "actionFailed": "요청이 실패했습니다: {reason}",
     "refreshFailed": "최신 내용을 불러오지 못해 이전 내용을 보여 줍니다.",
     "filters": {
-      "label": "분석 조건",
-      "period": "기간",
-      "days": "최근 {days}일",
-      "channel": "유통 채널",
-      "type": "콘텐츠 유형",
-      "all": "전체"
+      "label": "분석 조건"
     },
     "contentTypes": {
       "Game": "게임",
@@ -1046,21 +1282,8 @@
       "Education": "교육",
       "Lifestyle": "라이프스타일"
     },
-    "kpi": {
-      "total": "최근 {days}일 합계",
-      "day": "기준일 · 전일 대비",
-      "month": "이번 달 누적({days}일) · 전월 대비",
-      "prev": "비교 값 {value}",
-      "method": "전일 대비 = 기준일 합계 ÷ 전날 합계 − 1. 전월 대비 = 이번 달 1일~기준일 합계 ÷ 지난달 같은 날짜 구간 합계 − 1(지난달이 짧으면 말일까지). 비교 값이 0 이면 — 로 표시합니다."
-    },
-    "trendTitle": "일별 합계 추이 ({from} ~ {to}, 가상 금액)",
-    "shareTitle": "유통 채널별 점유율",
-    "shareDesc": "{count}개 구간마다 유통 채널별 비중(구간 합계 = 100%)",
     "ranking": {
-      "search": "콘텐츠·파트너 검색",
-      "searchPlaceholder": "이름 일부",
       "export": "랭킹 CSV 내보내기",
-      "count": "{count}개 콘텐츠 · {from} ~ {to}",
       "caption": "콘텐츠 랭킹 ({from} ~ {to})",
       "rank": "순위",
       "name": "콘텐츠",
@@ -1081,7 +1304,7 @@
       "ruleSteady": "지수 {low} 이상 {high} 미만",
       "ruleSlow": "지수 {value} 미만",
       "rulePending": "공개 후 {days}일이 아직 지나지 않음",
-      "ruleNote": "기준값은 이 포트폴리오에서 임의로 정했으며 실제 운영 기준과 무관합니다. 상단 필터(채널·유형)를 따릅니다.",
+      "ruleNote": "기준값은 이 포트폴리오에서 임의로 정했으며 실제 운영 기준과 무관합니다. 상단 필터에서 기간을 뺀 조건을 따르고, 기준일은 데이터 기준일입니다.",
       "caption": "신규 콘텐츠 ({date} 기준)",
       "name": "콘텐츠",
       "release": "공개일",
@@ -1150,7 +1373,10 @@
       "schema": {
         "date": "날짜 YYYY-MM-DD (실제로 있는 날짜, 데이터 기간 안)",
         "content_id": "콘텐츠 id (예: ttl-001)",
-        "channel_id": "유통 채널 id (예: mkt-1)",
+        "channel_id": "유통 채널 id (예: ch-dom)",
+        "payment_id": "결제수단 id (예: pm-card)",
+        "buyers": "구매자 수 · 0 이상 정수, 건수 이하",
+        "cancel_amount": "취소 금액, 가상 금액 · 0 이상 정수, 금액 이하",
         "amount": "금액, 가상 금액 · 0 이상 정수",
         "units": "수량 · 0 이상 정수"
       },
@@ -1176,6 +1402,7 @@
       "date": "날짜",
       "content": "콘텐츠 id",
       "channel": "채널 id",
+      "payment": "결제수단 id",
       "sources": {
         "initial": "초기 적재",
         "upload": "CSV 업로드",
@@ -1202,13 +1429,17 @@
       "unknown-content": "모르는 콘텐츠 id",
       "unknown-channel": "모르는 채널 id",
       "invalid-amount": "금액 형식 오류",
-      "invalid-units": "수량 형식 오류"
+      "invalid-units": "수량 형식 오류",
+      "unknown-payment": "모르는 결제수단 id",
+      "invalid-buyers": "구매자 수 형식 오류(건수보다 많음 포함)",
+      "invalid-cancel": "취소 금액 형식 오류(금액보다 많음 포함)"
     },
     "report": {
       "title": "주간 리포트 · {from} ~ {to}",
       "print": "인쇄",
       "disclaimer": "모든 수치는 가상으로 생성된 데이터입니다 · seed {seed} · 금액 단위 가상 금액 · 필터와 무관하게 전체 기준",
       "summaryTitle": "요약",
+      "kpiTitle": "핵심 지표",
       "total": "주간 합계",
       "prevTotal": "직전 주 합계",
       "change": "직전 주 대비",
@@ -1360,7 +1591,7 @@
       "opportunities": "우리 채널 미취급 신규 진입",
       "opportunity": "{channel} {rank}위 · {name} (유사도 {score})",
       "watch": "관심 콘텐츠",
-      "watchLine": "{name} — {ranks}",
+      "watchLine": "{name}: {ranks}",
       "none": "없음",
       "empty": "아직 만든 리포트가 없습니다. 수집을 실행하면 리포트가 만들어집니다."
     },
@@ -1705,7 +1936,7 @@
       "direct": "직접 유입(코드 없음)",
       "emptyTitle": "방문 기록이 없습니다",
       "emptyBody": "추천 링크로 랜딩을 열거나 가상 트래픽을 발생시켜 보세요.",
-      "none": "—"
+      "none": "-"
     },
     "errorCodes": {
       "SIMULATED_TIMEOUT": "시뮬레이션 타임아웃",

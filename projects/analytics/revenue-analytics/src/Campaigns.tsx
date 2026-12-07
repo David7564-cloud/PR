@@ -3,31 +3,33 @@ import { BarChart } from '@shared/components/charts';
 import { DataTable, type Column } from '@shared/components/DataTable';
 import { EmptyState } from '@shared/components/StatusViews';
 import { useI18n } from '@shared/i18n/I18nProvider';
-import type { Catalog, FactRow, Filters } from '../domain';
-import { campaignEffects, campaignsFor, type CampaignEffect } from '../insights';
+import type { CampaignInfo, Catalog, FactRow } from '../domain';
+import { campaignEffects, type CampaignEffect } from '../insights';
 import { useFormat } from './format';
+import { useLabels } from './labels';
 
 export interface CampaignsProps {
   /** 필터 전 전체 행(캠페인마다 자기 콘텐츠·채널 시리즈를 쓴다) */
   rows: FactRow[];
   catalog: Catalog;
   asOf: string;
-  filters: Filters;
+  /** 필터 조건에 맞는 캠페인 */
+  campaigns: readonly CampaignInfo[];
 }
 
 /** 프로모션 전후 효과: 측정 방법·한계를 먼저 보이고, 표와 선택한 캠페인의 전후 일평균 막대를 보인다. */
-export function Campaigns({ rows, catalog, asOf, filters }: CampaignsProps) {
+export function Campaigns({ rows, catalog, asOf, campaigns }: CampaignsProps) {
   const { t } = useI18n();
   const fmt = useFormat();
   const list = useMemo(
-    () => campaignEffects(rows, campaignsFor(catalog, filters), catalog.contents, catalog.dataStart, asOf),
-    [rows, catalog, filters, asOf],
+    () => campaignEffects(rows, campaigns, catalog.contents, catalog.dataStart, asOf),
+    [rows, catalog, campaigns, asOf],
   );
   const [selected, setSelected] = useState('');
   const methodId = useId();
   const current = list.find((e) => e.campaignId === selected) ?? list.find((e) => e.status === 'ok') ?? null;
-  const channelName = (id: string) => catalog.channels.find((c) => c.id === id)?.name ?? id;
-  const avg = (v: number | null) => (v === null ? '—' : fmt.amount(v));
+  const channelName = useLabels().channel;
+  const avg = (v: number | null) => (v === null ? '-' : fmt.amount(v));
   const columns: Column<CampaignEffect>[] = [
     { key: 'name', header: t('revenueAnalytics.campaigns.content'), sortValue: (e) => e.name },
     { key: 'channel', header: t('revenueAnalytics.campaigns.channel'), sortValue: (e) => channelName(e.channelId) },

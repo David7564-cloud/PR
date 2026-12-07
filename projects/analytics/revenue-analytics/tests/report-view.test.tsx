@@ -6,7 +6,7 @@ import { emptyCounts, makeIngest } from '../domain';
 import { WeeklyReportView } from '../src/WeeklyReport';
 import { CATALOG, june, row } from './helpers';
 
-const ROWS = [...june(17, 30).map((d) => row(d, 'ttl-001', 'mkt-1', 100)), ...june(24, 30).map((d) => row(d, 'ttl-002', 'mkt-2', 50))];
+const ROWS = [...june(17, 30).map((d) => row(d, 'ttl-001', 'ch-dom', 100)), ...june(24, 30).map((d) => row(d, 'ttl-002', 'ch-intl', 50))];
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -21,6 +21,11 @@ describe('WeeklyReportView', () => {
     expect(screen.getByRole('heading', { name: '주간 리포트 · 2026-06-24 ~ 2026-06-30' })).toBeTruthy();
     expect(screen.getByText(/seed 42 · 금액 단위 가상 금액/)).toBeTruthy();
     expect(screen.getByTestId('ra-report-total').textContent).toBe('1,050');
+    const kpis = screen.getByTestId('ra-report-kpis');
+    expect(kpis.textContent).toContain('2026-06-24 · 150');
+    const ddOf = (label: string) => Array.from(kpis.querySelectorAll('dt')).find((dt) => dt.textContent === label)?.nextElementSibling;
+    expect(ddOf('ARPPU')?.tagName).toBe('DD');
+    expect(ddOf('ARPPU')?.textContent).toBe('75');
     expect(screen.getByText('+50.0%')).toBeTruthy();
     expect(screen.getByRole('table', { name: '일별 합계' }).querySelectorAll('tbody tr')).toHaveLength(7);
     expect(screen.getByRole('table', { name: '상위 콘텐츠 5' }).querySelectorAll('tbody tr')).toHaveLength(2);

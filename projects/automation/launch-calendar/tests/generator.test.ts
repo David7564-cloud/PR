@@ -1,119 +1,123 @@
 import { describe, expect, it } from 'vitest';
-import { findExact, findTerms, loadDenylist } from '@security/scanner/denylist';
-import { applyScenario, type Scenario } from '@synthetic/scenarios';
-import { generateWorld } from '@synthetic/world';
-import { dueItems, isIsoDate, PRE_LAUNCH } from '../domain';
+import { launchWorld } from '@synthetic/launch-world';
+import { SCENARIOS } from '@synthetic/scenarios';
+import { checkDateOrder, EDITABLE, STATE_VERSION, validateCardPatch, valueText } from '../domain';
 import { extractSchedule } from '../extract';
-import { EXTRA_KINDS, heldOutTitleIds, initialState, makeExtraFeedItem, seedFeed, spreadAroundToday } from '../generator';
-
-const NOW = '2026-07-01T09:00:00.000Z';
-const world = (seed = 42, scenario: Scenario = 'normal') => applyScenario(generateWorld({ seed }), scenario);
+import { cardsFromWorld, clockOf, DEFAULT_FIELDS, EXTRA_KINDS, initialState, makeExtraFeedItem, seedHistory } from '../generator';
+import { worldFor } from '../state';
 
 describe('initialState', () => {
-  it('같은 시드 → 같은 상태', () => {
-    expect(initialState(world(), NOW)).toEqual(initialState(world(), NOW));
+  it('세계의 카드 40장을 card-001 부터 만들고 파트너 국가·담당 이름을 채운다', () => {
+    const s = initialState(launchWorld(42, 'normal'));
+    expect(s.version).toBe(STATE_VERSION);
+    expect(s.cards).toHaveLength(40);
+    expect(s.cards[0].id).toBe('card-001');
+    expect(s.cards[39].id).toBe('card-040');
+    for (const c of s.cards) {
+      expect(s.partners.find((p) => p.name === c.partner)?.country).toBe(c.country);
+      if (c.owner) expect(s.managers).toContain(c.owner);
+      expect(c.updatedAt).toBe('2026-06-30T09:00:00.000Z');
+    }
+    expect(s.fields).toEqual(DEFAULT_FIELDS);
+    expect(s.cards.some((c) => c.custom['fld-001'])).toBe(true);
+    expect(s.feed).toHaveLength(24);
+    expect(s.feed[0]).not.toHaveProperty('contentId');
+    expect(s.actor).toBe(s.managers[0]);
+    expect(s.clock).toBe('2026-06-30T09:00:00.000Z');
+    expect(s.seq).toMatchObject({ card: 40, history: s.history.length, added: 0, field: DEFAULT_FIELDS.length });
+    expect(s.runs).toHaveLength(20);
+    expect(s.seq.run).toBe(20);
   });
-  it('일부 콘텐츠는 보드에서 빼 두어(보류) 새 카드 후보가 되고, 나머지 소식은 중복 후보가 된다', () => {
-    const w = world();
-    const s = initialState(w, NOW);
-    const held = heldOutTitleIds(w);
-    const eventTitleIds = new Set(w.events.map((e) => e.titleId));
-    expect(held.size).toBeGreaterThan(0);
-    expect([...eventTitleIds].some((id) => !held.has(id))).toBe(true);
-    const onBoard = new Set(s.cards.map((c) => c.title));
-    for (const id of held) expect(onBoard.has(w.titles.find((t) => t.id === id)!.name)).toBe(false);
-    expect(s.cards).toHaveLength(w.titles.length - held.size);
+  it('같은 시드는 같은 상태', () => {
+    expect(initialState(launchWorld(5, 'normal'))).toEqual(initialState(launchWorld(5, 'normal')));
   });
-  it('카드 id 는 소문자 card-NNN, 오늘 = 세계 끝 날짜, 시퀀스는 카드 수', () => {
-    const w = world();
-    const s = initialState(w, NOW);
-    expect(s.cards.every((c) => /^card-\d{3}$/.test(c.id))).toBe(true);
-    expect(s.today).toBe(w.endDate);
-    expect(s.seq).toEqual({ card: s.cards.length, history: 0, added: 0 });
-    expect(s).toMatchObject({ seed: 42, scenario: 'normal', inbox: [], history: [], firstLoadFailed: false });
-  });
-  it('정상 피드는 끝 날짜까지의 이벤트 그대로', () => {
-    const w = world();
-    const feed = seedFeed(w);
-    expect(feed.map((f) => f.id)).toEqual(w.events.map((e) => e.id));
-    expect(feed.every((f) => f.date <= w.endDate)).toBe(true);
-  });
-  it('오류 시나리오 피드에는 날짜 없음·날짜 형식 오류·중복 사본이 섞인다', () => {
-    expect(world(42).events.length).toBeGreaterThanOrEqual(3);
-    const feed = seedFeed(world(42, 'error'));
-    expect(feed.some((f) => f.text.includes('날짜 미정'))).toBe(true);
-    expect(feed.some((f) => /\d{4}-13-01/.test(f.text))).toBe(true);
-    expect(feed.some((f) => f.id.endsWith('-copy'))).toBe(true);
-    expect(feed.every((f) => /^[a-z0-9-]+$/.test(f.id))).toBe(true);
-  });
-  it('빈 시나리오는 카드·피드가 없다', () => {
-    const s = initialState(world(42, 'empty'), NOW);
+  it('빈 시나리오: 카드·이력·피드 없음, 기본 필드와 담당자는 있다', () => {
+    const s = initialState(launchWorld(42, 'empty'));
     expect(s.cards).toEqual([]);
+    expect(s.history).toEqual([]);
     expect(s.feed).toEqual([]);
-    expect(s.managers.length).toBeGreaterThan(0);
+    expect(s.fields).toEqual(DEFAULT_FIELDS);
+    expect(s.managers).toHaveLength(4);
   });
 });
 
-describe('첫 화면 데이터 분포(카드 날짜를 오늘 주변으로 배치)', () => {
-  it('seed 1~20: 마감 임박 3장 이상, 오늘이 속한 달에 카드가 있고, 날짜는 단계와 맞는다', () => {
-    for (let seed = 1; seed <= 20; seed++) {
-      const w = world(seed);
-      const s = initialState(w, NOW);
-      const month = s.today.slice(0, 7);
-      expect(dueItems(s.cards, s.today).length, `seed ${seed} due`).toBeGreaterThanOrEqual(3);
-      expect(s.cards.some((c) => c.date.startsWith(`${month}-`)), `seed ${seed} month`).toBe(true);
-      expect(s.cards.every((c) => isIsoDate(c.date))).toBe(true);
-      // 공개 이후 단계는 오늘 이전, 공개 전 단계는 일부러 만든 지연 1장을 빼면 오늘 이후.
-      expect(s.cards.filter((c) => !PRE_LAUNCH.includes(c.stage)).every((c) => c.date <= s.today), `seed ${seed} released`).toBe(true);
-      expect(s.cards.filter((c) => PRE_LAUNCH.includes(c.stage) && c.date < s.today).length, `seed ${seed} overdue`).toBeLessThanOrEqual(1);
+describe('seedHistory', () => {
+  it('카드마다 0~4건, 바꾼 사람은 가상 담당자, 바뀐 뒤 값은 지금 카드 값', () => {
+    const w = launchWorld(42, 'normal');
+    const cards = cardsFromWorld(w);
+    const h = seedHistory(w, cards);
+    expect(h.length).toBeGreaterThan(0);
+    const per = new Map<string, number>();
+    for (const e of h) {
+      per.set(e.cardId, (per.get(e.cardId) ?? 0) + 1);
+      const card = cards.find((c) => c.id === e.cardId)!;
+      expect(e).toMatchObject({ action: 'update', cardTitle: card.title });
+      expect(w.managers.map((m) => m.name)).toContain(e.by);
+      expect(e.changes).toHaveLength(1);
+      expect(e.changes[0].to).toBe(valueText(card, e.changes[0].field));
+      expect(e.changes[0].from).not.toBe(e.changes[0].to);
+      expect(e.at <= '2026-06-30T09:00:00.000Z').toBe(true);
+    }
+    for (const n of per.values()) expect(n).toBeLessThanOrEqual(4);
+    expect(h.map((e) => e.id)).toEqual(h.map((_, i) => `hist-${String(i + 1).padStart(3, '0')}`));
+    for (let i = 1; i < h.length; i++) expect(h[i - 1].at <= h[i].at).toBe(true);
+  });
+  it('협업 상태 변경 이력의 시각은 그 카드의 상태 시작일(오전 9시 UTC)', () => {
+    for (const seed of [1, 42, 99]) {
+      const w = launchWorld(seed, 'normal');
+      const cards = cardsFromWorld(w);
+      const collab = seedHistory(w, cards).filter((e) => e.changes[0].field === 'collab');
+      expect(collab.length).toBeGreaterThan(0);
+      for (const e of collab) expect(e.at, e.cardId).toBe(clockOf(cards.find((c) => c.id === e.cardId)!.statusSince));
     }
   });
-  it('spreadAroundToday 는 결정적이고 카드 id·제목은 그대로 둔다', () => {
-    const w = world(7);
-    const s = initialState(w, NOW);
-    expect(spreadAroundToday(s.cards, 7, s.today)).toEqual(spreadAroundToday(s.cards, 7, s.today));
-    expect(spreadAroundToday(s.cards, 7, s.today).map((c) => [c.id, c.title])).toEqual(s.cards.map((c) => [c.id, c.title]));
+});
+
+describe('데이터 추가 소식', () => {
+  const world = worldFor(42, 'normal');
+  it('종류를 차례로 돌고, id 는 feed-add-NNN, 날짜는 오늘', () => {
+    const items = [1, 2, 3, 4, 5].map((n) => makeExtraFeedItem(world, n, '2026-06-30'));
+    expect(items.map((i) => i.id)).toEqual(['feed-add-001', 'feed-add-002', 'feed-add-003', 'feed-add-004', 'feed-add-005']);
+    expect(items.map((i) => i.source)).toEqual(['store', 'news', 'news', 'meeting', 'store']);
+    expect(items.every((i) => i.date === '2026-06-30')).toBe(true);
+    expect(EXTRA_KINDS).toHaveLength(4);
+    expect(makeExtraFeedItem(world, 1, '2026-06-30')).toEqual(items[0]);
+  });
+  it('스토어 소식은 상품 ID·링크까지, 실패 사례는 날짜 없음·제목 없음으로 추출된다', () => {
+    const [store, news, noDate, noTitle] = [1, 2, 3, 4].map((n) => extractSchedule(makeExtraFeedItem(world, n, '2026-06-30').text));
+    expect(store).toMatchObject({ ok: true, productId: 'pid-9501' });
+    expect(store.ok && store.link?.startsWith('vstore/')).toBe(true);
+    expect(news.ok).toBe(true);
+    expect(noDate).toMatchObject({ ok: false, reason: 'no-date' });
+    expect(noTitle).toMatchObject({ ok: false, reason: 'no-title' });
+  });
+  it('빈 시나리오(파트너 없음)에서도 만든다', () => {
+    expect(makeExtraFeedItem(worldFor(42, 'empty'), 1, '2026-06-30').text).toContain('Studio ');
   });
 });
 
-describe('makeExtraFeedItem', () => {
-  it('4가지 종류가 돌아가며 나오고 id 는 feed-NNN, 날짜는 오늘', () => {
-    const w = world(42, 'empty');
-    const items = [1, 2, 3, 4, 5].map((n) => makeExtraFeedItem(w, n, w.endDate));
-    expect(EXTRA_KINDS).toEqual(['complete', 'no-date', 'multiple-dates', 'no-title']);
-    expect(items.map((i) => i.id)).toEqual(['feed-001', 'feed-002', 'feed-003', 'feed-004', 'feed-005']);
-    expect(items.every((i) => i.date === w.endDate)).toBe(true);
-    expect(items.map((i) => extractSchedule(i.text))).toMatchObject([
-      { ok: true, confidence: 0.9 },
-      { ok: false, reason: 'no-date' },
-      { ok: true, confidence: 0.55 },
-      { ok: false, reason: 'no-title' },
-      { ok: true, confidence: 0.9 },
-    ]);
-  });
-  it('결정적', () => {
-    const w = world(7);
-    expect(makeExtraFeedItem(w, 3, w.endDate)).toEqual(makeExtraFeedItem(w, 3, w.endDate));
-  });
-});
-
-const denylist = loadDenylist();
-// 금칙어 목록이 없는 환경(공개 저장소 클론 등)에서는 건너뛴다. security-check 는 목록이 없으면 실패한다.
-describe.skipIf(!denylist)('생성물 금칙어 검사', () => {
-  it('seed 1~20 × normal·error 의 카드·피드·추가 소식에 금칙어가 없다', () => {
-    const hits: string[] = [];
-    for (let seed = 1; seed <= 20; seed++) {
-      for (const scenario of ['normal', 'error'] as const) {
-        const w = world(seed, scenario);
-        const s = initialState(w, NOW);
-        const strings = [
-          ...s.cards.flatMap((c) => [c.title, c.partner, c.owner]),
-          ...s.feed.map((f) => f.text),
-          ...[1, 2, 3, 4].map((n) => makeExtraFeedItem(w, n, w.endDate).text),
-        ];
-        if (strings.some((x) => findTerms(x, denylist!).length > 0 || findExact(x, denylist!).length > 0)) hits.push(`${seed}:${scenario}`);
+describe('가상 세계 카드가 카드 API 검증을 통과한다', () => {
+  it('시드 1~30·모든 시나리오: 상품 ID·링크 형식과 날짜 순서(선공개 시작일 <= 공개 예정일)', () => {
+    let early = 0;
+    for (let seed = 1; seed <= 30; seed++) {
+      for (const scenario of SCENARIOS) {
+        const s = initialState(launchWorld(seed, scenario));
+        for (const c of s.cards) {
+          const patch = Object.fromEntries(EDITABLE.map((k) => [k, c[k]]));
+          expect(validateCardPatch(patch, s.fields), `${seed} ${scenario} ${c.id}`).toMatchObject({ ok: true });
+          expect(checkDateOrder(c), `${seed} ${scenario} ${c.id}`).toEqual({});
+          if (c.earlyDate && c.date) early += 1;
+        }
       }
     }
-    expect(hits).toEqual([]);
+    expect(early).toBeGreaterThan(0);
+  });
+  it('데이터 추가 스토어 소식의 상품 ID·링크도 카드 API 형식이다', () => {
+    const world = worldFor(42, 'normal');
+    for (let n = 1; n <= 40; n += EXTRA_KINDS.length) {
+      const r = extractSchedule(makeExtraFeedItem(world, n, '2026-06-30').text);
+      if (!r.ok) throw new Error('스토어 소식 추출 실패');
+      expect(validateCardPatch({ productId: r.productId ?? '', link: r.link ?? '' }, DEFAULT_FIELDS)).toMatchObject({ ok: true });
+    }
   });
 });

@@ -14,8 +14,12 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
-/** 숨김([hidden]·inert·aria-hidden·display:none·visibility:hidden)·비활성 fieldset 안의 요소는 뺀다. */
+/**
+ * 숨김([hidden]·inert·aria-hidden·display:none·visibility:hidden)·비활성 fieldset 안의 요소와
+ * tabindex 를 음수로 둔 요소(예: 고르지 않은 탭)는 뺀다. 음수 tabindex 요소는 Tab 순서에 없기 때문이다.
+ */
 function isUsable(el: HTMLElement): boolean {
+  if (el.hasAttribute('tabindex') && el.tabIndex < 0) return false;
   if (el.closest('[hidden], [inert], [aria-hidden="true"], fieldset[disabled]')) return false;
   for (let node: HTMLElement | null = el; node; node = node.parentElement) {
     const style = getComputedStyle(node);

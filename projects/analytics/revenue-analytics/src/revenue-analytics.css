@@ -45,6 +45,8 @@
 .ra-table { border-collapse: collapse; width: 100%; font-size: 13px; }
 .ra-table th, .ra-table td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
 .ra-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+/* 보이는 표 제목은 공용 표(.data-table caption)와 같은 모양. 화면 읽기 전용(.sr-only) caption 은 건드리지 않는다. */
+.ra-table caption:not(.sr-only) { text-align: left; font-weight: 600; padding-bottom: 6px; }
 .ra-tier-counts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
 /* 다시 읽기 실패 알림, 처리 중 버튼(aria-disabled: 포커스 유지), 링크형 버튼 최소 24px */
 .ra-stale { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-3); border: 1px solid var(--warn); border-radius: var(--radius-sm); font-size: 13px; }
@@ -75,3 +77,51 @@
   body:has(.ra-report) { background: white; color: black; }
   .ra-report section, .ra-table { break-inside: avoid; }
 }
+
+/* 필터 바: 기간 → 다중 선택(3·2·1열) → 단위·초기화. 스크롤 고정은 하지 않는다. */
+.ra-filterbar { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+.ra-filter-dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
+.ra-filter-tail { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.ra-units { display: flex; flex-wrap: wrap; gap: 4px; }
+@media (max-width: 960px) {
+  .ra-filter-dims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ra-filter-dims { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* KPI 6칸: 넓으면 6열, 1100px 이하 3열, 560px 이하 2열 */
+.ra-kpis-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ra-kpis-6 .ra-kpi b { font-size: 20px; }
+@media (max-width: 1100px) {
+  .ra-kpis-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ra-kpis-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 개요: 인사이트 카드, 집중도 두 칸, 툴팁 안 상위 목록 */
+.ra-rule .ra-insights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--space-2); }
+.ra-insight { padding: var(--space-2) var(--space-3); border-left: 3px solid var(--accent-edge); font-size: 13px; }
+.ra-conc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.ra-conc h4 { margin: 0 0 4px; font-size: 13px; }
+.ra-dl-row { display: contents; }
+.ra-tip-top ol { margin: 4px 0 0; padding-left: 1.2em; }
+@media (max-width: 560px) {
+  .ra-conc { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 파트너·콘텐츠: 쪽 이동, 상위 목록, 신규 배지 */
+.ra-pager { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-2); font-size: 13px; }
+.ra-toplist { margin: 0; padding-left: 1.4em; display: grid; gap: 2px; font-size: 13px; }
+.ra-rank-new { font-size: 11px; color: var(--accent-text); border: 1px solid var(--accent-edge); border-radius: 999px; padding: 0 6px; }
+
+/* 국가·장르: 도넛 3칸(좁으면 1열) */
+.ra-donuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+@media (max-width: 960px) {
+  .ra-donuts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 분석 탭 머리: 기준일 줄 → 필터 바 → KPI */
+.ra-head, .ra-status { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.ra-status { gap: 4px; }

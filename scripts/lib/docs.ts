@@ -156,7 +156,8 @@ export function renderTechStack(file: RegistryFile, pkg: PackageInfo): string {
 }
 
 function aiSummary(e: RegistryEntry, lang: 'ko' | 'en'): string {
-  const orig = e.aiUsage.filter((a) => a.origin === 'original').map((a) => a.text[lang]);
+  // 원래 업무 문구가 이미 '원본:'·'Original:' 로 시작하면 아래 머리말과 겹치지 않게 뗀다.
+  const orig = e.aiUsage.filter((a) => a.origin === 'original').map((a) => a.text[lang].replace(/^(원본|Original):\s*/, ''));
   const added = e.aiUsage.filter((a) => a.origin === 'added').map((a) => a.text[lang]);
   if (orig.length === 0 && added.length === 0) {
     return lang === 'ko' ? '런타임 AI 없음(설계·개발 단계에서 AI 코딩 에이전트 활용)' : 'No runtime AI (AI coding agents used for design and development)';

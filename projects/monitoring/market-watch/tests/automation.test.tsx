@@ -20,6 +20,7 @@ function Auto() {
   );
 }
 
+const EM_DASH = String.fromCharCode(0x2014);
 const card = (jobId: string) => screen.getByTestId(`mw-job-${jobId}`);
 const runCollect = () => fireEvent.click(screen.getByRole('button', { name: '지금 실행: 외부 채널 랭킹 수집' }));
 
@@ -46,6 +47,9 @@ describe('AutomationView', () => {
     expect(catalog.textContent).toContain('마지막 성공 뒤 96시간이 지났습니다(기준 36시간).');
     const history = screen.getByRole('table', { name: '실행 이력 (회차 누락 포함)' });
     expect(within(history).getAllByText('회차 누락').length).toBeGreaterThan(0);
+    // 시도·오류가 없는 칸은 em dash 대신 '-'
+    expect(history.textContent).not.toContain(EM_DASH);
+    expect(within(history).getAllByText('-').length).toBeGreaterThan(0);
     runCollect();
     expect(await screen.findByText('외부 채널 랭킹 수집: 실패 (시도 3회) · 수집 대상 응답 없음(시뮬레이션) · 다시 실행하세요')).toBeTruthy();
     await waitFor(() => expect(card('rank-collect').textContent).toContain('연속 실패 1회'));

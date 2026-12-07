@@ -86,8 +86,11 @@ export function readRecords(text: string): CsvReadResult {
     date: at(cells, 'date'),
     contentId: at(cells, 'content_id'),
     channelId: at(cells, 'channel_id'),
+    paymentId: at(cells, 'payment_id'),
     amount: at(cells, 'amount'),
     units: at(cells, 'units'),
+    buyers: at(cells, 'buyers'),
+    cancelAmount: at(cells, 'cancel_amount'),
   }));
   return { records, fileError: null, missingColumns: [] };
 }

@@ -8,12 +8,12 @@ import { KNOWN_ERROR_CODES } from '../src/reason';
 
 // 핸들러·검증이 돌려주는 코드마다 화면 문구가 있어야 한다(코드가 늘면 여기 목록도 늘린다).
 const ERROR_CODES = [...KNOWN_ERROR_CODES, 'other'];
-const REASONS = ['column-count', 'invalid-date', 'out-of-range', 'unknown-content', 'unknown-channel', 'invalid-amount', 'invalid-units'];
+const REASONS = ['column-count', 'invalid-date', 'out-of-range', 'unknown-content', 'unknown-channel', 'invalid-amount', 'invalid-units', 'unknown-payment', 'invalid-buyers', 'invalid-cancel'];
 const FILE_ERRORS = ['empty', 'missing-columns', 'too-large', 'too-many-rows', 'unclosed-quote'];
 const SOURCES = ['initial', 'upload', 'auto'];
 const CAMPAIGN_KINDS = ['coupon', 'reward', 'featured'];
 const EFFECT_STATUSES = ['ok', 'insufficient', 'running'];
-const TABS = ['overview', 'ranking', 'new-content', 'campaigns', 'pipeline', 'report'];
+const TABS = ['overview', 'partners', 'geo', 'payments', 'daily', 'new-content', 'campaigns', 'pipeline', 'report'];
 
 type Dict = Record<string, unknown>;
 

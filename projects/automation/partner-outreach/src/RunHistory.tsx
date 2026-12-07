@@ -22,7 +22,7 @@ export function RunHistory({ runs }: { runs: RunsHandle }) {
   const liveText = (r: JobRun) =>
     t('partnerOutreach.runs.live', { job: jobName(r.jobId), status: t(`partnerOutreach.runs.status.${r.status}`), count: r.attempts.length });
   const summary = (r: JobRun): string => {
-    if (r.status !== 'success' || r.result === undefined) return '—';
+    if (r.status !== 'success' || r.result === undefined) return '-';
     if (r.jobId === COLLECT_JOB) {
       const x = r.result as CollectResult;
       return t('partnerOutreach.runs.collectSummary', { imported: x.imported, duplicates: x.duplicates });
@@ -50,7 +50,7 @@ export function RunHistory({ runs }: { runs: RunsHandle }) {
       header: t('partnerOutreach.runs.error'),
       render: (r) => {
         const code = lastError(r);
-        return code ? reason(code) : '—';
+        return code ? reason(code) : '-';
       },
     },
   ];

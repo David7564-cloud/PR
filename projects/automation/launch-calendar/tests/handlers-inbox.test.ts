@@ -1,265 +1,321 @@
 import { describe, expect, it } from 'vitest';
-import type { LLMProvider } from '@shared/engine/llm';
+import { createMockLLM } from '@shared/engine/llm';
 import {
-  API, normalizeTitle, type BoardData, type Card, type FeedItem, type HistoryEntry, type InboxData, type InboxItem, type SyncResult,
+  API, type ApprovalInput, type BoardData, type Card, type FeedItem, type HistoryEntry, type InboxItem, type JobRunRecord, type JobsData, type LcState,
+  type Snapshot,
 } from '../domain';
-import { extractSchedule } from '../extract';
-import { initialState, makeExtraFeedItem } from '../generator';
-import { worldFor } from '../handlers';
-import { SYNC_BATCH } from '../inbox-handlers';
+import { EXTRACT_TASK } from '../extract';
+import { STATE_KEY } from '../handlers';
+import { withoutTakenKeys } from '../inbox-handlers';
+import type { Candidate } from '../merge';
 import { setup } from './api-helpers';
-import { NOW, VALID_INPUT } from './helpers';
+import { FAST_LLM, makeCard } from './helpers';
 
-type Approved = { item: InboxItem; card: Card };
-
-describe('피드 동기화', () => {
-  it('정상: 한 번에 최대 5건씩, 다 가져오면 0건', async () => {
-    const { call } = setup();
-    const total = initialState(worldFor(42, 'normal'), NOW.toISOString()).feed.length;
-    expect(total).toBeGreaterThan(0);
-    let imported = 0;
-    for (let run = 1; run <= 20; run++) {
-      const r = await call<SyncResult>(`POST ${API}/sync`, { runIndex: run, attempt: 1 });
-      expect(r.imported).toBeLessThanOrEqual(SYNC_BATCH);
-      imported += r.imported;
-      if (r.remaining === 0) break;
-    }
-    expect(imported).toBe(total);
-    const inbox = await call<InboxData>(`GET ${API}/inbox`);
-    expect(inbox.items).toHaveLength(total);
-    expect(inbox.pendingFeed).toBe(0);
-    expect(inbox.items.every((i) => i.status === 'new' && i.id === `inb-${i.feedId}`)).toBe(true);
-    expect((await call<SyncResult>(`POST ${API}/sync`, { runIndex: 21, attempt: 1 })).imported).toBe(0);
-  });
-  it('오류 시나리오: 1차 시도는 항상 실패, 3번째 실행은 모든 시도 실패', async () => {
-    const { call } = setup('error');
-    await expect(call(`POST ${API}/sync`, { runIndex: 1, attempt: 1 })).rejects.toMatchObject({ code: 'SIMULATED_TIMEOUT' });
-    await expect(call<SyncResult>(`POST ${API}/sync`, { runIndex: 1, attempt: 2 })).resolves.toMatchObject({ imported: expect.any(Number) });
-    for (const attempt of [1, 2, 3]) {
-      await expect(call(`POST ${API}/sync`, { runIndex: 3, attempt })).rejects.toMatchObject({ code: 'SIMULATED_TIMEOUT' });
-    }
-  });
-  it('잘못된 실행 번호는 VALIDATION (숫자 타입 정수만 허용)', async () => {
-    const { call } = setup();
-    for (const body of [{ runIndex: 0, attempt: 1 }, { runIndex: true, attempt: '1' }, { runIndex: '1', attempt: 1 }, { runIndex: 1, attempt: 1.5 }, null]) {
-      await expect(call(`POST ${API}/sync`, body)).rejects.toMatchObject({ code: 'VALIDATION' });
-    }
-  });
-  it('데이터 추가는 피드에 소식을 하나 넣는다', async () => {
-    const { call } = setup('empty');
-    const item = await call<FeedItem>(`POST ${API}/feed`);
-    expect(item).toMatchObject({ id: 'feed-001', date: '2026-06-30', source: 'news' });
-    expect(await call<InboxData>(`GET ${API}/inbox`)).toEqual({ items: [], pendingFeed: 1 });
-  });
-});
-
-/** 빈 시나리오 + 추가 소식 4건(완전·날짜 없음·날짜 여러 개·제목 없음)을 동기화한 상태. */
-async function prepared() {
-  const ctx = setup('empty');
-  for (let i = 0; i < 4; i++) await ctx.call(`POST ${API}/feed`);
-  const r = await ctx.call<SyncResult>(`POST ${API}/sync`, { runIndex: 1, attempt: 1 });
-  expect(r).toEqual({ imported: 4, remaining: 0 });
-  return ctx;
-}
-
-describe('추출', () => {
-  it('성공·실패 사유와 상태 전이', async () => {
-    const { call } = await prepared();
-    const one = await call<InboxItem>(`POST ${API}/inbox/inb-feed-001/extract`);
-    expect(one).toMatchObject({ status: 'extracted', extraction: { ok: true, confidence: 0.9 }, duplicates: [] });
-    const two = await call<InboxItem>(`POST ${API}/inbox/inb-feed-002/extract`);
-    expect(two).toMatchObject({ status: 'failed', extraction: { ok: false, reason: 'no-date' } });
-    await expect(call(`POST ${API}/inbox/inb-feed-001/extract`)).rejects.toMatchObject({ code: 'INVALID_STATE' });
-    await expect(call(`POST ${API}/inbox/inb-none/extract`)).rejects.toMatchObject({ code: 'NOT_FOUND' });
-  });
-  it('같은 제목의 카드가 있으면 중복 후보로 표시한다', async () => {
-    const { call } = await prepared();
-    const w = worldFor(42, 'empty');
-    const expected = extractSchedule(makeExtraFeedItem(w, 1, w.endDate).text);
-    if (!expected.ok) throw new Error('추가 소식 1번은 완전한 소식이어야 한다');
-    await call(`POST ${API}/cards`, { ...VALID_INPUT, title: expected.title });
-    const item = await call<InboxItem>(`POST ${API}/inbox/inb-feed-001/extract`);
-    expect(item.duplicates).toEqual([{ cardId: 'card-001', title: expected.title, date: '2026-07-15', reason: 'same-title' }]);
-  });
-});
-
-describe('승인·반려', () => {
-  it('새 카드로 승인: 날짜로 단계를 정하고 수신함 경로로 이력을 남긴다. 두 번 승인할 수 없다', async () => {
-    const { call } = await prepared();
-    await call(`POST ${API}/inbox/inb-feed-001/extract`);
-    const body = { mode: 'create', title: 'Approved Title 01', date: '2026-07-20', partner: '' };
-    const r = await call<Approved>(`POST ${API}/inbox/inb-feed-001/approve`, body);
-    expect(r.card).toMatchObject({ id: 'card-001', title: 'Approved Title 01', stage: 'preregister', source: 'inbox' });
-    expect(r.item).toMatchObject({ status: 'approved', cardId: 'card-001' });
-    expect(await call<HistoryEntry[]>(`GET ${API}/cards/card-001/history`)).toMatchObject([{ action: 'create', via: 'inbox' }]);
-    await expect(call(`POST ${API}/inbox/inb-feed-001/approve`, body)).rejects.toMatchObject({ code: 'INVALID_STATE' });
-  });
-  it('기존 카드 일정 갱신', async () => {
-    const { call } = await prepared();
-    await call(`POST ${API}/cards`, VALID_INPUT);
-    await call(`POST ${API}/inbox/inb-feed-003/extract`);
-    const r = await call<Approved>(`POST ${API}/inbox/inb-feed-003/approve`, { mode: 'update', cardId: 'card-001', date: '2026-08-01' });
-    expect(r.card.date).toBe('2026-08-01');
-    const history = await call<HistoryEntry[]>(`GET ${API}/cards/card-001/history`);
-    expect(history[0]).toMatchObject({ action: 'update', via: 'inbox', changes: [{ field: 'date', from: '2026-07-15', to: '2026-08-01' }] });
-  });
-  it('추출에 실패한 항목도 사람이 값을 채워 승인할 수 있고, 빈 값은 VALIDATION', async () => {
-    const { call } = await prepared();
-    await call(`POST ${API}/inbox/inb-feed-002/extract`);
-    await expect(call(`POST ${API}/inbox/inb-feed-002/approve`, { mode: 'create', title: '', date: '' })).rejects.toMatchObject({
-      code: 'VALIDATION',
-      message: 'title:required,date:required',
-    });
-    const r = await call<Approved>(`POST ${API}/inbox/inb-feed-002/approve`, { mode: 'create', title: 'Manual Title 01', date: '2026-06-01' });
-    expect(r.card).toMatchObject({ title: 'Manual Title 01', stage: 'launched' });
-    await expect(call(`POST ${API}/inbox/inb-feed-004/approve`, { mode: 'create', title: 'X', date: '2026-07-01' })).rejects.toMatchObject({
-      code: 'INVALID_STATE',
-    });
-  });
-  it('같은 날짜로 기존 카드 갱신을 승인하면 이력·수정 시각을 남기지 않는다', async () => {
-    const { call } = await prepared();
-    const card = await call<Card>(`POST ${API}/cards`, VALID_INPUT);
-    await call(`POST ${API}/inbox/inb-feed-001/extract`);
-    const r = await call<Approved>(`POST ${API}/inbox/inb-feed-001/approve`, { mode: 'update', cardId: card.id, date: VALID_INPUT.date });
-    expect(r.item).toMatchObject({ status: 'approved', cardId: card.id });
-    expect(r.card.updatedAt).toBe(card.updatedAt);
-    expect((await call<HistoryEntry[]>(`GET ${API}/cards/${card.id}/history`)).map((h) => h.action)).toEqual(['create']);
-  });
-  it('알 수 없는 mode 는 VALIDATION', async () => {
-    const { call } = await prepared();
-    await call(`POST ${API}/inbox/inb-feed-001/extract`);
-    await expect(call(`POST ${API}/inbox/inb-feed-001/approve`, { mode: 'updte', title: 'X', date: '2026-07-01' })).rejects.toMatchObject({
-      code: 'VALIDATION',
-      message: 'mode:invalid-mode',
-    });
-  });
-  it('반려', async () => {
-    const { call } = await prepared();
-    expect(await call<InboxItem>(`POST ${API}/inbox/inb-feed-004/reject`)).toMatchObject({ status: 'rejected' });
-    await expect(call(`POST ${API}/inbox/inb-feed-004/reject`)).rejects.toMatchObject({ code: 'INVALID_STATE' });
-    const inbox = await call<InboxData>(`GET ${API}/inbox`);
-    expect(inbox.items[inbox.items.length - 1].id).toBe('inb-feed-004');
-  });
-});
-
+interface InboxData { items: InboxItem[]; pending: Record<'store' | 'news' | 'meeting', number> }
 type Call = ReturnType<typeof setup>['call'];
-const codeOf = (p: Promise<unknown>) =>
-  p.then(
-    () => 'ok',
-    (e: { code?: string }) => e.code ?? String(e),
-  );
 
-/** 오류 시나리오에서도 실행 번호·시도를 늘려 가며 피드를 모두 가져온다. */
-async function syncAll(call: Call): Promise<void> {
-  for (let run = 1; run <= 40; run++) {
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      const r = await call<SyncResult>(`POST ${API}/sync`, { runIndex: run, attempt }).catch(() => null);
-      if (!r) continue;
-      if (r.remaining === 0) return;
-      break;
-    }
-  }
-  throw new Error('피드를 모두 가져오지 못했다');
+const inbox = (call: Call) => call<InboxData>(`GET ${API}/inbox`);
+const run = (call: Call, id: string) => call<{ run: JobRunRecord; jobs: JobsData }>(`POST ${API}/jobs/${id}/run`);
+/** 추출 결과를 사람이 그대로 확인했다고 보고 승인 값으로 바꾼다. */
+function approvalOf(item: InboxItem): ApprovalInput {
+  const ex = item.extraction;
+  if (!ex?.ok) throw new Error('추출 성공 항목이 아닙니다');
+  return { kind: ex.kind, title: ex.title, partner: ex.partner ?? '', date: ex.date, productId: ex.productId ?? '', link: ex.link ?? '' };
+}
+async function extractAll(call: Call): Promise<InboxItem[]> {
+  for (const i of (await inbox(call)).items.filter((x) => x.status === 'new')) await call(`POST ${API}/inbox/${i.id}/extract`);
+  return (await inbox(call)).items;
 }
 
-describe('중복 방지 (오류 시나리오 seed 42: 원본·중복 사본)', () => {
-  async function copyPair() {
-    const ctx = setup('error');
-    await codeOf(ctx.call(`GET ${API}/board`));
-    const board = await ctx.call<BoardData>(`GET ${API}/board`);
-    const onBoard = new Set(board.cards.map((c) => normalizeTitle(c.title)));
-    await syncAll(ctx.call);
-    const { items } = await ctx.call<InboxData>(`GET ${API}/inbox`);
-    // 보드에 없는(보류된) 콘텐츠의 사본을 고른다 → 카드 중복이 아니라 수신함 안의 중복만 남는다.
-    const copy = items.find((i) => {
-      const r = extractSchedule(i.text);
-      return i.feedId.endsWith('-copy') && r.ok && !onBoard.has(normalizeTitle(r.title));
-    });
-    if (!copy) throw new Error('seed 42 오류 시나리오에는 보류된 콘텐츠의 중복 사본이 있어야 한다');
-    const original = items.find((i) => i.feedId === copy.feedId.replace(/-copy$/, ''))!;
-    return { ...ctx, original, copy };
-  }
-
-  it('추출 때 다른 수신함 항목과 같은 제목이면 수신함 중복 후보로 표시한다', async () => {
-    const { call, original, copy } = await copyPair();
-    const a = await call<InboxItem>(`POST ${API}/inbox/${original.id}/extract`);
-    expect(a.inboxDuplicates).toEqual([]);
-    const b = await call<InboxItem>(`POST ${API}/inbox/${copy.id}/extract`);
-    if (!b.extraction?.ok) throw new Error('사본 추출은 성공해야 한다');
-    expect(b.duplicates).toEqual([]);
-    expect(b.inboxDuplicates).toEqual([{ itemId: original.id, title: b.extraction.title, date: b.extraction.date, status: 'extracted' }]);
-    // 조회 때 다시 계산하므로 먼저 추출한 원본에도 사본이 보인다.
-    const { items } = await call<InboxData>(`GET ${API}/inbox`);
-    expect(items.find((i) => i.id === original.id)?.inboxDuplicates.map((d) => d.itemId)).toEqual([copy.id]);
+describe('잡과 수신함', () => {
+  it('처음에는 수신함이 비고 원천마다 소식 8건이 남아 있다', async () => {
+    const { call } = setup();
+    expect(await inbox(call)).toEqual({ items: [], pending: { store: 8, news: 8, meeting: 8 } });
   });
-
-  it('원본을 새 카드로 승인한 뒤 사본을 확인 없이 새 카드로 승인하면 DUPLICATE, 확인하면 등록된다', async () => {
-    const { call, original, copy } = await copyPair();
-    await call(`POST ${API}/inbox/${original.id}/extract`);
-    const ex = (await call<InboxItem>(`POST ${API}/inbox/${copy.id}/extract`)).extraction;
-    if (!ex?.ok) throw new Error('사본 추출은 성공해야 한다');
-    const body = { mode: 'create', title: ex.title, date: ex.date, partner: ex.partner ?? '' };
-    const first = await call<Approved>(`POST ${API}/inbox/${original.id}/approve`, body);
-    // 조회 때 현재 카드와 다시 비교해 사본에 중복 후보 카드가 보인다.
-    const { items } = await call<InboxData>(`GET ${API}/inbox`);
-    expect(items.find((i) => i.id === copy.id)?.duplicates).toEqual([
-      { cardId: first.card.id, title: ex.title, date: ex.date, reason: 'same-title' },
-    ]);
-    await expect(call(`POST ${API}/inbox/${copy.id}/approve`, body)).rejects.toMatchObject({ code: 'DUPLICATE', message: first.card.id });
-    const board = await call<BoardData>(`GET ${API}/board`);
-    expect(board.cards.filter((c) => c.title === ex.title)).toHaveLength(1);
-    const forced = await call<Approved>(`POST ${API}/inbox/${copy.id}/approve`, { ...body, confirmDuplicate: true });
-    expect(forced.item.status).toBe('approved');
-    expect((await call<BoardData>(`GET ${API}/board`)).cards.filter((c) => c.title === ex.title)).toHaveLength(2);
+  it('원천 잡을 실행하면 그 원천 소식 5건이 들어오고 가상 시계가 1분 나아간다', async () => {
+    const { call } = setup();
+    const before = await call<JobsData>(`GET ${API}/jobs`);
+    const { run: r, jobs } = await run(call, 'store-feed');
+    expect(r).toMatchObject({ jobId: 'store-feed', status: 'success', attempts: 1, change: { kind: 'imported', count: 5 } });
+    expect(Date.parse(jobs.clock) - Date.parse(before.clock)).toBe(60_000);
+    const data = await inbox(call);
+    expect(data.items).toHaveLength(5);
+    expect(data.items.every((i) => i.source === 'store' && i.status === 'new')).toBe(true);
+    expect(data.pending).toEqual({ store: 3, news: 8, meeting: 8 });
+    expect(jobs.jobs.find((j) => j.id === 'store-feed')?.last?.id).toBe(r.id);
   });
-
-  it('승인 직전 중복 검사는 제목을 고쳐 입력해도 같은 파트너·날짜 카드를 잡는다', async () => {
-    const { call } = await prepared();
-    await call(`POST ${API}/cards`, { ...VALID_INPUT, title: 'Existing 01' });
-    await call(`POST ${API}/inbox/inb-feed-001/extract`);
-    await expect(
-      call(`POST ${API}/inbox/inb-feed-001/approve`, { mode: 'create', title: 'Renamed 01', date: VALID_INPUT.date, partner: VALID_INPUT.partner }),
-    ).rejects.toMatchObject({ code: 'DUPLICATE' });
+  it('병합·할 일 잡은 소식을 가져오지 않고 건수만 남긴다', async () => {
+    const { call } = setup();
+    expect((await run(call, 'merge-check')).run.change?.kind).toBe('matched');
+    const todo = (await run(call, 'todo-digest')).run.change;
+    expect(todo?.kind).toBe('todo');
+    expect(todo?.count).toBeGreaterThan(0);
+    expect((await inbox(call)).items).toEqual([]);
+  });
+  it('병합 점검은 아직 처리하지 않은(추출됨) 일치 항목만 센다', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const matched = (await extractAll(call)).filter((i) => i.status === 'extracted' && i.match !== null);
+    expect(matched.length).toBeGreaterThan(0);
+    expect((await run(call, 'merge-check')).run.change).toEqual({ kind: 'matched', count: matched.length });
+    for (const i of matched) await call(`POST ${API}/inbox/${i.id}/approve`, approvalOf(i));
+    const left = (await inbox(call)).items.filter((i) => i.status === 'extracted' && i.match !== null).length;
+    expect((await run(call, 'merge-check')).run.change).toEqual({ kind: 'matched', count: left });
+    expect(left).toBe(0);
+  });
+  it('없는 잡은 NOT_FOUND', async () => {
+    const { call } = setup();
+    await expect(run(call, 'nope')).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 });
 
-describe('AI 시뮬레이션 응답 검증', () => {
-  it('모양이 틀린 응답은 invalid-output 실패로 기록한다', async () => {
-    const broken: LLMProvider = {
-      name: 'broken',
-      complete: async () => ({ output: '{}', data: { ok: true, title: 42 }, provider: 'broken', simulated: true, latencyMs: 0 }),
+describe('추출·승인·반려', () => {
+  it('겹치는 스토어 소식은 상품 ID 로 기존 카드와 맞고, 승인하면 빈칸만 채운다', async () => {
+    const { call } = setup();
+    const { cards } = await call<BoardData>(`GET ${API}/board`);
+    await run(call, 'store-feed');
+    const items = await extractAll(call);
+    const hit = items.find((i) => i.match !== null)!;
+    expect(hit.status).toBe('extracted');
+    expect(hit.match?.by).toBe('product-id');
+    const before = cards.find((c) => c.id === hit.match!.cardId)!;
+    const res = await call<{ item: InboxItem; card: Card; merged: boolean }>(`POST ${API}/inbox/${hit.id}/approve`, approvalOf(hit));
+    expect(res.merged).toBe(true);
+    expect(res.item).toMatchObject({ status: 'approved', cardId: before.id });
+    expect(res.item.merged).toContain('link');
+    expect(res.card).toMatchObject({ collab: before.collab, owner: before.owner, date: before.date, source: before.source, link: approvalOf(hit).link });
+    expect(res.card.note).toContain(`[store ${hit.date}]`);
+    const history = await call<HistoryEntry[]>(`GET ${API}/history?cardId=${before.id}`);
+    expect(history[0]).toMatchObject({ action: 'merge', by: '' });
+  });
+  it('맞은 카드의 빈 국가를 파트너 국가로 채우면 채운 빈칸 목록에도 country 가 들어간다', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const hit = (await extractAll(call)).find((i) => i.match !== null)!;
+    const { cards, partners } = await call<BoardData>(`GET ${API}/board`);
+    const target = cards.find((c) => c.id === hit.match!.cardId)!;
+    const country = partners.find((p) => p.name === target.partner)?.country ?? '';
+    expect(country).not.toBe('');
+    await call(`PATCH ${API}/cards/${target.id}`, { country: '' });
+    const res = await call<{ item: InboxItem; card: Card; merged: boolean }>(`POST ${API}/inbox/${hit.id}/approve`, approvalOf(hit));
+    expect(res.card.country).toBe(country);
+    expect(res.item.merged).toContain('country');
+    const history = await call<HistoryEntry[]>(`GET ${API}/history?cardId=${target.id}`);
+    expect(history[0].changes.map((c) => c.field)).toContain('country');
+  });
+  it('맞는 카드가 없으면 자동수집 구간의 미판단 새 카드를 만든다', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const items = await extractAll(call);
+    const fresh = items.find((i) => i.status === 'extracted' && i.match === null)!;
+    const res = await call<{ item: InboxItem; card: Card; merged: boolean }>(`POST ${API}/inbox/${fresh.id}/approve`, approvalOf(fresh));
+    expect(res.merged).toBe(false);
+    expect(res.card).toMatchObject({ id: 'card-041', source: 'store', collab: 'undecided', title: approvalOf(fresh).title });
+    expect(res.card.country).not.toBe('');
+    const history = await call<HistoryEntry[]>(`GET ${API}/history?cardId=card-041`);
+    expect(history).toHaveLength(1);
+    expect(history[0]).toMatchObject({ action: 'create', by: '' });
+  });
+  it('새 카드에는 다른 카드(종류 무관)가 이미 쓰는 상품 ID·링크를 넣지 않는다', () => {
+    const cards = [
+      makeCard({ id: 'card-001', kind: 'update', productId: 'pid-1000', link: 'vstore/a' }),
+      makeCard({ id: 'card-002', kind: 'release', productId: 'pid-2000', link: '' }),
+    ];
+    const c: Candidate = {
+      kind: 'release', title: 'Project Nova 01', partner: '', date: '', productId: 'pid-1000', link: 'vstore/a', source: 'news', feedDate: '2026-06-20',
     };
-    const ctx = setup('empty', 42, broken);
-    await ctx.call(`POST ${API}/feed`);
-    await ctx.call(`POST ${API}/sync`, { runIndex: 1, attempt: 1 });
-    const item = await ctx.call<InboxItem>(`POST ${API}/inbox/inb-feed-001/extract`);
-    expect(item).toMatchObject({ status: 'failed', extraction: { ok: false, reason: 'invalid-output' }, duplicates: [], inboxDuplicates: [] });
+    expect(withoutTakenKeys(c, cards)).toEqual({ ...c, productId: '', link: '' });
+    expect(withoutTakenKeys({ ...c, productId: 'pid-3000', link: 'vstore/b' }, cards)).toEqual({ ...c, productId: 'pid-3000', link: 'vstore/b' });
+    expect(withoutTakenKeys({ ...c, productId: '', link: '' }, [makeCard({ productId: '', link: '' })])).toEqual({ ...c, productId: '', link: '' });
+  });
+  it('반려하면 카드가 생기지 않고, 처리한 항목은 다시 승인할 수 없다', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const [first] = (await inbox(call)).items;
+    expect((await call<InboxItem>(`POST ${API}/inbox/${first.id}/reject`)).status).toBe('rejected');
+    await expect(call(`POST ${API}/inbox/${first.id}/approve`, { title: 'Project Tide 01' })).rejects.toMatchObject({ code: 'INVALID_STATE' });
+    expect((await call<BoardData>(`GET ${API}/board`)).cards).toHaveLength(40);
+  });
+  it('승인한 항목은 다시 승인하거나 반려할 수 없다(INVALID_STATE)', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const [first] = (await extractAll(call)).filter((i) => i.status === 'extracted');
+    await call(`POST ${API}/inbox/${first.id}/approve`, approvalOf(first));
+    await expect(call(`POST ${API}/inbox/${first.id}/approve`, approvalOf(first))).rejects.toMatchObject({ code: 'INVALID_STATE' });
+    await expect(call(`POST ${API}/inbox/${first.id}/reject`)).rejects.toMatchObject({ code: 'INVALID_STATE' });
+    expect((await inbox(call)).items.find((i) => i.id === first.id)?.status).toBe('approved');
+  });
+  it('병합하면 카드 updatedAt 이 바뀌고 승인 응답의 match.by 는 일치 방법이다', async () => {
+    const { call } = setup();
+    const { cards } = await call<BoardData>(`GET ${API}/board`);
+    await run(call, 'store-feed');
+    const hit = (await extractAll(call)).find((i) => i.match !== null)!;
+    const before = cards.find((c) => c.id === hit.match!.cardId)!;
+    const res = await call<{ item: InboxItem; card: Card; merged: boolean }>(`POST ${API}/inbox/${hit.id}/approve`, approvalOf(hit));
+    expect(res.card.updatedAt).not.toBe(before.updatedAt);
+    expect(res.card.updatedAt).toBe('2026-07-01T09:00:00.000Z');
+    expect(res.item.match).toEqual({ cardId: before.id, title: before.title, by: 'product-id' });
+  });
+  it('바뀌는 값이 없는 병합은 이력을 남기지 않고 카드도 그대로 둔다', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const hit = (await extractAll(call)).find((i) => i.match !== null)!;
+    const tag = `[${hit.source} ${hit.date}]`;
+    const target = (await call<{ after: Card }>(`PATCH ${API}/cards/${hit.match!.cardId}`, { note: tag })).after;
+    expect(target.partner && target.date && target.productId && target.country).toBeTruthy();
+    const historyBefore = await call<HistoryEntry[]>(`GET ${API}/history?cardId=${target.id}`);
+    const body: ApprovalInput = { kind: null, title: target.title, partner: '', date: '', productId: target.productId, link: '' };
+    const res = await call<{ item: InboxItem; card: Card; merged: boolean }>(`POST ${API}/inbox/${hit.id}/approve`, body);
+    expect(res).toMatchObject({ merged: true, item: { status: 'approved', cardId: target.id, merged: [] } });
+    expect(res.card).toEqual(target);
+    expect(await call<HistoryEntry[]>(`GET ${API}/history?cardId=${target.id}`)).toEqual(historyBefore);
+  });
+  it('승인 값 검증: 제목 필수, 날짜는 빈 값이나 실제 날짜', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const [first] = await extractAll(call);
+    await expect(call(`POST ${API}/inbox/${first.id}/approve`, { ...approvalOf(first), title: ' ' })).rejects.toMatchObject({ code: 'VALIDATION' });
+    await expect(call(`POST ${API}/inbox/${first.id}/approve`, { ...approvalOf(first), date: '2026-13-01' })).rejects.toMatchObject({ code: 'VALIDATION' });
+  });
+  it('승인 값 상품 ID·링크: 카드 API 와 같은 형식만 받고 빈 값은 허용한다', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const fresh = (await extractAll(call)).find((i) => i.status === 'extracted' && i.match === null)!;
+    await expect(call(`POST ${API}/inbox/${fresh.id}/approve`, { ...approvalOf(fresh), productId: 'pid-12' })).rejects.toMatchObject({
+      code: 'VALIDATION',
+      message: 'productId:invalid-value',
+    });
+    await expect(call(`POST ${API}/inbox/${fresh.id}/approve`, { ...approvalOf(fresh), link: 'vstore/Bad' })).rejects.toMatchObject({
+      code: 'VALIDATION',
+      message: 'link:invalid-value',
+    });
+    const res = await call<{ card: Card }>(`POST ${API}/inbox/${fresh.id}/approve`, { ...approvalOf(fresh), productId: '', link: '' });
+    expect(res.card).toMatchObject({ productId: '', link: '' });
+  });
+  it('승인 값 종류: 없으면 신규 출시, null 은 받되 새 카드는 신규 출시, 목록 밖 값은 거부', async () => {
+    const { call } = setup();
+    await run(call, 'store-feed');
+    const fresh = (await extractAll(call)).filter((i) => i.status === 'extracted' && i.match === null);
+    expect(fresh.length).toBeGreaterThanOrEqual(2);
+    await expect(call(`POST ${API}/inbox/${fresh[0].id}/approve`, { ...approvalOf(fresh[0]), kind: 'x' })).rejects.toMatchObject({ code: 'VALIDATION' });
+    const withNull = await call<{ card: Card; merged: boolean }>(`POST ${API}/inbox/${fresh[0].id}/approve`, { ...approvalOf(fresh[0]), kind: null });
+    expect(withNull).toMatchObject({ merged: false, card: { kind: 'release' } });
+    const { kind: _omit, ...noKind } = approvalOf(fresh[1]);
+    expect((await call<{ card: Card }>(`POST ${API}/inbox/${fresh[1].id}/approve`, noKind)).card.kind).toBe('release');
+  });
+  it('시드 1: 업데이트 카드를 별칭으로 부르는 회의록 소식은 종류가 비고(null), 승인하면 그 카드에 합쳐진다(새 카드 없음)', async () => {
+    const { call } = setup('normal', 1);
+    const { cards } = await call<BoardData>(`GET ${API}/board`);
+    await run(call, 'meeting-feed');
+    await run(call, 'meeting-feed');
+    const items = await extractAll(call);
+    const aliasOfUpdate = (title: string) => cards.find((c) => c.kind === 'update' && c.aliases.includes(title));
+    const hit = items.find((i) => i.source === 'meeting' && i.extraction?.ok && aliasOfUpdate(i.extraction.title))!;
+    expect(hit).toBeDefined();
+    const target = aliasOfUpdate(approvalOf(hit).title)!;
+    expect(approvalOf(hit)).toMatchObject({ title: 'Project Bloom 12', kind: null });
+    expect(hit.match).toEqual({ cardId: target.id, title: target.title, by: 'name' });
+    const res = await call<{ item: InboxItem; card: Card; merged: boolean }>(`POST ${API}/inbox/${hit.id}/approve`, approvalOf(hit));
+    expect(res).toMatchObject({ merged: true, card: { id: target.id, kind: 'update' } });
+    expect((await call<BoardData>(`GET ${API}/board`)).cards).toHaveLength(cards.length);
+  });
+  it('AI 시뮬레이션 응답 모양이 틀리면 invalid-output 실패로 기록한다', async () => {
+    const llm = createMockLLM({ seed: 42, ...FAST_LLM });
+    llm.register(EXTRACT_TASK, () => ({ output: 'x', data: { nope: true } }));
+    const { call } = setup('normal', 42, llm);
+    await run(call, 'store-feed');
+    const [first] = (await inbox(call)).items;
+    const item = await call<InboxItem>(`POST ${API}/inbox/${first.id}/extract`);
+    expect(item.status).toBe('failed');
+    expect(item.extraction).toEqual({ ok: false, reason: 'invalid-output', confidence: 0, signals: [] });
+  });
+  it('실행 취소로 지운 카드를 되살릴 때 그 사이 다른 카드가 쓰게 된 상품 ID·링크는 비우고 응답에 알린다', async () => {
+    const { call } = setup();
+    const a = (await call<BoardData>(`GET ${API}/board`)).cards.find((c) => c.productId && c.link)!;
+    expect(a).toBeDefined();
+    const removed = await call<{ items: Snapshot[] }>(`POST ${API}/cards/bulk`, { ids: [a.id], remove: true });
+    await run(call, 'store-feed');
+    const fresh = (await extractAll(call)).find((i) => i.status === 'extracted' && i.match === null)!;
+    const approved = await call<{ card: Card; merged: boolean }>(`POST ${API}/inbox/${fresh.id}/approve`, {
+      ...approvalOf(fresh), productId: a.productId, link: a.link,
+    });
+    expect(approved).toMatchObject({ merged: false, card: { productId: a.productId, link: a.link } });
+    const undo = { id: a.id, card: removed.items[0].before, from: removed.items[0].after };
+    await expect(call(`POST ${API}/cards/apply`, { items: [undo] })).resolves.toEqual({
+      count: 1,
+      clearedKeys: [{ id: a.id, fields: ['productId', 'link'] }],
+    });
+    const cards = (await call<BoardData>(`GET ${API}/board`)).cards;
+    expect(cards.find((c) => c.id === a.id)).toEqual({ ...a, productId: '', link: '', updatedAt: expect.any(String) as unknown as string });
+    expect(cards.find((c) => c.id === approved.card.id)).toEqual(approved.card);
+    const h = await call<HistoryEntry[]>(`GET ${API}/history?cardId=${a.id}`);
+    expect(h[0].action).toBe('restore');
+    expect(h[0].changes.map((c) => c.field)).not.toContain('productId');
+  });
+  it('필드 단위 실행 취소로 되찾는 상품 ID 를 그 사이 다른 카드가 쓰게 됐으면 비우고 응답에 알린다(나머지 필드는 되돌린다)', async () => {
+    const { call } = setup();
+    const a = (await call<BoardData>(`GET ${API}/board`)).cards.find((c) => c.productId && c.link)!;
+    expect(a).toBeDefined();
+    const op1 = await call<Snapshot>(`PATCH ${API}/cards/${a.id}`, { productId: '', note: 'undo check' });
+    await run(call, 'store-feed');
+    const fresh = (await extractAll(call)).find((i) => i.status === 'extracted' && i.match === null)!;
+    const approved = await call<{ card: Card; merged: boolean }>(`POST ${API}/inbox/${fresh.id}/approve`, {
+      ...approvalOf(fresh), productId: a.productId, link: '',
+    });
+    expect(approved).toMatchObject({ merged: false, card: { productId: a.productId } });
+    await expect(call(`POST ${API}/cards/apply`, { items: [{ id: a.id, card: op1.before, from: op1.after }] })).resolves.toEqual({
+      count: 1,
+      clearedKeys: [{ id: a.id, fields: ['productId'] }],
+    });
+    const cards = (await call<BoardData>(`GET ${API}/board`)).cards;
+    expect(cards.find((c) => c.id === a.id)).toMatchObject({ productId: '', link: a.link, note: a.note });
+    expect(cards.find((c) => c.id === approved.card.id)).toEqual(approved.card);
+    const h = await call<HistoryEntry[]>(`GET ${API}/history?cardId=${a.id}`);
+    expect(h[0]).toMatchObject({ action: 'restore', changes: [{ field: 'note', from: 'undo check', to: a.note }] });
+  });
+  it('다시 실행으로 만든 카드를 되살릴 때도 겹치는 키는 비우고, 같은 요청으로 함께 되살리는 카드끼리는 막지 않는다', async () => {
+    const { call, store } = setup('empty');
+    const created = await call<Snapshot>(`POST ${API}/cards`, { title: 'Project A 01', productId: 'pid-1234' });
+    await call(`POST ${API}/cards/apply`, { items: [{ id: 'card-001', card: created.before, from: created.after }] });
+    await call(`POST ${API}/cards`, { title: 'Project B 02', productId: 'pid-1234', link: 'vstore/b' });
+    await expect(call(`POST ${API}/cards/apply`, { items: [{ id: 'card-001', card: created.after, from: created.before }] })).resolves.toEqual({
+      count: 1,
+      clearedKeys: [{ id: 'card-001', fields: ['productId'] }],
+    });
+    expect((await call<BoardData>(`GET ${API}/board`)).cards.map((c) => [c.id, c.productId])).toEqual([['card-001', ''], ['card-002', 'pid-1234']]);
+    // 둘 다 지운 뒤 한 번에 되살리면(일괄 삭제 실행 취소) 서로의 키 때문에 비우지 않는다.
+    // 동작 변경(#67): 패치는 이제 다른 카드가 쓰는 상품 ID 를 거부한다. 키가 겹친 두 카드는 예전 데이터로 보고 저장소에 직접 만든다.
+    await expect(call(`PATCH ${API}/cards/card-001`, { productId: 'pid-1234' })).rejects.toMatchObject({ code: 'VALIDATION', message: 'productId:duplicate' });
+    const s = (await store.get<LcState>(STATE_KEY))!;
+    s.cards = s.cards.map((c) => (c.id === 'card-001' ? { ...c, productId: 'pid-1234' } : c));
+    await store.set(STATE_KEY, s);
+    const removed = await call<{ items: Snapshot[] }>(`POST ${API}/cards/bulk`, { ids: ['card-001', 'card-002'], remove: true });
+    const undo = [...removed.items].reverse().map((s) => ({ id: s.id, card: s.before, from: s.after }));
+    await expect(call(`POST ${API}/cards/apply`, { items: undo })).resolves.toEqual({ count: 2 });
+    expect((await call<BoardData>(`GET ${API}/board`)).cards.map((c) => c.productId)).toEqual(['pid-1234', 'pid-1234']);
+  });
+  it('데이터 추가: 원천 잡이 가져갈 새 소식을 피드에 더한다', async () => {
+    const { call } = setup();
+    const item = await call<FeedItem>(`POST ${API}/feed`);
+    expect(item).toMatchObject({ id: 'feed-add-001', source: 'store', date: '2026-06-30' });
+    expect((await inbox(call)).pending.store).toBe(9);
   });
 });
 
-describe('동시 요청', () => {
-  it('추출(잠금을 풀고 AI 대기) 중에 반려되면 추출은 INVALID_STATE, 반려가 남는다', async () => {
-    const { call } = await prepared();
-    const [extract, reject] = await Promise.all([
-      codeOf(call(`POST ${API}/inbox/inb-feed-001/extract`)),
-      codeOf(call(`POST ${API}/inbox/inb-feed-001/reject`)),
-    ]);
-    expect([extract, reject]).toEqual(['INVALID_STATE', 'ok']);
-    const { items } = await call<InboxData>(`GET ${API}/inbox`);
-    expect(items.find((i) => i.id === 'inb-feed-001')).toMatchObject({ status: 'rejected' });
-    expect(items.find((i) => i.id === 'inb-feed-001')?.extraction).toBeUndefined();
+describe('오류 시나리오의 잡', () => {
+  it('뉴스 잡은 세 번 시도해도 실패하고 연속 실패가 쌓인다, 회의록 잡은 멈춤', async () => {
+    const { call } = setup('error');
+    const start = await call<JobsData>(`GET ${API}/jobs`);
+    expect(start.jobs.find((j) => j.id === 'news-feed')).toMatchObject({ failures: 2, health: 'failing' });
+    expect(start.jobs.find((j) => j.id === 'meeting-feed')?.health).toBe('stalled');
+    const { run: r, jobs } = await run(call, 'news-feed');
+    expect(r).toMatchObject({ status: 'failed', attempts: 3, error: 'SIMULATED_TIMEOUT', change: null });
+    expect(jobs.jobs.find((j) => j.id === 'news-feed')?.failures).toBe(3);
+    expect((await inbox(call)).pending.news).toBe(8);
   });
-  it('같은 저장소의 동시 변경은 한 줄로 처리되어 유실이 없다', async () => {
-    const { call } = setup('empty');
-    const created = await Promise.all(
-      Array.from({ length: 6 }, (_, i) => call<Card>(`POST ${API}/cards`, { ...VALID_INPUT, title: `Sample Card ${i + 10}` })),
-    );
-    expect(created.map((c) => c.id).sort()).toEqual(['card-001', 'card-002', 'card-003', 'card-004', 'card-005', 'card-006']);
-    await Promise.all(created.map((c) => call(`PATCH ${API}/cards/${c.id}/stage`, { stage: 'live' })));
-    const board = await call<BoardData>(`GET ${API}/board`);
-    expect(board.cards).toHaveLength(6);
-    expect(board.cards.every((c) => c.stage === 'live')).toBe(true);
-    const histories = await Promise.all(created.map((c) => call<HistoryEntry[]>(`GET ${API}/cards/${c.id}/history`)));
-    expect(histories.map((h) => h.map((x) => x.action))).toEqual(Array.from({ length: 6 }, () => ['stage', 'create']));
+  it('다른 잡은 짝수 번째 실행의 첫 시도만 실패하고 재시도로 성공한다', async () => {
+    const { call } = setup('error');
+    expect((await run(call, 'store-feed')).run).toMatchObject({ status: 'success', attempts: 1 });
+    expect((await run(call, 'store-feed')).run).toMatchObject({ status: 'success', attempts: 2 });
   });
 });

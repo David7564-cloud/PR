@@ -12,7 +12,7 @@ export function TierBadge({ tier }: { tier: Tier }) {
 }
 
 /** 신규 콘텐츠: 공개 후 N일 누적과 자체 정의 출발 지수 구간. 규칙은 화면에 그대로 적는다. */
-export function NewContent({ rows, catalog, asOf }: { rows: FactRow[]; catalog: Catalog; asOf: string }) {
+export function NewContent({ rows, catalog, asOf }: { rows: readonly FactRow[]; catalog: Catalog; asOf: string }) {
   const { t } = useI18n();
   const fmt = useFormat();
   const [n, setN] = useState<NewWindow>(14);
@@ -30,7 +30,7 @@ export function NewContent({ rows, catalog, asOf }: { rows: FactRow[]; catalog: 
     { key: 'release', header: t('revenueAnalytics.newContent.release'), sortValue: (r) => r.releaseDate },
     { key: 'elapsed', header: t('revenueAnalytics.newContent.elapsed'), sortValue: (r) => r.elapsed, align: 'right' },
     { key: 'cumulative', header: t('revenueAnalytics.newContent.cumulative', { days: n }), sortValue: (r) => r.cumulative, render: (r) => fmt.amount(r.cumulative), align: 'right' },
-    { key: 'index', header: t('revenueAnalytics.newContent.index'), sortValue: (r) => r.index ?? -1, render: (r) => (r.index === null ? '—' : r.index.toFixed(2)), align: 'right' },
+    { key: 'index', header: t('revenueAnalytics.newContent.index'), sortValue: (r) => r.index ?? -1, render: (r) => (r.index === null ? '-' : r.index.toFixed(2)), align: 'right' },
     { key: 'tier', header: t('revenueAnalytics.newContent.tier'), sortValue: (r) => TIERS.indexOf(r.tier), render: (r) => <TierBadge tier={r.tier} /> },
   ];
   return (

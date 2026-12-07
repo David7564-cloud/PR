@@ -104,7 +104,7 @@ export function WatchlistView({ actions }: { actions: MarketActions }) {
       ) : (
         <>
           <p className="muted">{t('marketWatch.watch.count', { count: data.items.length, limit: data.limit })}</p>
-          <DataTable caption={t('marketWatch.watch.caption', { date: data.date ?? '—' })} columns={columns} rows={data.items} rowKey={(r) => r.itemId} />
+          <DataTable caption={t('marketWatch.watch.caption', { date: data.date ?? '-' })} columns={columns} rows={data.items} rowKey={(r) => r.itemId} />
         </>
       )}
     </div>

@@ -1,7 +1,7 @@
 import { locked } from '@shared/demo-kit/lock';
 import type { MockApi } from '@shared/mock-api/router';
 import { MockApiError, ok, type HandlerContext } from '@shared/mock-api/types';
-import type { ScenarioWorld } from '@synthetic/scenarios';
+import type { RevenueWorld } from '@synthetic/revenue-world';
 import { addDays, daysBetween } from '@synthetic/world';
 import {
   API, makeIngest, maxDate, pad3, rowKey, STATE_KEY,
@@ -109,12 +109,12 @@ export function registerRevenueAnalytics(api: MockApi, deps: RevenueAnalyticsDep
  * 그날 행이 없거나 모두 걸러져도 이력(건수 포함)을 남기고 커서를 옮겨, 다음 수집이 같은 날에 갇히지 않는다.
  * 세계에 데이터가 아예 없거나 오늘을 지나면 { date: null }.
  */
-export function ingestNextDay(s: RaState, world: ScenarioWorld, at: string): IngestNextResult {
+export function ingestNextDay(s: RaState, world: RevenueWorld, at: string): IngestNextResult {
   const asOf = maxDate(s.rows);
   const cursor = s.ingestCursor ?? null;
   const last = asOf && cursor ? (asOf > cursor ? asOf : cursor) : (asOf ?? cursor);
   const next = last ? addDays(last, 1) : world.startDate;
-  if (world.metrics.length === 0 || next > s.today) return { date: null, added: 0 };
+  if (world.facts.length === 0 || next > s.today) return { date: null, added: 0 };
   const records = worldRecords(world, next, next);
   const { report, rows } = validateRecords(records, contextFor(catalogFrom(world), keysOf(s.rows)));
   s.rows.push(...rows);

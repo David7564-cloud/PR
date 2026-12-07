@@ -2,13 +2,12 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { I18nProvider } from '@shared/i18n/I18nProvider';
-import { DEFAULT_FILTERS } from '../domain';
 import { Campaigns } from '../src/Campaigns';
 import { NewContent } from '../src/NewContent';
 import { CATALOG, june, row } from './helpers';
 
 describe('NewContent', () => {
-  const ROWS = [...june(3, 30).map((d) => row(d, 'ttl-001', 'mkt-1', 20)), ...june(10, 23).map((d) => row(d, 'ttl-002', 'mkt-1', 30))];
+  const ROWS = [...june(3, 30).map((d) => row(d, 'ttl-001', 'ch-dom', 20)), ...june(10, 23).map((d) => row(d, 'ttl-002', 'ch-dom', 30))];
   it('자체 정의 규칙을 화면에 적고, 지수와 구간을 보인다', () => {
     render(
       <I18nProvider>
@@ -45,14 +44,14 @@ describe('NewContent', () => {
 
 describe('Campaigns', () => {
   const ROWS = [
-    ...june(6, 10).map((d) => row(d, 'ttl-001', 'mkt-1', 100)),
-    ...june(11, 15).map((d) => row(d, 'ttl-001', 'mkt-1', 150)),
-    ...june(16, 20).map((d) => row(d, 'ttl-001', 'mkt-1', 120)),
+    ...june(6, 10).map((d) => row(d, 'ttl-001', 'ch-dom', 100)),
+    ...june(11, 15).map((d) => row(d, 'ttl-001', 'ch-dom', 150)),
+    ...june(16, 20).map((d) => row(d, 'ttl-001', 'ch-dom', 120)),
   ];
   it('측정 방법·한계, 전후 일평균 표, 선택한 캠페인 막대 차트', () => {
     render(
       <I18nProvider>
-        <Campaigns rows={ROWS} catalog={CATALOG} asOf="2026-06-30" filters={DEFAULT_FILTERS} />
+        <Campaigns rows={ROWS} catalog={CATALOG} asOf="2026-06-30" campaigns={CATALOG.campaigns} />
       </I18nProvider>,
     );
     const method = screen.getByTestId('ra-campaign-method');
@@ -60,7 +59,7 @@ describe('Campaigns', () => {
     expect(method.textContent).toContain('한계:');
     const table = screen.getByRole('table', { name: '프로모션 전후 효과' });
     expect(Array.from(within(table).getAllByRole('row')[1].querySelectorAll('td')).map((td) => td.textContent)).toEqual([
-      'Project Tide 01', 'Orbit Channel (Demo)', '할인 쿠폰', '2026-06-11 ~ 2026-06-15 (5일)', '100', '150', '120', '+50.0%', '측정 완료',
+      'Project Tide 01', '국내', '할인 쿠폰', '2026-06-11 ~ 2026-06-15 (5일)', '100', '150', '120', '+50.0%', '측정 완료',
     ]);
     const chart = screen.getByRole('img', { name: /Project Tide 01 · 전후 일평균/ });
     expect(chart.querySelectorAll('rect.chart-bar')).toHaveLength(3);
@@ -69,7 +68,7 @@ describe('Campaigns', () => {
   it('필터에 맞는 캠페인이 없으면 빈 상태', () => {
     render(
       <I18nProvider>
-        <Campaigns rows={ROWS} catalog={CATALOG} asOf="2026-06-30" filters={{ ...DEFAULT_FILTERS, channel: 'mkt-2' }} />
+        <Campaigns rows={ROWS} catalog={CATALOG} asOf="2026-06-30" campaigns={[]} />
       </I18nProvider>,
     );
     expect(screen.getByTestId('empty-state').textContent).toContain('조건에 맞는 캠페인이 없습니다');

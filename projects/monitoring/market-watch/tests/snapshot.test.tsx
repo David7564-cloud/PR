@@ -11,6 +11,7 @@ function Snap() {
 }
 
 afterEach(() => vi.restoreAllMocks());
+const EM_DASH = String.fromCharCode(0x2014);
 const table = (name: string | RegExp) => screen.findByRole('table', { name });
 
 describe('SnapshotView', () => {
@@ -24,6 +25,9 @@ describe('SnapshotView', () => {
     expect(screen.getByRole('img', { name: /판정별 콘텐츠 수/ })).toBeTruthy();
     expect(within(t).getAllByText('취급').length).toBeGreaterThan(0);
     expect(within(t).getAllByText('미취급').length).toBeGreaterThan(0);
+    // 변동이 없거나 비교할 수 없는 행은 em dash 대신 '-'
+    expect(t.textContent).not.toContain(EM_DASH);
+    expect(within(t).getAllByText('-').length).toBeGreaterThan(0);
   });
   it('채널·수집일을 바꾸면 표와 비교 기준이 바뀐다', async () => {
     renderInShell(<Snap />);

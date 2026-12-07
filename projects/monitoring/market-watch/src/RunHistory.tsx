@@ -10,7 +10,7 @@ export function RunHistory({ rows }: { rows: HistoryRow[] }) {
   const reason = useReason();
   const attempts = (r: HistoryRow) =>
     r.attempts.length === 0
-      ? '—'
+      ? '-'
       : `${r.attempts.length} · ${r.attempts.map((a) => `${fmtClock(a.startedAt)} ${a.ok ? t('marketWatch.history.ok') : t('marketWatch.history.fail')}`).join(' → ')}`;
   const columns: Column<HistoryRow>[] = [
     { key: 'at', header: t('marketWatch.history.at'), sortValue: (r) => r.at, render: (r) => fmtTime(r.at) },
@@ -23,7 +23,7 @@ export function RunHistory({ rows }: { rows: HistoryRow[] }) {
       render: (r) => <span className={`mw-state mw-state-${r.status}`}>{t(`marketWatch.health.slot.${r.status}`)}</span>,
     },
     { key: 'attempts', header: t('marketWatch.history.attempts'), render: attempts },
-    { key: 'error', header: t('marketWatch.history.error'), render: (r) => (r.error ? reason(r.error) : '—') },
+    { key: 'error', header: t('marketWatch.history.error'), render: (r) => (r.error ? reason(r.error) : '-') },
   ];
   return (
     <DataTable

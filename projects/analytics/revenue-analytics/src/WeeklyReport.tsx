@@ -4,6 +4,7 @@ import type { Catalog, FactRow, IngestLog } from '../domain';
 import { TIERS } from '../insights';
 import { REPORT_NEW_WINDOW, weeklyReport } from '../report';
 import { useFormat } from './format';
+import { useLabels } from './labels';
 import { TierBadge } from './NewContent';
 
 export interface WeeklyReportProps { rows: FactRow[]; catalog: Catalog; asOf: string; latestIngest: IngestLog | null; seed: number }
@@ -14,7 +15,7 @@ export function WeeklyReportView({ rows, catalog, asOf, latestIngest, seed }: We
   const fmt = useFormat();
   const uid = useId();
   const r = useMemo(() => weeklyReport(rows, catalog, asOf), [rows, catalog, asOf]);
-  const channelName = (id: string) => catalog.channels.find((c) => c.id === id)?.name ?? id;
+  const channelName = useLabels().channel;
   return (
     <article className="ra-report" aria-labelledby={`${uid}-h`} data-testid="ra-weekly-report">
       <div className="ra-report-head">
@@ -34,6 +35,20 @@ export function WeeklyReportView({ rows, catalog, asOf, latestIngest, seed }: We
           <dd>{fmt.amount(r.prevTotal)}</dd>
           <dt>{t('revenueAnalytics.report.change')}</dt>
           <dd>{fmt.pct(r.change)}</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby={`${uid}-kpi`} data-testid="ra-report-kpis">
+        <h3 id={`${uid}-kpi`}>{t('revenueAnalytics.report.kpiTitle')}</h3>
+        <dl className="ra-dl">
+          <dt>{t('revenueAnalytics.kpi6.avg')}</dt>
+          <dd>{fmt.amount(r.kpis.dailyAvg)}</dd>
+          <dt>{t('revenueAnalytics.kpi6.peak')}</dt>
+          <dd>{r.kpis.peak ? `${r.kpis.peak.date} · ${fmt.amount(r.kpis.peak.amount)}` : t('revenueAnalytics.kpi6.peakNone')}</dd>
+          <dt>{t('revenueAnalytics.kpi6.buyers')}</dt>
+          <dd>{fmt.amount(r.kpis.buyers)}</dd>
+          <dt>{t('revenueAnalytics.kpi6.arppu')}</dt>
+          <dd>{r.kpis.arppu === null ? '-' : fmt.amount(r.kpis.arppu)}</dd>
         </dl>
       </section>
 
@@ -97,7 +112,7 @@ export function WeeklyReportView({ rows, catalog, asOf, latestIngest, seed }: We
           <tbody>
             {r.channels.map((c) => (
               <tr key={c.id}>
-                <th scope="row">{c.name}</th>
+                <th scope="row">{channelName(c.id)}</th>
                 <td className="num">{fmt.amount(c.amount)}</td>
                 <td className="num">{fmt.share(c.share)}</td>
               </tr>

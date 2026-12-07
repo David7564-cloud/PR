@@ -64,3 +64,19 @@ describe('i18n', () => {
     expect(translate('en', 'status.evidence.self-reported')).toBe('Self-reported');
   });
 });
+
+describe('사전 문구 표기', () => {
+  // em dash 는 화면 문구에 쓰지 않는다(빈 값은 '-'). 글자를 직접 쓰지 않고 코드값으로 찾는다.
+  const EM_DASH = String.fromCharCode(0x2014);
+  it.each([
+    ['ko', ko],
+    ['en', en],
+  ] as const)('%s: 값에 em dash 가 없다', (_lang, dict) => {
+    const values = (function walk(o: unknown, path: string): [string, string][] {
+      if (typeof o === 'string') return [[path, o]];
+      if (o && typeof o === 'object') return Object.entries(o).flatMap(([k, v]) => walk(v, path ? `${path}.${k}` : k));
+      return [];
+    })(dict, '');
+    expect(values.filter(([, v]) => v.includes(EM_DASH)).map(([k]) => k)).toEqual([]);
+  });
+});

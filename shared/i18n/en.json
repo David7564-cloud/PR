@@ -335,11 +335,29 @@
     "addFailed": "Could not add data. Please try again.",
     "rebuildFailed": "Could not rebuild the data. Please try again.",
     "toastClose": "Dismiss notification",
+    "dateRange": {
+      "legend": "Date range",
+      "from": "Start date",
+      "to": "End date",
+      "presets": "Quick ranges"
+    },
+    "multiSelect": {
+      "all": "All",
+      "selected": "{count} selected",
+      "clear": "Clear {label}",
+      "empty": "No matches"
+    },
     "chart": {
       "showData": "Show data table",
       "label": "Item",
       "value": "Value",
-      "desc": "Values for {count} items"
+      "desc": "Values for {count} items",
+      "keyHint": "Use the arrow keys to move between points. Press Esc to close.",
+      "legend": "Legend",
+      "total": "Total",
+      "share": "Share",
+      "low": "Low",
+      "high": "High"
     }
   },
   "toolbar": {
@@ -641,21 +659,199 @@
     "updated": "Last updated {date}"
   },
   "launchCalendar": {
-    "tabsLabel": "Switch view",
-    "tabs": {
-      "board": "Stage board",
-      "calendar": "Month calendar",
-      "inbox": "Inbox & sync"
+    "app": {
+      "viewsLabel": "View", "views": { "list": "List", "month": "Month calendar", "stats": "Stats" },
+      "newCard": "New card", "undo": "Undo", "redo": "Redo",
+      "saved": "Saved.", "patched": "Updated the card {title}.", "bulkDone": "Updated {count} cards.", "bulkNoChange": "Bulk change: no cards changed",
+      "deleted": "Deleted {count} cards. You can bring them back with Undo.",
+      "undone": "Undone: {label}", "redone": "Redone: {label}",
+      "undoneNoChange": "Undone: {label} (nothing changed)", "redoneNoChange": "Redone: {label} (nothing changed)",
+      "keysCleared": "Cleared these values because another card already uses them: {items}", "keysClearedItem": "{title} ({fields})",
+      "undoLabels": { "create": "Add card", "patch": "Edit card", "bulk": "Bulk change", "delete": "Delete card" },
+      "filtersActive": "{count} list filters also apply to this view."
     },
-    "newCard": "New card",
-    "exportCsv": "Export CSV",
-    "stages": {
-      "discovery": "Discovery",
-      "contract": "Contract",
-      "preregister": "Pre-registration",
-      "launched": "Released",
-      "live": "Live",
-      "ended": "Ended"
+    "sidebar": {
+      "nav": "Launch calendar menu", "collapse": "Collapse menu", "expand": "Expand menu",
+      "pagesLabel": "Pages", "kindsLabel": "Kind", "chipsLabel": "Quick filters", "chipName": "{label} {count}",
+      "pages": { "calendar": "Calendar", "todo": "To-do", "sync": "Sync status", "history": "Change history", "fields": "Field settings" },
+      "kinds": { "all": "All kinds", "release": "New releases", "update": "Updates" },
+      "chips": { "all": "All", "undecided": "Undecided", "imminent": "Soon", "overdue": "Past due", "undated": "No date", "active": "Active" }
+    },
+    "fieldsPage": {
+      "title": "Field settings", "intro": "Custom fields attached to cards. Field definition changes are not undoable and are not recorded in the change history.",
+      "caption": "Custom fields", "empty": "No custom fields", "add": "Add field", "limit": "Up to {max} fields (a value set for this demo).",
+      "cols": { "name": "Name", "type": "Type", "options": "Options", "shown": "Visibility", "actions": "Actions" },
+      "types": { "text": "Text", "number": "Number", "date": "Date", "select": "Select" },
+      "visible": "Shown", "hidden": "Hidden", "edit": "Edit", "delete": "Delete", "editLabel": "Edit: {name}", "deleteLabel": "Delete: {name}",
+      "newTitle": "New field", "editTitle": "Edit field: {name}", "name": "Field name", "type": "Type", "options": "Options",
+      "optionsHint": "Separate with commas.", "hide": "Hide (left out of card details, list columns and card tiles)",
+      "clearWarning": "Changing the type or options removes card values that no longer fit.", "save": "Save",
+      "confirmClear": "Saving this removes the field value from {count} cards (removed or renamed options, or values that do not fit the new type). Removed values cannot be undone.",
+      "confirmSave": "Remove values and save",
+      "added": "Field added: {name}", "updated": "Field updated: {name}",
+      "updatedCleared": "Field updated: {name}. Removed values that no longer fit from {cleared} cards.",
+      "deleted": "Field deleted: {name}. Removed its values from {cleared} cards.",
+      "deleteTitle": "Delete field: {name}", "confirmDelete": "Deleting this field also removes its value from {count} cards. Deleting a field cannot be undone.", "deleteConfirmButton": "Delete field and values",
+      "saveFailed": "Could not save: {reason}"
+    },
+    "historyPage": {
+      "title": "Change history", "intro": "Records of cards being created, updated and deleted. Changes made on screen show the demo user; auto-collect merges show Auto-collect. Field definition changes are not recorded.",
+      "caption": "All change history", "action": "Action", "allActions": "All actions", "search": "Search card name", "count": "{count} entries"
+    },
+    "sync": {
+      "title": "Sync status", "intro": "Jobs that collect from three synthetic sources (catalog listing, news, meeting notes) plus two check jobs. Nothing connects to a real external service.",
+      "legend": "Failing: the latest runs failed two or more times in a row. Stalled: the last run is older than twice the interval (both values are set for this demo). Overdue: the next run time is earlier than the virtual clock."
+    },
+    "jobs": {
+      "caption": "Sync jobs", "clock": "Virtual clock {clock} (each manual run advances it by one minute)",
+      "cols": { "job": "Job", "every": "Interval", "last": "Last run", "result": "Result", "next": "Next run", "health": "Status", "run": "Run" },
+      "every": "Every {hours} h", "never": "No runs", "run": "Run now", "runLabel": "Run now: {job}", "running": "Running",
+      "names": { "store-feed": "Catalog listing collection", "news-feed": "News collection", "meeting-feed": "Meeting notes collection", "merge-check": "Duplicate merge check", "todo-digest": "To-do digest" },
+      "changes": { "imported": "{count} feed items collected", "matched": "{count} possible matches", "todo": "{count} cards with to-dos" },
+      "success": "Success, {change}", "failed": "Failed ({reason}), {attempts} attempts",
+      "health": { "ok": "OK", "failing": "Failed {count} times in a row", "stalled": "Stalled" },
+      "overdue": "Overdue", "lost": "The run request for {job} did not get through ({reason}). The job records did not change.", "retry": "Try again: {job}",
+      "recent": "Recent runs ({count})"
+    },
+    "inbox": {
+      "title": "Inbox", "open": "{count} to process", "empty": "The inbox is empty. Run a source job above to bring in feed items.",
+      "pending": "Feed items not yet collected: {list}", "pendingItem": "{source} {count}",
+      "extractAll": "Extract all new items", "extract": "Extract", "review": "Review and approve", "reject": "Reject",
+      "statuses": { "new": "New", "extracted": "Extracted", "failed": "Extraction failed", "approved": "Approved", "rejected": "Rejected" },
+      "extracted": "Extracted: {title} · {date} · confidence {pct}%", "lowConfidence": "Low confidence. Check the values against the original text when reviewing.",
+      "match": "Possible match: {title} ({by})", "mergedInto": "Merged into an existing card: {fields}", "mergedNone": "Merged into an existing card (no empty fields filled)",
+      "mergedExtras": "Alias and memo additions are not part of the filled fields. See the card's change history.",
+      "created": "Registered as a new card", "approvedToast": "Approved and applied to the cards."
+    },
+    "review": {
+      "title": "Review feed item", "original": "Original text", "sourceLine": "{source} · {date}",
+      "confidence": "Extraction confidence {pct}%", "lowConfidence": "Low confidence. Check the values against the original text.",
+      "failed": "Extraction failed: {reason}. Fill in the values from the original text.",
+      "kindUnknown": "Unknown",
+      "matchTitle": "On approval",
+      "matchFound": "Merges into the existing card '{title}' (matched by {by}).",
+      "fills": "Only empty fields are filled: {fields}", "fillsNone": "No empty fields to fill. Existing values are not changed.",
+      "aliasAdd": "Adds an alias: {alias}", "noteAdd": "Adds a source tag to the end of the memo: {tag}",
+      "noMatch": "No matching card, so a new undecided card is created in the auto-collected segment.",
+      "by": { "link": "link", "product-id": "product ID", "name": "name or alias" },
+      "approve": "Approve and apply", "approveFailed": "Could not approve: {reason}"
+    },
+    "todo": {
+      "title": "To-do", "intro": "Cards that are not done or not pursued and need attention, grouped by rule. One card can appear in several lanes.",
+      "count": "{count}", "empty": "Nothing to do", "noOwner": "No owner",
+      "ownerCaption": "To-do count by owner", "owner": "Owner", "total": "Cards with to-dos", "ownerEmpty": "No owner has to-dos",
+      "lanes": {
+        "support-needed": "Early access request needed", "overdue": "Past release date", "imminent": "Releasing soon", "undecided": "Undecided",
+        "pending-entry": "Awaiting product entry", "stale": "Stale status", "undated": "No date"
+      },
+      "hints": {
+        "support-needed": "Has an early access start date but no early access support item.",
+        "overdue": "The release date has passed.",
+        "imminent": "Releases within 7 days (a value set for this demo).",
+        "undecided": "Collaboration has not been decided yet.",
+        "pending-entry": "The product ID is empty.",
+        "stale": "Undecided or in review for more than 14 days (a value set for this demo).",
+        "undated": "The release date is empty."
+      }
+    },
+    "stats": {
+      "region": "Statistics", "basis": "Based on {count} cards matching the current filters", "empty": "No cards match the current filters",
+      "valueHeader": "Cards", "count": "{count} cards",
+      "country": "Cards by country", "countryDesc": "Card count per country. Cards without a country are grouped as '-'.",
+      "grade": "Cards by internal grade", "gradeDesc": "Ordered S to D. Cards without a grade are shown last as '-'.",
+      "genre": "Cards by genre", "genreDesc": "Genres with more cards come first.",
+      "owner": "Cards by owner", "ownerDesc": "Owners with more cards come first. Cards without an owner are shown last as '-'.",
+      "pipeline": "Collaboration pipeline", "pipelineDesc": "Card count in the order undecided, in review, active, done, not pursuing."
+    },
+    "score": {
+      "run": "Calculate score", "running": "Calculating", "note": "Rule-based simulation. The internal grade changes only when you press Apply this grade.",
+      "chartTitle": "Score by item", "chartDesc": "Each item is 0 to 100. Weights and grade cut-offs are values set for this demo.", "valueHeader": "Score", "points": "{value} pts",
+      "total": "Total {total} pts", "confidence": "Confidence {pct}%", "estimated": "Estimated grade {grade}", "current": "Current grade {grade}",
+      "lowConfidence": "Core fields are empty, so confidence is low. Fill them in and calculate again.",
+      "apply": "Apply this grade", "applied": "Internal grade changed to {grade}.", "failed": "Could not calculate the score: {reason}",
+      "items": { "fit": "Fit", "demand": "Genre demand", "timing": "Release timing", "readiness": "Data readiness", "support": "Support headroom" }
+    },
+    "history": {
+      "at": "Time", "card": "Card", "action": "Action", "changes": "Changes", "by": "Changed by", "auto": "Auto-collect",
+      "empty": "No history yet", "change": "{field}: {from} → {to}", "captionCard": "History of {title}",
+      "actions": { "create": "Created", "update": "Updated", "delete": "Deleted", "merge": "Merged", "restore": "Restored" }
+    },
+    "dialog": {
+      "title": "Card details: {title}", "newTitle": "New card", "tabsLabel": "Card detail tabs",
+      "tabs": { "info": "Details", "history": "History", "score": "AI score" },
+      "save": "Save", "delete": "Delete", "source": "Source: {source}", "noneOption": "(none)",
+      "ownerNone": "Unassigned", "scoreSavedOnly": "Score uses the saved card",
+      "aliasesHint": "Separate with commas.", "saveFailed": "Could not save: {reason}"
+    },
+    "panel": {
+      "region": "Card panel", "count": "{count} cards", "emptyGroup": "No cards",
+      "jumpLabel": "Jump to section", "skipToPanel": "Skip to card panel",
+      "bandLegend": "The left stripe shows how far past the release date a card is (step limits are values set for this demo).",
+      "bands": { "1": "{from}-{to} days late", "2": "{from}-{to} days late", "3": "more than {from} days late" },
+      "segments": { "curated": "Curated", "auto": "Auto-collected", "skip": "Not pursuing" },
+      "groups": { "upcoming": "Upcoming", "undated": "No date", "needs-early": "Early access request needed", "pending-entry": "Awaiting product entry" }
+    },
+    "tile": { "settings": "Card display", "moveUp": "Move up: {field}", "moveDown": "Move down: {field}", "reset": "Reset to default", "noSupport": "No support" },
+    "newSr": "Undecided card",
+    "list": {
+      "search": "Search", "count": "{count} cards", "columnSettings": "Column settings", "csvAll": "CSV (all rows shown)", "csvSelected": "CSV (selected rows)",
+      "selectAll": "Select all", "selectRow": "Select: {title}", "selected": "{count} selected",
+      "bulkOwner": "Change owner for selected", "bulkOwnerApply": "Change owner", "bulkDelete": "Delete selected", "clearSelection": "Clear selection",
+      "clearFilter": "Remove filter: {label}", "clearAll": "Remove all filters",
+      "chipSearch": "Search: {value}", "chipPeriod": "Period: {from} ~ {to}", "chipValues": "{column}: {values}",
+      "empty": "No cards match the filters", "toolbar": "List tools", "bulkBar": "Actions for selected cards",
+      "presets": { "past30": "Last 30 days", "next30": "Next 30 days", "next90": "Next 90 days", "thisYear": "This year", "nextYear": "Next year" }
+    },
+    "close": "Close",
+    "columns": {
+      "menu": "{column} column menu", "sortAsc": "Sort ascending", "sortDesc": "Sort descending", "filter": "Filter {column} values",
+      "settings": "Column settings", "moveUp": "Move up: {column}", "moveDown": "Move down: {column}", "width": "Width (px): {column}",
+      "reset": "Reset to default", "resize": "{column} column width", "empty": "(Empty)"
+    },
+    "cell": { "edit": "Edit {field}: {title}", "editNow": "Edit {field}: {title}, now {value}" },
+    "badge": { "change": "Change {field}: {title}", "changeNow": "Change {field}: {title}, now {value}" },
+    "emptyValue": "empty",
+    "feedAdded": "Added one synthetic feed item. Run a source job on the sync status page to bring it into the inbox.",
+    "extractFail": {
+      "no-title": "No content name found", "no-date": "No date found",
+      "invalid-date": "The date is not valid", "invalid-output": "AI simulation returned an unexpected shape"
+    },
+    "jobRun": "{job} run: {result}",
+    "kinds": {
+      "release": "New release",
+      "update": "Update"
+    },
+    "collabs": {
+      "undecided": "Undecided",
+      "review": "In review",
+      "active": "Active",
+      "done": "Done",
+      "none": "Not pursuing"
+    },
+    "sources": {
+      "manual": "Manual",
+      "store": "Catalog listing",
+      "news": "News",
+      "meeting": "Meeting notes"
+    },
+    "supports": {
+      "early-access": "Early access",
+      "highlight": "Highlight",
+      "banner": "Banner",
+      "coupon": "Coupon"
+    },
+    "grades": {
+      "s": "S",
+      "a": "A",
+      "b": "B",
+      "c": "C",
+      "d": "D"
+    },
+    "ageRatings": {
+      "all": "All ages",
+      "12": "12+",
+      "15": "15+",
+      "18": "18+"
     },
     "contentTypes": {
       "Game": "Game",
@@ -667,33 +863,62 @@
       "Education": "Education",
       "Lifestyle": "Lifestyle"
     },
-    "boardLabel": "Cards by stage (scrolls sideways)",
-    "moveLabel": "Move stage: {title}",
-    "move": "Move",
-    "moveButtonLabel": "Move: {title}",
-    "columnCount": "{count} cards",
+    "countries": {
+      "KR": "Korea",
+      "JP": "Japan",
+      "NA": "North America",
+      "EU": "Europe",
+      "SEA": "Southeast Asia"
+    },
+    "fields": {
+      "title": "Title",
+      "kind": "Type",
+      "aliases": "Aliases",
+      "productId": "Product ID",
+      "link": "Link",
+      "partner": "Partner",
+      "country": "Country",
+      "owner": "Owner",
+      "genre": "Genre",
+      "grade": "Grade",
+      "ageRating": "Age rating",
+      "date": "Release date",
+      "earlyDate": "Early access start",
+      "source": "Source",
+      "collab": "Collaboration",
+      "supports": "Support items",
+      "note": "Note",
+      "dday": "D-day",
+      "updatedAt": "Updated"
+    },
+    "none": "-",
+    "deletedField": "Deleted field",
+    "undated": "No date",
+    "listCaption": "Release schedule cards",
     "refreshFailed": "Couldn't refresh. Showing the last loaded data.",
-    "edit": "Edit",
-    "editLabel": "Edit: {title}",
-    "history": "History",
-    "historyLabel": "History: {title}",
-    "delete": "Delete",
-    "deleteLabel": "Delete: {title}",
-    "confirmDelete": "Delete the card '{title}'?",
-    "saved": "Saved.",
-    "deleted": "Deleted.",
-    "moved": "'{title}' → {stage}",
     "actionFailed": "Request failed: {reason}",
     "emptyBoardTitle": "No cards yet",
-    "emptyBoardBody": "Create a card or approve an item from the inbox.",
-    "stageChartTitle": "Cards per stage",
-    "feedAdded": "Added one synthetic item to the feed. Pull it in from the inbox.",
-    "due": {
-      "title": "Due soon & overdue",
-      "empty": "Nothing needs attention in the next 14 days.",
-      "in": "in {days} d",
-      "today": "today",
-      "overdue": "{days} d overdue"
+    "emptyBoardBody": "Create a card or approve an item on the sync status page.",
+    "errors": {
+      "required": "This field is required.",
+      "too-long": "Too long.",
+      "invalid-date": "Not a valid date (YYYY-MM-DD).",
+      "invalid-value": "This value is not allowed.",
+      "too-many": "Too many items.",
+      "unknown-field": "Unknown field.",
+      "duplicate": "This name already exists.",
+      "duplicateKey": "Another card already uses this value.",
+      "after-date": "Early access cannot start after the release date."
+    },
+    "errorCodes": {
+      "SIMULATED_TIMEOUT": "Simulated timeout",
+      "SIMULATED_FAILURE": "Simulated load failure",
+      "VALIDATION": "Invalid input",
+      "NOT_FOUND": "Not found",
+      "INVALID_STATE": "Not allowed in this state",
+      "INVALID_OUTPUT": "AI simulation returned an unexpected shape",
+      "LIMIT": "Over the limit",
+      "other": "Unknown error"
     },
     "calendar": {
       "prev": "Previous month",
@@ -709,134 +934,6 @@
         "5": "Fri",
         "6": "Sat"
       }
-    },
-    "form": {
-      "createTitle": "New card",
-      "editTitle": "Edit card",
-      "title": "Title",
-      "partner": "Partner",
-      "contentType": "Content type",
-      "stage": "Stage",
-      "date": "Release date",
-      "owner": "Owner",
-      "note": "Note",
-      "none": "Not set",
-      "save": "Save",
-      "cancel": "Cancel"
-    },
-    "errors": {
-      "required": "This field is required.",
-      "too-long": "Too many characters.",
-      "invalid-date": "Not a valid date.",
-      "invalid-stage": "Unknown stage.",
-      "invalid-mode": "Unknown action."
-    },
-    "fields": {
-      "title": "Title",
-      "partner": "Partner",
-      "contentType": "Type",
-      "stage": "Stage",
-      "date": "Date",
-      "owner": "Owner",
-      "note": "Note"
-    },
-    "historyDialog": {
-      "title": "History · {title}",
-      "close": "Close",
-      "empty": "No history yet.",
-      "actions": {
-        "create": "Created",
-        "update": "Updated",
-        "stage": "Stage changed",
-        "delete": "Deleted"
-      },
-      "via": {
-        "manual": "manual",
-        "inbox": "inbox approval"
-      }
-    },
-    "inbox": {
-      "listTitle": "Inbox items",
-      "extractProgress": "Extracting {done}/{total}",
-      "extractFailedSummary": "{count} extraction request(s) failed. Please try again.",
-      "intro": "Pull in synthetic news and meeting notes, extract schedules with an AI simulation, and apply them as cards after a person reviews them.",
-      "pending": "{count} feed items not pulled yet",
-      "extractAll": "Extract all new items",
-      "empty": "The inbox is empty",
-      "emptyBody": "Press “Pull new items” to sync the feed.",
-      "extract": "AI extract",
-      "review": "Review & approve",
-      "reject": "Reject",
-      "extracted": "Extraction finished.",
-      "approved": "Approved and applied to the board.",
-      "rejected": "Rejected.",
-      "rawText": "Source text (synthetic)",
-      "result": "Extracted",
-      "confidence": "Confidence {value}%",
-      "lowConfidence": "Low confidence · check the source",
-      "duplicate": "Possible duplicate: {title} ({date})",
-      "duplicateInbox": "Another inbox item has the same name: {title} ({date})",
-      "source": {
-        "news": "News",
-        "meeting": "Meeting notes"
-      },
-      "status": {
-        "new": "New",
-        "extracted": "Extracted",
-        "failed": "Extraction failed",
-        "approved": "Approved",
-        "rejected": "Rejected"
-      },
-      "fail": {
-        "no-title": "No content name found.",
-        "no-date": "No date found.",
-        "invalid-date": "The date is not valid.",
-        "invalid-output": "The AI simulation returned an unexpected format. Enter the values yourself."
-      }
-    },
-    "review": {
-      "title": "Review and apply",
-      "hint": "AI simulation results are suggestions. Compare with the source, fix them if needed, then approve.",
-      "mode": "Action",
-      "create": "Create a new card",
-      "update": "Update an existing card's date",
-      "target": "Card to update",
-      "confirmDuplicate": "Create a new card even though a possible duplicate exists",
-      "submit": "Approve and apply",
-      "cancel": "Cancel"
-    },
-    "sync": {
-      "title": "Feed sync",
-      "run": "Pull new items",
-      "running": "Pulling…",
-      "retryRun": "Run again",
-      "attempts": "{count} attempt(s)",
-      "attemptsHeader": "Attempts",
-      "imported": "Pulled",
-      "historyCaption": "Sync run history",
-      "empty": "No runs yet.",
-      "startedAt": "Started",
-      "statusLabel": "Status",
-      "error": "Last error",
-      "action": "Action",
-      "done": "Sync finished: {count} item(s) pulled",
-      "failed": "Sync failed: please run it again",
-      "status": {
-        "queued": "Queued",
-        "running": "Running",
-        "retrying": "Waiting to retry",
-        "success": "Succeeded",
-        "failed": "Failed"
-      }
-    },
-    "errorCodes": {
-      "SIMULATED_TIMEOUT": "Simulated timeout",
-      "SIMULATED_FAILURE": "Simulated load failure",
-      "VALIDATION": "Invalid input",
-      "NOT_FOUND": "Not found",
-      "INVALID_STATE": "Not allowed in this state",
-      "DUPLICATE": "Possible duplicate needs confirmation",
-      "other": "Unknown error"
     }
   },
   "agentOffice": {
@@ -1009,9 +1106,153 @@
   },
   "revenueAnalytics": {
     "tabsLabel": "Switch analysis view",
+    "dailyTab": {
+      "caption": "Daily detail ({from} ~ {to})",
+      "date": "Date",
+      "amount": "Amount (virtual)",
+      "cancel": "Cancelled",
+      "net": "Net",
+      "units": "Units",
+      "buyers": "Buyers",
+      "contents": "Contents",
+      "export": "Export daily CSV",
+      "note": "Net = amount − cancelled. Days without rows show 0."
+    },
+    "paymentTab": {
+      "chartTitle": "Amount by payment method ({from} ~ {to})",
+      "chartDesc": "Horizontal bars by amount (virtual)",
+      "caption": "Payment method summary ({from} ~ {to})",
+      "method": "Payment method",
+      "amount": "Amount (virtual)",
+      "cancel": "Cancelled",
+      "units": "Units",
+      "buyers": "Buyers",
+      "share": "Share",
+      "avgTicket": "Amount per unit",
+      "total": "Total {amount}",
+      "recentCaption": "Last 3 days by payment method (as of {date})"
+    },
+    "geo": {
+      "shareTitle": "Channel share over time (by {unit})",
+      "shareDesc": "Channel shares add up to 100% in each bucket",
+      "shareLine": "Period share: {list}",
+      "managersTitle": "Amount by manager",
+      "countriesTitle": "Amount by country",
+      "genresTitle": "Amount by genre",
+      "donutDesc": "Share of the period amount (virtual)",
+      "heatTitle": "Country × genre amount",
+      "heatDesc": "Darker cells mean larger amounts",
+      "corner": "Country / genre",
+      "weekdayTitle": "Daily average by weekday",
+      "weekdays": { "0": "Sun", "1": "Mon", "2": "Tue", "3": "Wed", "4": "Thu", "5": "Fri", "6": "Sat" }
+    },
+    "rank": { "new": "New", "same": "No change", "up": "Up {n}", "down": "Down {n}" },
+    "partners": {
+      "basis": "Basis",
+      "bases": { "partner": "Partner", "content": "Content" },
+      "topN": "Show",
+      "all": "All",
+      "chartTitle": "Top {basis} by amount ({from} ~ {to})",
+      "chartDesc": "Horizontal bars by amount (virtual). With the partner basis, pick a bar to see that partner's top contents.",
+      "caption": "Partner ranking ({from} ~ {to})",
+      "country": "Country",
+      "manager": "Manager",
+      "contents": "Contents",
+      "buyers": "Buyers",
+      "topOf": "Top contents of {name}",
+      "count": "{count} contents · {from} ~ {to}",
+      "page": "Page {page} / {total}",
+      "prev": "Previous page",
+      "next": "Next page",
+      "detail": "Detail",
+      "expand": "Daily trend",
+      "dailyTitle": "{name} daily amount ({from} ~ {to})",
+      "empty": "No partners match the filters"
+    },
+    "other": "Other",
+    "overview": {
+      "trendTitle": "Amount and buyers ({from} ~ {to}, by {unit})",
+      "trendDesc": "Bars = amount (virtual, left axis), line = buyers (right axis). The tooltip shows the change from the previous bucket and the top 10 contents in that bucket.",
+      "splitTitle": "Amount by {dim} ({from} ~ {to}, by {unit})",
+      "splitDesc": "One line for each {dim} chosen in the filters",
+      "amount": "Amount (virtual)",
+      "buyers": "Buyers",
+      "vsPrev": "vs previous bucket",
+      "topTitle": "Top contents",
+      "monthsTitle": "Last 3 months, daily amount",
+      "monthsCumTitle": "Last 3 months, cumulative amount",
+      "monthsDesc": "Three months up to {month} laid over the same day slots",
+      "day": "Day {d}",
+      "yearTitle": "Monthly amount by year",
+      "yearDesc": "One line per year with data; months outside the data are left empty",
+      "month": "M{m}",
+      "yoy": "{value} vs the same period last year ({from} ~ {to})",
+      "yoyNone": "No data for the same period last year, so year-over-year is not calculated",
+      "insightsTitle": "Automatic insights",
+      "insights": {
+        "leader": "{name} leads with {share} of the amount",
+        "up": "{date}: amount {amount} is far above the period average (z {z})",
+        "down": "{date}: amount {amount} is far below the period average (z {z})",
+        "rankUp": "{name} rose from #{prev} to #{rank} compared with the previous period",
+        "rankDown": "{name} fell from #{prev} to #{rank} compared with the previous period",
+        "none": "No notable changes",
+        "rule": "Rules: the top content, days whose amount has an absolute z-score of {z} or more (when {days} or more days are analysed), and rank changes of {shift} or more. Built from fixed rules only, no AI model. Thresholds are set for this demo."
+      },
+      "concentration": {
+        "title": "Concentration",
+        "partners": "Partners",
+        "contents": "Contents",
+        "count": "With amount",
+        "hhi": "HHI",
+        "pareto": "Count making 80%",
+        "paretoValue": "{count} ({ratio})",
+        "top": "Top {n} share",
+        "note": "HHI = sum of squared shares (%), 0 to 10000. Higher means more concentrated."
+      }
+    },
+    "kpi6": {
+      "label": "Key metrics",
+      "total": "Total",
+      "avg": "Daily average",
+      "peak": "Peak day",
+      "days": "Days analysed",
+      "daysValue": "{days} days",
+      "buyers": "Buyers",
+      "arppu": "ARPPU",
+      "vsPrev": "vs previous period of the same length",
+      "peakNone": "None",
+      "notes": "Total is the paid amount (virtual) before cancellations. Daily average = total ÷ days, ARPPU = total ÷ buyers. Buyers are the sum of the buyer counts of each date, content, channel and payment method row (no de-duplication), so one person can be counted more than once."
+    },
+    "filterBar": {
+      "dims": { "partners": "Partners", "contents": "Contents", "genres": "Genres", "countries": "Countries", "channels": "Channels", "managers": "Managers" },
+      "presets": { "1d": "1D", "1w": "1W", "1m": "1M", "ytd": "YTD", "1y": "1Y" },
+      "unit": "Group by",
+      "units": { "day": "Day", "month": "Month", "quarter": "Quarter", "year": "Year" },
+      "reset": "Reset filters"
+    },
+    "channels": {
+      "ch-dom": "Domestic",
+      "ch-intl": "International"
+    },
+    "payments": {
+      "pm-bank": "Bank transfer",
+      "pm-card": "Card",
+      "pm-voucher": "Voucher",
+      "pm-wallet": "Digital wallet"
+    },
+    "countries": {
+      "KR": "Korea",
+      "JP": "Japan",
+      "NA": "North America",
+      "EU": "Europe",
+      "SEA": "Southeast Asia"
+    },
     "tabs": {
       "overview": "Overview",
-      "ranking": "Content ranking",
+      "partners": "Partners & contents",
+      "geo": "Countries & genres",
+      "payments": "Payment methods",
+      "daily": "Daily",
       "new-content": "New content",
       "campaigns": "Promotion effect",
       "pipeline": "Data pipeline",
@@ -1029,12 +1270,7 @@
     "actionFailed": "Request failed: {reason}",
     "refreshFailed": "Could not load the latest data, so the previous data is shown.",
     "filters": {
-      "label": "Analysis filters",
-      "period": "Period",
-      "days": "Last {days} days",
-      "channel": "Channel",
-      "type": "Content type",
-      "all": "All"
+      "label": "Analysis filters"
     },
     "contentTypes": {
       "Game": "Game",
@@ -1046,21 +1282,8 @@
       "Education": "Education",
       "Lifestyle": "Lifestyle"
     },
-    "kpi": {
-      "total": "Total, last {days} days",
-      "day": "As-of day · vs previous day",
-      "month": "Month to date ({days} d) · vs last month",
-      "prev": "compared with {value}",
-      "method": "Day-over-day = as-of day total ÷ previous day total − 1. Month-over-month = total from the 1st to the as-of day ÷ total for the same days last month − 1 (up to its last day if shorter). Shown as — when the comparison value is 0."
-    },
-    "trendTitle": "Daily total ({from} – {to}, virtual amount)",
-    "shareTitle": "Share by channel",
-    "shareDesc": "Channel share in each of {count} periods (each period sums to 100%)",
     "ranking": {
-      "search": "Search content or partner",
-      "searchPlaceholder": "Part of a name",
       "export": "Export ranking CSV",
-      "count": "{count} item(s) · {from} – {to}",
       "caption": "Content ranking ({from} – {to})",
       "rank": "Rank",
       "name": "Content",
@@ -1081,7 +1304,7 @@
       "ruleSteady": "index from {low} up to {high}",
       "ruleSlow": "index below {value}",
       "rulePending": "{days} days have not passed since release",
-      "ruleNote": "The thresholds were chosen arbitrarily for this portfolio and are unrelated to any real operating criteria. They follow the channel and type filters above.",
+      "ruleNote": "The thresholds were chosen arbitrarily for this portfolio and are unrelated to any real operating criteria. They follow the filters above except the period, and use the data as-of date.",
       "caption": "New content (as of {date})",
       "name": "Content",
       "release": "Released",
@@ -1150,7 +1373,10 @@
       "schema": {
         "date": "Date YYYY-MM-DD (must exist, within the data period)",
         "content_id": "Content id (e.g. ttl-001)",
-        "channel_id": "Channel id (e.g. mkt-1)",
+        "channel_id": "Channel id (e.g. ch-dom)",
+        "payment_id": "Payment method id (e.g. pm-card)",
+        "buyers": "Buyers · integer 0 or more, at most units",
+        "cancel_amount": "Cancelled amount, virtual · integer 0 or more, at most amount",
         "amount": "Amount, virtual · integer 0 or more",
         "units": "Units · integer 0 or more"
       },
@@ -1176,6 +1402,7 @@
       "date": "Date",
       "content": "Content id",
       "channel": "Channel id",
+      "payment": "Payment id",
       "sources": {
         "initial": "Initial load",
         "upload": "CSV upload",
@@ -1202,13 +1429,17 @@
       "unknown-content": "Unknown content id",
       "unknown-channel": "Unknown channel id",
       "invalid-amount": "Invalid amount",
-      "invalid-units": "Invalid units"
+      "invalid-units": "Invalid units",
+      "unknown-payment": "Unknown payment method id",
+      "invalid-buyers": "Invalid buyers (including more than units)",
+      "invalid-cancel": "Invalid cancelled amount (including more than amount)"
     },
     "report": {
       "title": "Weekly report · {from} – {to}",
       "print": "Print",
       "disclaimer": "All figures are synthetic data · seed {seed} · amounts are virtual · covers everything regardless of filters",
       "summaryTitle": "Summary",
+      "kpiTitle": "Key metrics",
       "total": "Weekly total",
       "prevTotal": "Previous week total",
       "change": "vs previous week",
@@ -1360,7 +1591,7 @@
       "opportunities": "New entries not carried on our channel",
       "opportunity": "{channel} #{rank} · {name} (similarity {score})",
       "watch": "Watched items",
-      "watchLine": "{name} — {ranks}",
+      "watchLine": "{name}: {ranks}",
       "none": "None",
       "empty": "No report yet. Running a collection builds one."
     },
@@ -1705,7 +1936,7 @@
       "direct": "Direct (no code)",
       "emptyTitle": "No visits yet",
       "emptyBody": "Open the landing with a referral link, or simulate traffic.",
-      "none": "—"
+      "none": "-"
     },
     "errorCodes": {
       "SIMULATED_TIMEOUT": "Simulated timeout",

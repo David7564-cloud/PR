@@ -33,7 +33,7 @@ try {
   for (const f of readdirSync(outDir)) if (f.endsWith('.png')) rmSync(join(outDir, f));
   for (const shot of shots) {
     const context = await browser.newContext({
-      viewport: shot.mobile ? { width: 375, height: 812 } : { width: 1440, height: 900 },
+      viewport: shot.mobile ? { width: 375, height: 812 } : { width: 1440, height: shot.height ?? 900 },
       deviceScaleFactor: shot.mobile ? 2 : 1,
       isMobile: shot.mobile,
       hasTouch: shot.mobile,

@@ -7,7 +7,7 @@
 .hero-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .stack-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0; list-style: none; }
 .stack-list li { font-size: 12px; padding: 4px 8px; border-radius: 6px; background: var(--soft); }
-.detail-section { padding: var(--space-6) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+.detail-section { padding: var(--space-6) 0; border-bottom: 1px solid var(--line); scroll-margin-top: 8px; } /* 고정 헤더 자리는 html scroll-padding-top(layout.css)이 띄운다 */
 .detail-section ul { padding-left: 1.2em; }
 /* position: relative — 표 안 .sr-only(절대 위치)가 스크롤 영역을 벗어나 문서 가로 넘침을 만들지 않게 */
 .matrix-wrap { position: relative; overflow-x: auto; }

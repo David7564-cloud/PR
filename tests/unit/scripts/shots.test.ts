@@ -23,4 +23,18 @@ describe('plannedShots', () => {
     expect(shots.find((s) => s.file === 'career-dark-ko.png')).toMatchObject({ path: '/career' });
     expect(shots.find((s) => s.file === 'impact-light-en.png')).toMatchObject({ path: '/impact' });
   });
+  it('거래액 분석·출시 캘린더 데모의 데스크톱 샷만 더 큰 세로 높이를 갖는다', () => {
+    const shots = plannedShots(
+      fakeRegistry([
+        { id: 'revenue-analytics', type: 'live-demo', route: '/demo/revenue-analytics' },
+        { id: 'launch-calendar', type: 'live-demo', route: '/demo/launch-calendar' },
+        { id: 'other-demo', type: 'live-demo', route: '/demo/other-demo' },
+      ]),
+    );
+    for (const f of ['demo-revenue-analytics-dark-ko.png', 'demo-revenue-analytics-light-en.png', 'demo-launch-calendar-dark-ko.png', 'demo-launch-calendar-light-en.png']) {
+      const h = shots.find((s) => s.file === f)?.height;
+      expect(h, f).toBeGreaterThan(900);
+    }
+    expect(shots.filter((s) => s.height !== undefined)).toHaveLength(4);
+  });
 });

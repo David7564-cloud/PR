@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEMO_META_KEY } from '@shared/demo-kit/DemoProvider';
 import {
-  API, STATE_KEY,
+  API, STATE_KEY, STATE_VERSION,
   type DatasetView, type IngestNextResult, type LoadResult, type RaState, type SampleFile, type StagedView, type UploadsView,
 } from '../domain';
 import { initialState } from '../generator';
@@ -9,14 +9,14 @@ import { ingestNextDay, worldFor } from '../handlers';
 import { setup } from './api-helpers';
 import { CSV_HEADER, NOW } from './helpers';
 
-const ONE_ROW = `${CSV_HEADER}\r\n2026-06-24,ttl-001,mkt-1,100,5\r\n`;
+const ONE_ROW = `${CSV_HEADER}\r\n2026-06-24,ttl-001,ch-dom,pm-card,100,5,5,0\r\n`;
 
 describe('데이터셋 조회', () => {
   it('첫 조회에서 합성 세계로 상태를 만들고, 기준일은 적재된 마지막 날', async () => {
     const { call, store } = setup();
     const d = await call<DatasetView>(`GET ${API}/dataset`);
     expect(d).toMatchObject({ asOf: '2026-06-23', pendingDays: 7, latestIngest: { id: 'ing-001', source: 'initial' } });
-    expect(d.catalog.channels).toHaveLength(4);
+    expect(d.catalog.channels).toHaveLength(2);
     expect(d.rows.length).toBe(initialState(worldFor(42, 'normal'), NOW.toISOString()).rows.length);
     expect((await store.get<RaState>(STATE_KEY))?.seed).toBe(42);
   });
@@ -48,6 +48,14 @@ describe('데이터셋 조회', () => {
   it('빈 시나리오: 기준일 없음', async () => {
     const { call } = setup('empty');
     expect(await call<DatasetView>(`GET ${API}/dataset`)).toMatchObject({ asOf: null, rows: [], latestIngest: null, pendingDays: 0 });
+  });
+  it('저장 버전이 다른 상태(형식이 바뀌기 전에 저장)는 같은 시드·시나리오로 새로 만든다', async () => {
+    const { call, store } = setup();
+    const old = { ...initialState(worldFor(42, 'normal'), NOW.toISOString()), version: 1, rows: [] };
+    await store.set(STATE_KEY, old);
+    const d = await call<DatasetView>(`GET ${API}/dataset`);
+    expect(d.asOf).toBe('2026-06-23');
+    expect((await store.get<RaState>(STATE_KEY))?.version).toBe(STATE_VERSION);
   });
 });
 
@@ -135,7 +143,7 @@ describe('검토 반영: 자동 수집이 한 날짜에 갇히지 않는다', ()
   const base = worldFor(42, 'normal');
   const at = NOW.toISOString();
   it('그날 행이 모두 형식 오류여도 이력에 남기고 다음에는 다음 날로 넘어간다', () => {
-    const world = { ...base, metrics: base.metrics.map((m) => (m.date === '2026-06-24' ? { ...m, revenue: Number.NaN } : m)) };
+    const world = { ...base, facts: base.facts.map((f) => (f.date === '2026-06-24' ? { ...f, amount: Number.NaN } : f)) };
     const s = initialState(world, at);
     expect(ingestNextDay(s, world, at)).toEqual({ date: '2026-06-24', added: 0 });
     const log = s.ingests[s.ingests.length - 1];
@@ -146,7 +154,7 @@ describe('검토 반영: 자동 수집이 한 날짜에 갇히지 않는다', ()
     expect(next.added).toBeGreaterThan(0);
   });
   it('그날 행이 하나도 없어도 넘어가고, 오늘을 지나면 더 없다', () => {
-    const world = { ...base, metrics: base.metrics.filter((m) => m.date !== '2026-06-24') };
+    const world = { ...base, facts: base.facts.filter((f) => f.date !== '2026-06-24') };
     const s = initialState(world, at);
     expect(ingestNextDay(s, world, at)).toEqual({ date: '2026-06-24', added: 0 });
     for (let i = 0; i < 6; i++) ingestNextDay(s, world, at);
