@@ -83,16 +83,6 @@ export function Home() {
         <Link to="/impact">{t('home.impactLink')} →</Link>
       </section>
 
-      <section aria-labelledby="home-ai" className="spaced">
-        <h2 id="home-ai">{t('home.aiTitle')}</h2>
-        <ol>
-          {profile.aiPrinciples.map((p, i) => (
-            <li key={i}>{loc(p)}</li>
-          ))}
-        </ol>
-        <Link to="/ai-technology">{t('home.aiLink')} →</Link>
-      </section>
-
       <section aria-labelledby="home-contact" className="spaced panel">
         <h2 id="home-contact">{t('home.contactTitle')}</h2>
         <p>{t('home.contactText')}</p>
