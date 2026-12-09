@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { hashUrl, trackErrors } from './helpers';
 
-const CASES = ['agent-office', 'partner-outreach', 'revenue-analytics'];
+const CASES = ['launch-calendar', 'agent-office', 'partner-outreach', 'revenue-analytics'];
 const refs = Object.values(JSON.parse(readFileSync('tests/unit/registry/case-refs.json', 'utf8')) as Record<string, string[][]>).flat(2);
 
 for (const id of CASES) {
@@ -33,6 +33,13 @@ test('agent-office 결과는 업무 성과 측정 안 함, revenue-analytics 는
   await expect(page.locator('#result')).toContainText('95%');
   await expect(page.locator('#result')).toContainText('본인 제공');
   await expect(page.locator('#result')).not.toContainText('측정 방법 미제공');
+});
+
+test('launch-calendar 결과는 출시 일정 관리의 본인 제공 지표를 표시한다', async ({ page }) => {
+  await page.goto(hashUrl('/projects/launch-calendar?view=case'));
+  const result = page.locator('#result');
+  await expect(result).toContainText('일평균 30분 → 1분');
+  await expect(result).toContainText('본인 제공');
 });
 
 test('partner-outreach 결과는 개선 전 기준값임을 라벨·단위로 밝히고 본인 제공을 표기', async ({ page }) => {

@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { expect,test } from '@playwright/test';
 import { hashUrl,readRegistry,trackErrors } from './helpers';
 
 test('unified project gallery counts, type deep links, search and language persist',async({page})=>{
  const entries=readRegistry().entries;
+ const { featured } = JSON.parse(readFileSync('shared/content/profile.json', 'utf8')) as { featured: string[] };
  const errors=trackErrors(page);
  await page.goto(hashUrl('/projects'));
  const cards=page.getByTestId('project-card');
@@ -15,7 +17,7 @@ test('unified project gallery counts, type deep links, search and language persi
  await expect(page).toHaveURL(/#\/projects\?type=live-demo$/);
  await expect(cards).toHaveCount(entries.filter(e=>e.type==='live-demo').length);
  await cases.click();
- await expect(cards).toHaveCount(entries.filter(e=>e.caseStudy).length);
+ await expect(cards).toHaveCount(featured.length);
  await page.reload();
  await expect(cases).toHaveAttribute('aria-pressed','true');
  await page.getByRole('button',{name:'영어로 보기'}).click();

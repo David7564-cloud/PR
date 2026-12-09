@@ -4,8 +4,7 @@ import { ProjectCard } from '@shared/components/ProjectCard';
 import { careerSpan, formatYm } from '@shared/content/period';
 import { useI18n } from '@shared/i18n/I18nProvider';
 import { useDocumentTitle } from '@shared/lib/document-title';
-import type { RegistryEntry } from '@shared/registry/aggregate';
-import { profile } from '../profile';
+import { featuredProjects, profile } from '../profile';
 import { registry } from '../registry';
 import { OutcomeCards } from '@shared/components/OutcomeCards';
 import { PortfolioPdfLink } from '@shared/components/PortfolioPdfLink';
@@ -15,9 +14,7 @@ export function Home() {
   const { t, loc } = useI18n();
   useDocumentTitle();
   const span = careerSpan(profile.careers.map((c) => c.start), profile.updated);
-  const featured = profile.featured
-    .map((id) => registry.entries.find((e) => e.id === id))
-    .filter((e): e is RegistryEntry => e !== undefined);
+  const featured = featuredProjects(registry.entries);
   const scrollToFeatured = () => {
     document.getElementById('featured')?.scrollIntoView({ block: 'start' });
     document.getElementById('home-featured')?.focus({ preventScroll: true });

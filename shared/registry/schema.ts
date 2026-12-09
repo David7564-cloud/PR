@@ -64,7 +64,7 @@ const source = z.enum(SOURCES);
 const caseItem = z.object({ text: localized, source }).strict();
 const HAS_DIGIT = /\d/;
 
-const caseStudySchema = z
+export const caseStudySchema = z
   .object({
     situation: z.array(caseItem).min(1),
     task: z.array(caseItem).min(1),

@@ -6,6 +6,7 @@ import { parseProfile, profileRefErrors } from '@shared/content/schema';
 import { parseSkills, skillsRefErrors, skillsWarnings } from '@shared/content/skills-schema';
 import { impactRefErrors, impactWarnings, parseImpact } from '@shared/content/impact-schema';
 import { caseMetricErrors } from '@shared/registry/case-study';
+import { launchCalendarCase } from '@shared/content/launch-calendar-case';
 
 const cwd = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -24,6 +25,8 @@ if (args.includes('--fixtures') || e2e) roots.push(join(cwd, 'tests', 'fixtures'
 const built = buildRegistry({ roots, mode, cwd, includePendingRoots: e2e ? [projectsRoot] : [] });
 const file = built.file;
 const errors = [...built.errors];
+const launchCalendar = file.entries.find((entry) => entry.id === 'launch-calendar');
+if (launchCalendar) launchCalendar.caseStudy = launchCalendarCase;
 const profileRel = 'shared/content/profile.json';
 const pr = parseProfile(JSON.parse(stripBom(readFileSync(join(cwd, profileRel), 'utf8'))));
 if (!pr.ok) errors.push(...pr.errors.map((e) => `${profileRel}: ${e}`));

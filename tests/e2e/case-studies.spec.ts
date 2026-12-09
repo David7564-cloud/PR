@@ -1,26 +1,32 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { hashUrl, readRegistry, trackErrors } from './helpers';
 
-// STAR 사례는 이 세 건. 설계 사례 두 건은 라벨만 바뀐다.
-const STAR = ['agent-office', 'partner-outreach', 'revenue-analytics'];
+const STAR = ['launch-calendar', 'partner-outreach', 'revenue-analytics'];
 const DESIGN = ['design-review-skill', 'candidate-grading-design'];
 
-test('STAR 사례 칩: 사례가 있는 카드 3개, 배지와 사례 보기 링크', async ({ page }) => {
+test('STAR 사례 칩: 홈 대표 프로젝트 순서, 배지와 사례 보기 링크', async ({ page }) => {
   const errors = trackErrors(page);
+  await page.goto(hashUrl('/'));
+  const featured = page.getByTestId('featured').getByTestId('project-card');
+  await expect(featured).toHaveCount(STAR.length);
+  for (const [index, id] of STAR.entries()) {
+    await expect(featured.nth(index)).toHaveAttribute('data-id', id);
+    await expect(featured.nth(index).getByRole('link', { name: '사례 보기 →' })).toBeVisible();
+  }
   await page.goto(hashUrl('/case-studies'));
   await expect(page).toHaveURL(/#\/projects\?type=case-study$/);
   const chip = page.getByTestId('project-type-case-study');
   await expect(chip).toHaveAttribute('aria-pressed', 'true');
   await expect(chip).toContainText('STAR 사례');
   await expect(chip.locator('strong')).toHaveText('3');
-  for (const id of STAR) {
-    const card = page.locator(`[data-testid=project-card][data-id=${id}]`);
-    await expect(card, id).toHaveCount(1);
+  const cards = page.getByTestId('project-card');
+  await expect(cards).toHaveCount(STAR.length);
+  for (const [index, id] of STAR.entries()) {
+    const card = cards.nth(index);
+    await expect(card).toHaveAttribute('data-id', id);
     await expect(card.getByTestId('star-badge'), id).toHaveText('STAR 사례');
     await expect(card.getByRole('link', { name: '사례 보기 →' }), id).toHaveAttribute('href', `#/projects/${id}?view=case`);
   }
-  await expect(page.getByTestId('project-card')).toHaveCount(3);
   expect(errors).toEqual([]);
 });
 
@@ -33,14 +39,6 @@ test('설계 사례 카드는 전체 목록에서 설계 사례 배지, 데모 �
     await expect(card.getByText('시뮬레이션', { exact: true }), id).toHaveCount(0);
     await expect(card.getByRole('link', { name: /Live Demo/ }), id).toHaveCount(0);
   }
-});
-
-test('Home 대표 카드 중 사례가 있는 카드에 사례 보기 링크', async ({ page }) => {
-  await page.goto(hashUrl('/'));
-  const featuredIds = (JSON.parse(readFileSync('shared/content/profile.json', 'utf8')) as { featured: string[] }).featured;
-  const withCase = readRegistry().entries.filter((e) => e.caseStudy && featuredIds.includes(e.id)).length;
-  const links = page.getByTestId('featured').getByRole('link', { name: '사례 보기 →' });
-  await expect(links).toHaveCount(withCase);
 });
 
 test('사례 상세: 데모·테스트 대신 사례 안내, 정리 중 문구 없음', async ({ page }) => {
