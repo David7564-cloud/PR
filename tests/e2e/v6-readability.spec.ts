@@ -6,6 +6,7 @@ test('V6 cards retain real screenshots, visible outcomes and readable text in bo
  await expect(featured.getByTestId('project-card')).toHaveCount(3);
  const card=featured.locator('[data-id=launch-calendar]');
  await expect(card.getByTestId('project-kpi')).toContainText('96.7%');
+ await expect(card.getByTestId('project-kpi')).toContainText('일평균 60분 → 2분 (58분 절감)');
  await expect(card.locator('.project-summary')).toHaveCSS('font-size','15px');
  await expect(card.locator('.project-summary')).toHaveCSS('font-weight','400');
  await expect(card.getByRole('link',{name:'상세 보기'})).toBeVisible();
@@ -15,5 +16,6 @@ test('V6 cards retain real screenshots, visible outcomes and readable text in bo
  await expect(card.getByTestId('project-kpi')).toBeVisible();
  await page.getByRole('button',{name:'영어로 보기'}).click();
  await expect(card.locator('.project-summary')).toContainText('release information');
+ await expect(card.getByTestId('project-kpi')).toContainText('60 → 2 min/day (58 min saved)');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 });

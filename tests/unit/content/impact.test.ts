@@ -48,11 +48,12 @@ describe('impact.json (실제 파일)', () => {
   });
   it('V6 호환 outcomes: 전후 값은 둘 다 있을 때만', () => {
     expect(outcomes.find((o) => o.id === 'revenue-analytics')).toMatchObject({ before: 60, after: 3 });
+    expect(outcomes.find((o) => o.id === 'launch-calendar')).toMatchObject({ before: 60, after: 2 });
     expect(outcomes.find((o) => o.id === 'partner-outreach')?.before).toBeUndefined();
   });
   it('합산 문장은 combine 그룹에서 계산한다', () => {
-    expect(combined.ko).toBe('매출 분석과 출시 일정 관리 합산: 일평균 90분 → 4분, 86분 절감 (95.6%). 다른 업무는 합산하지 않았습니다.');
-    expect(combined.en).toBe('Revenue analysis and release scheduling combined: 90 → 4 min/day, saving 86 min (95.6%). Other tasks are excluded.');
+    expect(combined.ko).toBe('매출 분석과 출시 일정 관리 합산: 일평균 120분 → 5분, 115분 절감 (95.8%). 다른 업무는 합산하지 않았습니다.');
+    expect(combined.en).toBe('Revenue analysis and release scheduling combined: 120 → 5 min/day, saving 115 min (95.8%). Other tasks are excluded.');
   });
   it('근거 분류 집계는 5종 모두를 0 포함으로 돌려준다', () => {
     const t = evidenceTally(6);

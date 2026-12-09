@@ -38,7 +38,7 @@ test('agent-office 결과는 업무 성과 측정 안 함, revenue-analytics 는
 test('launch-calendar 결과는 출시 일정 관리의 본인 제공 지표를 표시한다', async ({ page }) => {
   await page.goto(hashUrl('/projects/launch-calendar?view=case'));
   const result = page.locator('#result');
-  await expect(result).toContainText('일평균 30분 → 1분');
+  await expect(result).toContainText('일평균 60분 → 2분 (58분 절감)');
   await expect(result).toContainText('본인 제공');
 });
 
