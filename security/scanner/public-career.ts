@@ -15,8 +15,8 @@ const titles: Record<string,Pair> = {
  dnsc:{ko:'DNSC',en:'DNSC'}
 };
 const summaries:Pair = {
- ko:'19년 이상 영업·유통·커머스·게임 플랫폼 사업을 경험했습니다. 현재 원스토어에서 현업의 비효율을 분석하고 AI 기반 업무 도구를 기획·구현·검증합니다.',
- en:'With over 19 years in sales, distribution, commerce and game platforms, I define business problems and plan, build and validate AI-assisted work improvements.'
+ ko:'19년 이상 영업·유통·커머스·게임 플랫폼 사업을 경험했습니다. 현재 원스토어에서 현업의 비효율을 분석하고 AI 기반 업무 도구를 기획>구현>배포>운영합니다.',
+ en:'With over 19 years in sales, distribution, commerce and game platforms, I define business problems and plan, build, deploy and operate AI-powered work tools.'
 };
 function field(value:string):Field {
  let redacted=value;

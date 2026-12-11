@@ -9,6 +9,8 @@ describe('reviewed career labels',()=>{
   expect(fields['title:game'].redacted).not.toContain('원스토어');
   expect(fields.summary.redacted).toContain('현업의 비효율');
   expect(fields.summary.redacted).not.toContain('원스토어');
+  expect(fields.summary.redacted).toContain('AI 기반 업무 도구를 기획>구현>배포>운영합니다.');
+  expect(approvedCareerFields('en').summary.value).toBe('With over 19 years in sales, distribution, commerce and game platforms, I define business problems and plan, build, deploy and operate AI-powered work tools.');
   expect(approvedCareerFields('en')['title:ax'].redacted).not.toContain('ONE store');
  });
  it('has no exemption on project, demo or other routes',()=>{

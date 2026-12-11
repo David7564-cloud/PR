@@ -24,6 +24,7 @@ describe('Home', () => {
   it('제목·경력 요약 3구간·경력 기간', () => {
     show();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('사업을 이해하고,\nAI로 업무를 개선합니다.');
+    expect(screen.getByText(/AI 기반 업무 도구를 기획>구현>배포>운영합니다\./)).toBeTruthy();
     const summary = screen.getByTestId('career-summary');
     expect(within(summary).getAllByRole('listitem')).toHaveLength(5);
     expect(summary.textContent).toContain('2016.08');
