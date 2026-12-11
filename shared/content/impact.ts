@@ -12,10 +12,7 @@ export const EVIDENCE_ORDER: readonly Evidence[] = ['MEASURED', 'BENCHMARK', 'SI
 /** 지표 단위 → i18n `impact.units.*` 키. */
 export const UNIT_KEY = { 'min/day': 'minPerDay', percent: 'percent', count: 'count', people: 'people' } as const;
 
-export const outcomeNote: Localized = {
-  ko: '실제 업무 성과는 본인 제공 수치입니다. 측정 기간은 일부 지표만 공개하고, 원자료는 비공개이며 독립 검증되지 않았습니다. 공개 데모의 테스트 결과와는 별개입니다.',
-  en: 'Self-reported workplace figures, separate from public-demo tests. Measurement periods are shown for some metrics only; original records are not public or independently verified.',
-};
+export const outcomeNote: Localized = {ko:'출처: 본인 제공 수치(외부 검증 없음). 공개 데모의 사업 효과는 별도로 측정하지 않았습니다.',en:'Source: self-reported figures (not independently verified). Business impact of the public demos was not measured.'};
 
 export const metricById = (id: string): Metric | undefined => metrics.find((m) => m.id === id);
 export const isPair = (m: Metric): boolean => m.before !== undefined;

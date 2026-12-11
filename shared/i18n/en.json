@@ -59,7 +59,7 @@
     "title": "Business Impact",
     "subtitle": "Workplace outcomes, demo verification and illustrative estimates are presented separately.",
     "summaryTitle": "Summary",
-    "notMeasured": "Business results of the public rebuilds have not been measured. The figures above are self-reported workplace outcomes.",
+    "notMeasured": "Source: self-reported figures (not independently verified). Business impact of the public demos was not measured.",
     "tableCaption": "Project implementation, usage and evidence status",
     "qualityLink": "View technical verification and test records",
     "sections": {
@@ -150,7 +150,6 @@
     "featured": "Featured projects",
     "allProjects": "See all projects",
     "impactTitle": "Explore outcome evidence",
-    "impactNote": "Workplace outcomes and public demo verification are reported separately.",
     "impactLink": "Go to Business Impact",
     "contactTitle": "Contact",
     "contactText": "You can find my public repositories on my GitHub profile.",
@@ -450,7 +449,10 @@
       "colMock": "Mock AI in the public demo",
       "yes": "Used",
       "none": "None",
-      "mock": { "mock-llm": "Mock LLM", "rule-based": "Rule-based" }
+      "mock": {
+        "mock-llm": "Mock LLM",
+        "rule-based": "Rule-based"
+      }
     },
     "matrixCaption": "Capability × project matrix",
     "capability": "Capability",
@@ -605,7 +607,12 @@
   "skills": {
     "title": "Technical Skills",
     "rulesCaption": "Level criteria",
-    "levels": { "practical": "Practical", "hands-on": "Hands-on", "familiar": "Familiar", "learning": "Learning" },
+    "levels": {
+      "practical": "Practical",
+      "hands-on": "Hands-on",
+      "familiar": "Familiar",
+      "learning": "Learning"
+    },
     "levelRules": {
       "practical": "Used repeatedly in real work tools (self-reported)",
       "hands-on": "Implementation and tests in the public repository",
@@ -620,14 +627,35 @@
     "title": "System Architecture",
     "subtitle": "This portfolio runs entirely in the browser with no server.",
     "viewLabel": "Choose a view",
-    "views": { "business": "Business View", "technical": "Technical View" },
+    "views": {
+      "business": "Business View",
+      "technical": "Technical View"
+    },
     "business": {
-      "request": { "name": "Work request", "desc": "A repetitive task or check comes in" },
-      "collect": { "name": "Data collection", "desc": "Gather the needed data in a set format" },
-      "process": { "name": "Processing and AI judgment", "desc": "Rules tidy the data; AI drafts or proposes candidates" },
-      "review": { "name": "Human review", "desc": "The owner checks, approves or edits the result" },
-      "deliver": { "name": "Delivery", "desc": "Send the confirmed result as a screen, file or alert" },
-      "feedback": { "name": "Feedback", "desc": "Feed errors and exceptions back into rules and tests" }
+      "request": {
+        "name": "Work request",
+        "desc": "A repetitive task or check comes in"
+      },
+      "collect": {
+        "name": "Data collection",
+        "desc": "Gather the needed data in a set format"
+      },
+      "process": {
+        "name": "Processing and AI judgment",
+        "desc": "Rules tidy the data; AI drafts or proposes candidates"
+      },
+      "review": {
+        "name": "Human review",
+        "desc": "The owner checks, approves or edits the result"
+      },
+      "deliver": {
+        "name": "Delivery",
+        "desc": "Send the confirmed result as a screen, file or alert"
+      },
+      "feedback": {
+        "name": "Feedback",
+        "desc": "Feed errors and exceptions back into rules and tests"
+      }
     },
     "layers": {
       "ui": "React UI · {count} menus · demo routes",
@@ -658,89 +686,231 @@
   },
   "launchCalendar": {
     "app": {
-      "viewsLabel": "View", "views": { "list": "List", "month": "Month calendar", "stats": "Stats" },
-      "newCard": "New card", "undo": "Undo", "redo": "Redo",
-      "saved": "Saved.", "patched": "Updated the card {title}.", "bulkDone": "Updated {count} cards.", "bulkNoChange": "Bulk change: no cards changed",
+      "viewsLabel": "View",
+      "views": {
+        "list": "List",
+        "month": "Month calendar",
+        "stats": "Stats"
+      },
+      "newCard": "New card",
+      "undo": "Undo",
+      "redo": "Redo",
+      "saved": "Saved.",
+      "patched": "Updated the card {title}.",
+      "bulkDone": "Updated {count} cards.",
+      "bulkNoChange": "Bulk change: no cards changed",
       "deleted": "Deleted {count} cards. You can bring them back with Undo.",
-      "undone": "Undone: {label}", "redone": "Redone: {label}",
-      "undoneNoChange": "Undone: {label} (nothing changed)", "redoneNoChange": "Redone: {label} (nothing changed)",
-      "keysCleared": "Cleared these values because another card already uses them: {items}", "keysClearedItem": "{title} ({fields})",
-      "undoLabels": { "create": "Add card", "patch": "Edit card", "bulk": "Bulk change", "delete": "Delete card" },
+      "undone": "Undone: {label}",
+      "redone": "Redone: {label}",
+      "undoneNoChange": "Undone: {label} (nothing changed)",
+      "redoneNoChange": "Redone: {label} (nothing changed)",
+      "keysCleared": "Cleared these values because another card already uses them: {items}",
+      "keysClearedItem": "{title} ({fields})",
+      "undoLabels": {
+        "create": "Add card",
+        "patch": "Edit card",
+        "bulk": "Bulk change",
+        "delete": "Delete card"
+      },
       "filtersActive": "{count} list filters also apply to this view."
     },
     "sidebar": {
-      "nav": "Launch calendar menu", "collapse": "Collapse menu", "expand": "Expand menu",
-      "pagesLabel": "Pages", "kindsLabel": "Kind", "chipsLabel": "Quick filters", "chipName": "{label} {count}",
-      "pages": { "calendar": "Calendar", "todo": "To-do", "sync": "Sync status", "history": "Change history", "fields": "Field settings" },
-      "kinds": { "all": "All kinds", "release": "New releases", "update": "Updates" },
-      "chips": { "all": "All", "undecided": "Undecided", "imminent": "Soon", "overdue": "Past due", "undated": "No date", "active": "Active" }
+      "nav": "Launch calendar menu",
+      "collapse": "Collapse menu",
+      "expand": "Expand menu",
+      "pagesLabel": "Pages",
+      "kindsLabel": "Kind",
+      "chipsLabel": "Quick filters",
+      "chipName": "{label} {count}",
+      "pages": {
+        "calendar": "Calendar",
+        "todo": "To-do",
+        "sync": "Sync status",
+        "history": "Change history",
+        "fields": "Field settings"
+      },
+      "kinds": {
+        "all": "All kinds",
+        "release": "New releases",
+        "update": "Updates"
+      },
+      "chips": {
+        "all": "All",
+        "undecided": "Undecided",
+        "imminent": "Soon",
+        "overdue": "Past due",
+        "undated": "No date",
+        "active": "Active"
+      }
     },
     "fieldsPage": {
-      "title": "Field settings", "intro": "Custom fields attached to cards. Field definition changes are not undoable and are not recorded in the change history.",
-      "caption": "Custom fields", "empty": "No custom fields", "add": "Add field", "limit": "Up to {max} fields (a value set for this demo).",
-      "cols": { "name": "Name", "type": "Type", "options": "Options", "shown": "Visibility", "actions": "Actions" },
-      "types": { "text": "Text", "number": "Number", "date": "Date", "select": "Select" },
-      "visible": "Shown", "hidden": "Hidden", "edit": "Edit", "delete": "Delete", "editLabel": "Edit: {name}", "deleteLabel": "Delete: {name}",
-      "newTitle": "New field", "editTitle": "Edit field: {name}", "name": "Field name", "type": "Type", "options": "Options",
-      "optionsHint": "Separate with commas.", "hide": "Hide (left out of card details, list columns and card tiles)",
-      "clearWarning": "Changing the type or options removes card values that no longer fit.", "save": "Save",
+      "title": "Field settings",
+      "intro": "Custom fields attached to cards. Field definition changes are not undoable and are not recorded in the change history.",
+      "caption": "Custom fields",
+      "empty": "No custom fields",
+      "add": "Add field",
+      "limit": "Up to {max} fields (a value set for this demo).",
+      "cols": {
+        "name": "Name",
+        "type": "Type",
+        "options": "Options",
+        "shown": "Visibility",
+        "actions": "Actions"
+      },
+      "types": {
+        "text": "Text",
+        "number": "Number",
+        "date": "Date",
+        "select": "Select"
+      },
+      "visible": "Shown",
+      "hidden": "Hidden",
+      "edit": "Edit",
+      "delete": "Delete",
+      "editLabel": "Edit: {name}",
+      "deleteLabel": "Delete: {name}",
+      "newTitle": "New field",
+      "editTitle": "Edit field: {name}",
+      "name": "Field name",
+      "type": "Type",
+      "options": "Options",
+      "optionsHint": "Separate with commas.",
+      "hide": "Hide (left out of card details, list columns and card tiles)",
+      "clearWarning": "Changing the type or options removes card values that no longer fit.",
+      "save": "Save",
       "confirmClear": "Saving this removes the field value from {count} cards (removed or renamed options, or values that do not fit the new type). Removed values cannot be undone.",
       "confirmSave": "Remove values and save",
-      "added": "Field added: {name}", "updated": "Field updated: {name}",
+      "added": "Field added: {name}",
+      "updated": "Field updated: {name}",
       "updatedCleared": "Field updated: {name}. Removed values that no longer fit from {cleared} cards.",
       "deleted": "Field deleted: {name}. Removed its values from {cleared} cards.",
-      "deleteTitle": "Delete field: {name}", "confirmDelete": "Deleting this field also removes its value from {count} cards. Deleting a field cannot be undone.", "deleteConfirmButton": "Delete field and values",
+      "deleteTitle": "Delete field: {name}",
+      "confirmDelete": "Deleting this field also removes its value from {count} cards. Deleting a field cannot be undone.",
+      "deleteConfirmButton": "Delete field and values",
       "saveFailed": "Could not save: {reason}"
     },
     "historyPage": {
-      "title": "Change history", "intro": "Records of cards being created, updated and deleted. Changes made on screen show the demo user; auto-collect merges show Auto-collect. Field definition changes are not recorded.",
-      "caption": "All change history", "action": "Action", "allActions": "All actions", "search": "Search card name", "count": "{count} entries"
+      "title": "Change history",
+      "intro": "Records of cards being created, updated and deleted. Changes made on screen show the demo user; auto-collect merges show Auto-collect. Field definition changes are not recorded.",
+      "caption": "All change history",
+      "action": "Action",
+      "allActions": "All actions",
+      "search": "Search card name",
+      "count": "{count} entries"
     },
     "sync": {
-      "title": "Sync status", "intro": "Jobs that collect from three synthetic sources (catalog listing, news, meeting notes) plus two check jobs. Nothing connects to a real external service.",
+      "title": "Sync status",
+      "intro": "Jobs that collect from three synthetic sources (catalog listing, news, meeting notes) plus two check jobs. Nothing connects to a real external service.",
       "legend": "Failing: the latest runs failed two or more times in a row. Stalled: the last run is older than twice the interval (both values are set for this demo). Overdue: the next run time is earlier than the virtual clock."
     },
     "jobs": {
-      "caption": "Sync jobs", "clock": "Virtual clock {clock} (each manual run advances it by one minute)",
-      "cols": { "job": "Job", "every": "Interval", "last": "Last run", "result": "Result", "next": "Next run", "health": "Status", "run": "Run" },
-      "every": "Every {hours} h", "never": "No runs", "run": "Run now", "runLabel": "Run now: {job}", "running": "Running",
-      "names": { "store-feed": "Catalog listing collection", "news-feed": "News collection", "meeting-feed": "Meeting notes collection", "merge-check": "Duplicate merge check", "todo-digest": "To-do digest" },
-      "changes": { "imported": "{count} feed items collected", "matched": "{count} possible matches", "todo": "{count} cards with to-dos" },
-      "success": "Success, {change}", "failed": "Failed ({reason}), {attempts} attempts",
-      "health": { "ok": "OK", "failing": "Failed {count} times in a row", "stalled": "Stalled" },
-      "overdue": "Overdue", "lost": "The run request for {job} did not get through ({reason}). The job records did not change.", "retry": "Try again: {job}",
+      "caption": "Sync jobs",
+      "clock": "Virtual clock {clock} (each manual run advances it by one minute)",
+      "cols": {
+        "job": "Job",
+        "every": "Interval",
+        "last": "Last run",
+        "result": "Result",
+        "next": "Next run",
+        "health": "Status",
+        "run": "Run"
+      },
+      "every": "Every {hours} h",
+      "never": "No runs",
+      "run": "Run now",
+      "runLabel": "Run now: {job}",
+      "running": "Running",
+      "names": {
+        "store-feed": "Catalog listing collection",
+        "news-feed": "News collection",
+        "meeting-feed": "Meeting notes collection",
+        "merge-check": "Duplicate merge check",
+        "todo-digest": "To-do digest"
+      },
+      "changes": {
+        "imported": "{count} feed items collected",
+        "matched": "{count} possible matches",
+        "todo": "{count} cards with to-dos"
+      },
+      "success": "Success, {change}",
+      "failed": "Failed ({reason}), {attempts} attempts",
+      "health": {
+        "ok": "OK",
+        "failing": "Failed {count} times in a row",
+        "stalled": "Stalled"
+      },
+      "overdue": "Overdue",
+      "lost": "The run request for {job} did not get through ({reason}). The job records did not change.",
+      "retry": "Try again: {job}",
       "recent": "Recent runs ({count})"
     },
     "inbox": {
-      "title": "Inbox", "open": "{count} to process", "empty": "The inbox is empty. Run a source job above to bring in feed items.",
-      "pending": "Feed items not yet collected: {list}", "pendingItem": "{source} {count}",
-      "extractAll": "Extract all new items", "extract": "Extract", "review": "Review and approve", "reject": "Reject",
-      "statuses": { "new": "New", "extracted": "Extracted", "failed": "Extraction failed", "approved": "Approved", "rejected": "Rejected" },
-      "extracted": "Extracted: {title} · {date} · confidence {pct}%", "lowConfidence": "Low confidence. Check the values against the original text when reviewing.",
-      "match": "Possible match: {title} ({by})", "mergedInto": "Merged into an existing card: {fields}", "mergedNone": "Merged into an existing card (no empty fields filled)",
+      "title": "Inbox",
+      "open": "{count} to process",
+      "empty": "The inbox is empty. Run a source job above to bring in feed items.",
+      "pending": "Feed items not yet collected: {list}",
+      "pendingItem": "{source} {count}",
+      "extractAll": "Extract all new items",
+      "extract": "Extract",
+      "review": "Review and approve",
+      "reject": "Reject",
+      "statuses": {
+        "new": "New",
+        "extracted": "Extracted",
+        "failed": "Extraction failed",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "extracted": "Extracted: {title} · {date} · confidence {pct}%",
+      "lowConfidence": "Low confidence. Check the values against the original text when reviewing.",
+      "match": "Possible match: {title} ({by})",
+      "mergedInto": "Merged into an existing card: {fields}",
+      "mergedNone": "Merged into an existing card (no empty fields filled)",
       "mergedExtras": "Alias and memo additions are not part of the filled fields. See the card's change history.",
-      "created": "Registered as a new card", "approvedToast": "Approved and applied to the cards."
+      "created": "Registered as a new card",
+      "approvedToast": "Approved and applied to the cards."
     },
     "review": {
-      "title": "Review feed item", "original": "Original text", "sourceLine": "{source} · {date}",
-      "confidence": "Extraction confidence {pct}%", "lowConfidence": "Low confidence. Check the values against the original text.",
+      "title": "Review feed item",
+      "original": "Original text",
+      "sourceLine": "{source} · {date}",
+      "confidence": "Extraction confidence {pct}%",
+      "lowConfidence": "Low confidence. Check the values against the original text.",
       "failed": "Extraction failed: {reason}. Fill in the values from the original text.",
       "kindUnknown": "Unknown",
       "matchTitle": "On approval",
       "matchFound": "Merges into the existing card '{title}' (matched by {by}).",
-      "fills": "Only empty fields are filled: {fields}", "fillsNone": "No empty fields to fill. Existing values are not changed.",
-      "aliasAdd": "Adds an alias: {alias}", "noteAdd": "Adds a source tag to the end of the memo: {tag}",
+      "fills": "Only empty fields are filled: {fields}",
+      "fillsNone": "No empty fields to fill. Existing values are not changed.",
+      "aliasAdd": "Adds an alias: {alias}",
+      "noteAdd": "Adds a source tag to the end of the memo: {tag}",
       "noMatch": "No matching card, so a new undecided card is created in the auto-collected segment.",
-      "by": { "link": "link", "product-id": "product ID", "name": "name or alias" },
-      "approve": "Approve and apply", "approveFailed": "Could not approve: {reason}"
+      "by": {
+        "link": "link",
+        "product-id": "product ID",
+        "name": "name or alias"
+      },
+      "approve": "Approve and apply",
+      "approveFailed": "Could not approve: {reason}"
     },
     "todo": {
-      "title": "To-do", "intro": "Cards that are not done or not pursued and need attention, grouped by rule. One card can appear in several lanes.",
-      "count": "{count}", "empty": "Nothing to do", "noOwner": "No owner",
-      "ownerCaption": "To-do count by owner", "owner": "Owner", "total": "Cards with to-dos", "ownerEmpty": "No owner has to-dos",
+      "title": "To-do",
+      "intro": "Cards that are not done or not pursued and need attention, grouped by rule. One card can appear in several lanes.",
+      "count": "{count}",
+      "empty": "Nothing to do",
+      "noOwner": "No owner",
+      "ownerCaption": "To-do count by owner",
+      "owner": "Owner",
+      "total": "Cards with to-dos",
+      "ownerEmpty": "No owner has to-dos",
       "lanes": {
-        "support-needed": "Early access request needed", "overdue": "Past release date", "imminent": "Releasing soon", "undecided": "Undecided",
-        "pending-entry": "Awaiting product entry", "stale": "Stale status", "undated": "No date"
+        "support-needed": "Early access request needed",
+        "overdue": "Past release date",
+        "imminent": "Releasing soon",
+        "undecided": "Undecided",
+        "pending-entry": "Awaiting product entry",
+        "stale": "Stale status",
+        "undated": "No date"
       },
       "hints": {
         "support-needed": "Has an early access start date but no early access support item.",
@@ -753,66 +923,172 @@
       }
     },
     "stats": {
-      "region": "Statistics", "basis": "Based on {count} cards matching the current filters", "empty": "No cards match the current filters",
-      "valueHeader": "Cards", "count": "{count} cards",
-      "country": "Cards by country", "countryDesc": "Card count per country. Cards without a country are grouped as '-'.",
-      "grade": "Cards by internal grade", "gradeDesc": "Ordered S to D. Cards without a grade are shown last as '-'.",
-      "genre": "Cards by genre", "genreDesc": "Genres with more cards come first.",
-      "owner": "Cards by owner", "ownerDesc": "Owners with more cards come first. Cards without an owner are shown last as '-'.",
-      "pipeline": "Collaboration pipeline", "pipelineDesc": "Card count in the order undecided, in review, active, done, not pursuing."
+      "region": "Statistics",
+      "basis": "Based on {count} cards matching the current filters",
+      "empty": "No cards match the current filters",
+      "valueHeader": "Cards",
+      "count": "{count} cards",
+      "country": "Cards by country",
+      "countryDesc": "Card count per country. Cards without a country are grouped as '-'.",
+      "grade": "Cards by internal grade",
+      "gradeDesc": "Ordered S to D. Cards without a grade are shown last as '-'.",
+      "genre": "Cards by genre",
+      "genreDesc": "Genres with more cards come first.",
+      "owner": "Cards by owner",
+      "ownerDesc": "Owners with more cards come first. Cards without an owner are shown last as '-'.",
+      "pipeline": "Collaboration pipeline",
+      "pipelineDesc": "Card count in the order undecided, in review, active, done, not pursuing."
     },
     "score": {
-      "run": "Calculate score", "running": "Calculating", "note": "Rule-based simulation. The internal grade changes only when you press Apply this grade.",
-      "chartTitle": "Score by item", "chartDesc": "Each item is 0 to 100. Weights and grade cut-offs are values set for this demo.", "valueHeader": "Score", "points": "{value} pts",
-      "total": "Total {total} pts", "confidence": "Confidence {pct}%", "estimated": "Estimated grade {grade}", "current": "Current grade {grade}",
+      "run": "Calculate score",
+      "running": "Calculating",
+      "note": "Rule-based simulation. The internal grade changes only when you press Apply this grade.",
+      "chartTitle": "Score by item",
+      "chartDesc": "Each item is 0 to 100. Weights and grade cut-offs are values set for this demo.",
+      "valueHeader": "Score",
+      "points": "{value} pts",
+      "total": "Total {total} pts",
+      "confidence": "Confidence {pct}%",
+      "estimated": "Estimated grade {grade}",
+      "current": "Current grade {grade}",
       "lowConfidence": "Core fields are empty, so confidence is low. Fill them in and calculate again.",
-      "apply": "Apply this grade", "applied": "Internal grade changed to {grade}.", "failed": "Could not calculate the score: {reason}",
-      "items": { "fit": "Fit", "demand": "Genre demand", "timing": "Release timing", "readiness": "Data readiness", "support": "Support headroom" }
+      "apply": "Apply this grade",
+      "applied": "Internal grade changed to {grade}.",
+      "failed": "Could not calculate the score: {reason}",
+      "items": {
+        "fit": "Fit",
+        "demand": "Genre demand",
+        "timing": "Release timing",
+        "readiness": "Data readiness",
+        "support": "Support headroom"
+      }
     },
     "history": {
-      "at": "Time", "card": "Card", "action": "Action", "changes": "Changes", "by": "Changed by", "auto": "Auto-collect",
-      "empty": "No history yet", "change": "{field}: {from} → {to}", "captionCard": "History of {title}",
-      "actions": { "create": "Created", "update": "Updated", "delete": "Deleted", "merge": "Merged", "restore": "Restored" }
+      "at": "Time",
+      "card": "Card",
+      "action": "Action",
+      "changes": "Changes",
+      "by": "Changed by",
+      "auto": "Auto-collect",
+      "empty": "No history yet",
+      "change": "{field}: {from} → {to}",
+      "captionCard": "History of {title}",
+      "actions": {
+        "create": "Created",
+        "update": "Updated",
+        "delete": "Deleted",
+        "merge": "Merged",
+        "restore": "Restored"
+      }
     },
     "dialog": {
-      "title": "Card details: {title}", "newTitle": "New card", "tabsLabel": "Card detail tabs",
-      "tabs": { "info": "Details", "history": "History", "score": "AI score" },
-      "save": "Save", "delete": "Delete", "source": "Source: {source}", "noneOption": "(none)",
-      "ownerNone": "Unassigned", "scoreSavedOnly": "Score uses the saved card",
-      "aliasesHint": "Separate with commas.", "saveFailed": "Could not save: {reason}"
+      "title": "Card details: {title}",
+      "newTitle": "New card",
+      "tabsLabel": "Card detail tabs",
+      "tabs": {
+        "info": "Details",
+        "history": "History",
+        "score": "AI score"
+      },
+      "save": "Save",
+      "delete": "Delete",
+      "source": "Source: {source}",
+      "noneOption": "(none)",
+      "ownerNone": "Unassigned",
+      "scoreSavedOnly": "Score uses the saved card",
+      "aliasesHint": "Separate with commas.",
+      "saveFailed": "Could not save: {reason}"
     },
     "panel": {
-      "region": "Card panel", "count": "{count} cards", "emptyGroup": "No cards",
-      "jumpLabel": "Jump to section", "skipToPanel": "Skip to card panel",
+      "region": "Card panel",
+      "count": "{count} cards",
+      "emptyGroup": "No cards",
+      "jumpLabel": "Jump to section",
+      "skipToPanel": "Skip to card panel",
       "bandLegend": "The left stripe shows how far past the release date a card is (step limits are values set for this demo).",
-      "bands": { "1": "{from}-{to} days late", "2": "{from}-{to} days late", "3": "more than {from} days late" },
-      "segments": { "curated": "Curated", "auto": "Auto-collected", "skip": "Not pursuing" },
-      "groups": { "upcoming": "Upcoming", "undated": "No date", "needs-early": "Early access request needed", "pending-entry": "Awaiting product entry" }
+      "bands": {
+        "1": "{from}-{to} days late",
+        "2": "{from}-{to} days late",
+        "3": "more than {from} days late"
+      },
+      "segments": {
+        "curated": "Curated",
+        "auto": "Auto-collected",
+        "skip": "Not pursuing"
+      },
+      "groups": {
+        "upcoming": "Upcoming",
+        "undated": "No date",
+        "needs-early": "Early access request needed",
+        "pending-entry": "Awaiting product entry"
+      }
     },
-    "tile": { "settings": "Card display", "moveUp": "Move up: {field}", "moveDown": "Move down: {field}", "reset": "Reset to default", "noSupport": "No support" },
+    "tile": {
+      "settings": "Card display",
+      "moveUp": "Move up: {field}",
+      "moveDown": "Move down: {field}",
+      "reset": "Reset to default",
+      "noSupport": "No support"
+    },
     "newSr": "Undecided card",
     "list": {
-      "search": "Search", "count": "{count} cards", "columnSettings": "Column settings", "csvAll": "CSV (all rows shown)", "csvSelected": "CSV (selected rows)",
-      "selectAll": "Select all", "selectRow": "Select: {title}", "selected": "{count} selected",
-      "bulkOwner": "Change owner for selected", "bulkOwnerApply": "Change owner", "bulkDelete": "Delete selected", "clearSelection": "Clear selection",
-      "clearFilter": "Remove filter: {label}", "clearAll": "Remove all filters",
-      "chipSearch": "Search: {value}", "chipPeriod": "Period: {from} ~ {to}", "chipValues": "{column}: {values}",
-      "empty": "No cards match the filters", "toolbar": "List tools", "bulkBar": "Actions for selected cards",
-      "presets": { "past30": "Last 30 days", "next30": "Next 30 days", "next90": "Next 90 days", "thisYear": "This year", "nextYear": "Next year" }
+      "search": "Search",
+      "count": "{count} cards",
+      "columnSettings": "Column settings",
+      "csvAll": "CSV (all rows shown)",
+      "csvSelected": "CSV (selected rows)",
+      "selectAll": "Select all",
+      "selectRow": "Select: {title}",
+      "selected": "{count} selected",
+      "bulkOwner": "Change owner for selected",
+      "bulkOwnerApply": "Change owner",
+      "bulkDelete": "Delete selected",
+      "clearSelection": "Clear selection",
+      "clearFilter": "Remove filter: {label}",
+      "clearAll": "Remove all filters",
+      "chipSearch": "Search: {value}",
+      "chipPeriod": "Period: {from} ~ {to}",
+      "chipValues": "{column}: {values}",
+      "empty": "No cards match the filters",
+      "toolbar": "List tools",
+      "bulkBar": "Actions for selected cards",
+      "presets": {
+        "past30": "Last 30 days",
+        "next30": "Next 30 days",
+        "next90": "Next 90 days",
+        "thisYear": "This year",
+        "nextYear": "Next year"
+      }
     },
     "close": "Close",
     "columns": {
-      "menu": "{column} column menu", "sortAsc": "Sort ascending", "sortDesc": "Sort descending", "filter": "Filter {column} values",
-      "settings": "Column settings", "moveUp": "Move up: {column}", "moveDown": "Move down: {column}", "width": "Width (px): {column}",
-      "reset": "Reset to default", "resize": "{column} column width", "empty": "(Empty)"
+      "menu": "{column} column menu",
+      "sortAsc": "Sort ascending",
+      "sortDesc": "Sort descending",
+      "filter": "Filter {column} values",
+      "settings": "Column settings",
+      "moveUp": "Move up: {column}",
+      "moveDown": "Move down: {column}",
+      "width": "Width (px): {column}",
+      "reset": "Reset to default",
+      "resize": "{column} column width",
+      "empty": "(Empty)"
     },
-    "cell": { "edit": "Edit {field}: {title}", "editNow": "Edit {field}: {title}, now {value}" },
-    "badge": { "change": "Change {field}: {title}", "changeNow": "Change {field}: {title}, now {value}" },
+    "cell": {
+      "edit": "Edit {field}: {title}",
+      "editNow": "Edit {field}: {title}, now {value}"
+    },
+    "badge": {
+      "change": "Change {field}: {title}",
+      "changeNow": "Change {field}: {title}, now {value}"
+    },
     "emptyValue": "empty",
     "feedAdded": "Added one synthetic feed item. Run a source job on the sync status page to bring it into the inbox.",
     "extractFail": {
-      "no-title": "No content name found", "no-date": "No date found",
-      "invalid-date": "The date is not valid", "invalid-output": "AI simulation returned an unexpected shape"
+      "no-title": "No content name found",
+      "no-date": "No date found",
+      "invalid-date": "The date is not valid",
+      "invalid-output": "AI simulation returned an unexpected shape"
     },
     "jobRun": "{job} run: {result}",
     "kinds": {
@@ -846,10 +1122,10 @@
       "d": "D"
     },
     "ageRatings": {
-      "all": "All ages",
       "12": "12+",
       "15": "15+",
-      "18": "18+"
+      "18": "18+",
+      "all": "All ages"
     },
     "contentTypes": {
       "Game": "Game",
@@ -1142,12 +1418,28 @@
       "heatDesc": "Darker cells mean larger amounts",
       "corner": "Country / genre",
       "weekdayTitle": "Daily average by weekday",
-      "weekdays": { "0": "Sun", "1": "Mon", "2": "Tue", "3": "Wed", "4": "Thu", "5": "Fri", "6": "Sat" }
+      "weekdays": {
+        "0": "Sun",
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat"
+      }
     },
-    "rank": { "new": "New", "same": "No change", "up": "Up {n}", "down": "Down {n}" },
+    "rank": {
+      "new": "New",
+      "same": "No change",
+      "up": "Up {n}",
+      "down": "Down {n}"
+    },
     "partners": {
       "basis": "Basis",
-      "bases": { "partner": "Partner", "content": "Content" },
+      "bases": {
+        "partner": "Partner",
+        "content": "Content"
+      },
       "topN": "Show",
       "all": "All",
       "chartTitle": "Top {basis} by amount ({from} ~ {to})",
@@ -1222,10 +1514,28 @@
       "notes": "Total is the paid amount (virtual) before cancellations. Daily average = total ÷ days, ARPPU = total ÷ buyers. Buyers are the sum of the buyer counts of each date, content, channel and payment method row (no de-duplication), so one person can be counted more than once."
     },
     "filterBar": {
-      "dims": { "partners": "Partners", "contents": "Contents", "genres": "Genres", "countries": "Countries", "channels": "Channels", "managers": "Managers" },
-      "presets": { "1d": "1D", "1w": "1W", "1m": "1M", "ytd": "YTD", "1y": "1Y" },
+      "dims": {
+        "partners": "Partners",
+        "contents": "Contents",
+        "genres": "Genres",
+        "countries": "Countries",
+        "channels": "Channels",
+        "managers": "Managers"
+      },
+      "presets": {
+        "1d": "1D",
+        "1w": "1W",
+        "1m": "1M",
+        "ytd": "YTD",
+        "1y": "1Y"
+      },
       "unit": "Group by",
-      "units": { "day": "Day", "month": "Month", "quarter": "Quarter", "year": "Year" },
+      "units": {
+        "day": "Day",
+        "month": "Month",
+        "quarter": "Quarter",
+        "year": "Year"
+      },
       "reset": "Reset filters"
     },
     "channels": {

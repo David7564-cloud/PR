@@ -32,7 +32,6 @@ export function ProjectCard({ entry }: { entry: RegistryEntry }) {
           <span className="project-kpi-label">{baseline?(lang==='ko'?'개선 전 업무 기준':'Before improvement'):loc(outcome.title)}</span>
           <strong className="project-kpi-value">{outcome.value}{baseline?(lang==='ko'?'분':' min'):''}</strong>
           <span className="project-kpi-detail">{loc(outcome.detail)}</span>
-          <small>{lang==='ko'?'본인 제공 수치 · 독립 검증 전':'Self-reported · not independently verified'}</small>
         </div>}
         <dl className="card-facts">
           <dt>{t('card.problem')}</dt>

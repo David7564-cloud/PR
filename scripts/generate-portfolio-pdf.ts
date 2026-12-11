@@ -89,7 +89,7 @@ function build(lang:Lang){
  const cover='<h1>'+esc(heading)+'</h1>'+para(profile.identity.nameEn+'  /  '+loc(profile.identity.kicker),'lead')+
  '<p class="lead">'+field('summary',loc(profile.identity.summary))+'</p>'+
  '<div class="grid">'+outcomes.filter(x=>x.id==='revenue-analytics'||x.id==='launch-calendar').map(x=>'<div class="panel"><div class="label">'+esc(loc(x.title))+'</div><div class="metric">'+esc(x.value)+'</div>'+para(loc(x.detail))+'</div>').join('')+'</div>'+
- para(loc(outcomeNote),'note')+label(tr('핵심 역량','Core competencies'))+
+ label(tr('핵심 역량','Core competencies'))+
  '<div class="grid">'+profile.competencies.map(c=>'<div class="panel"><h3>'+esc(loc(c.title))+'</h3>'+para(loc(c.desc))+'</div>').join('')+'</div>'+
  '<div class="links">'+link(base,tr('온라인 포트폴리오','Online portfolio'))+link(profile.contact.github,'GitHub')+'</div>'+
  para(tr('공개 프로젝트는 합성 데이터를 활용한 독립 재구현입니다.','Public projects are independent rebuilds using synthetic data.'),'note');
@@ -111,7 +111,7 @@ function build(lang:Lang){
    const screenshot=demo?'<img class="shot" alt="" src="data:image/png;base64,'+readFileSync(img).toString('base64')+'">':'';
    const status=e.status;
    const body=title(loc(e.title))+para(loc(copy?.summary??e.summary),'lead')+
-     (o?'<div class="panel"><div class="label">'+esc(loc(o.title))+'</div><div class="metric '+(e.id==='partner-outreach'?'baseline':'')+'">'+esc(o.value+(e.id==='partner-outreach'?tr('분 이상',' min+').replace(' min+',' min'):''))+'</div>'+para(loc(o.detail))+para(tr('본인 제공 수치 · 독립 검증 전','Self-reported · not independently verified'),'note')+'</div>':'')+
+     (o?'<div class="panel"><div class="label">'+esc(loc(o.title))+'</div><div class="metric '+(e.id==='partner-outreach'?'baseline':'')+'">'+esc(o.value+(e.id==='partner-outreach'?tr('분 이상',' min+').replace(' min+',' min'):''))+'</div>'+para(loc(o.detail))+'</div>':'')+
      screenshot+
      fact(tr('해결한 문제','Problem'),loc(copy?.problem??e.problem))+
      fact(tr('내 역할','My role'),loc(copy?.role??e.contribution.design[0]??e.contribution.problem[0]??e.problem))+
@@ -125,8 +125,7 @@ function build(lang:Lang){
  const impactTitle=tr('업무 개선 성과','Work outcomes');
  add(impactTitle,title(impactTitle)+para(loc(combined),'lead')+
   '<div class="grid">'+outcomes.map(o=>'<div class="panel"><div class="label">'+esc(loc(o.title))+'</div><div class="metric '+(o.id==='partner-outreach'?'baseline':'')+'">'+esc(o.value+(o.id==='partner-outreach'?tr('분',' min'):''))+'</div>'+para(loc(o.detail))+'</div>').join('')+'</div>'+
-  para(loc(outcomeNote),'note')+label(tr('성과와 검증의 구분','Outcomes versus verification'))+
-  para(tr('공개 데모의 사업 효과는 별도로 측정하지 않았습니다. 예상 효과 계산과 실제 업무 성과를 구분합니다.','Business effects of public demos were not measured. Estimates are separate from workplace outcomes.'))+
+  para(loc(outcomeNote),'note')+
   '<div class="links">'+link(base+'#/impact',tr('Business Impact 상세','Business Impact details'))+'</div>');
  const techTitle=tr('AI 활용 및 기술 역량','AI and technology');
  add(techTitle,title(techTitle)+label(tr('AI 활용 원칙','AI principles'))+bullet(profile.aiPrinciples.map(loc))+

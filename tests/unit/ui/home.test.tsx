@@ -21,6 +21,11 @@ const show = () =>
   );
 
 describe('Home', () => {
+  it('성과 카드의 반복 안내 문구를 표시하지 않는다', () => {
+    const { container } = show();
+    expect(container.querySelector('.outcome-note')).toBeNull();
+    expect(screen.queryByText(/실제 업무 성과는 본인 제공 수치입니다|본인 제공 수치 · 독립 검증 전/)).toBeNull();
+  });
   it('제목·경력 요약 3구간·경력 기간', () => {
     show();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('사업을 이해하고,\nAI로 업무를 개선합니다.');

@@ -76,7 +76,6 @@ export function Home() {
 
       <section aria-labelledby="home-impact" className="spaced">
         <h2 id="home-impact">{t('home.impactTitle')}</h2>
-        <p className="muted">{t('home.impactNote')}</p>
         <Link to="/impact">{t('home.impactLink')} →</Link>
       </section>
 
