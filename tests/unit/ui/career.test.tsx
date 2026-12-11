@@ -19,7 +19,7 @@ describe('Career', () => {
   it('5개 경력 중심 섹션 제목 순서', () => {
     show();
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
-      'Career Summary', 'Career Timeline', 'Business Experience', 'AX Transformation Experience',
+      'Career Summary', 'Career Timeline', 'AX Transformation Experience', 'Business Experience',
       'Cross-functional Collaboration',
     ]);
   });
@@ -41,8 +41,9 @@ describe('Career', () => {
     expect(screen.getAllByText('DNSC', {exact:true}).length).toBeGreaterThan(0);
     expect(screen.getByRole('link', {name: /업무 철학 및 관심 직무 보기/}).getAttribute('href')).toBe('/about');
   });
-  it('회사명 비공개 안내', () => {
+  it('고객 정보 및 내부 자료 비공개 안내만 표시한다', () => {
     show();
-    expect(screen.getByText(/근무 기업명은 공개 요청에 따라 표기/)).toBeTruthy();
+    expect(screen.getByText('실제 고객 정보와 내부 자료는 공개하지 않습니다.', { exact: true })).toBeTruthy();
+    expect(screen.queryByText(/근무 기업명은 공개 요청에 따라 표기|경력은 본인 제공 정보입니다/)).toBeNull();
   });
 });

@@ -59,14 +59,14 @@ export function Career() {
         </ol>
       </section>
 
-      <section aria-labelledby="career-business">
-        <SectionHeading k="business" t={t} />
-        {experience('business')}
-      </section>
-
       <section aria-labelledby="career-ax">
         <SectionHeading k="ax" t={t} />
         {experience('ax')}
+      </section>
+
+      <section aria-labelledby="career-business">
+        <SectionHeading k="business" t={t} />
+        {experience('business')}
       </section>
 
       <section aria-labelledby="career-collaboration">
